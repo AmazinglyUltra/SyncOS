@@ -4,9 +4,11 @@ import assert from 'node:assert/strict';
 import {
   buildCalendarExamsPrompt,
   buildFormattingPrompt,
+  buildJsonFixPrompt,
   buildResearchPrompt,
   buildVerificationPrompt,
   DEFAULT_CALENDAR_EXAMS_PROMPT_TEMPLATE,
+  DEFAULT_JSON_FIX_PROMPT_TEMPLATE,
   DEFAULT_RESEARCH_PROMPT_TEMPLATE,
   DEFAULT_VERIFICATION_PROMPT_TEMPLATE,
   GEMINI_WEB_URL,
@@ -63,10 +65,13 @@ test('syllabus verification prompt audits missing/partial/unverified/out-of-syll
   assert.ok(!prompt.includes('{{'));
 });
 
-test('formatting prompt includes zero-mistake JSON guardrails and silent pre-flight check', () => {
+test('formatting prompt includes zero-mistake JSON guardrails, Markdown copy block, and silent pre-flight check', () => {
   const prompt = buildFormattingPrompt();
 
   assert.match(prompt, /ZERO-MISTAKE JSON CONTRACT/i);
+  assert.match(prompt, /MANDATORY MARKDOWN CODE BLOCK/i);
+  assert.match(prompt, /```json/);
+  assert.match(prompt, /Copy button/i);
   assert.match(prompt, /\^\[a-zA-Z0-9\]\[a-zA-Z0-9\._-\]\{0,99\}\$/);
   assert.match(prompt, /NEVER Hebrew/i);
   assert.match(prompt, /\/playlist\?list=/i);
@@ -74,6 +79,36 @@ test('formatting prompt includes zero-mistake JSON guardrails and silent pre-fli
   assert.match(prompt, /SILENT PRE-FLIGHT CHECK/i);
   assert.ok(prompt.includes(JSON.stringify(STUDYOS_SCHEMA_V1_1)));
   assert.ok(!prompt.includes('{{'));
+});
+
+test('4th JSON Fix prompt injects exact validation errors and forces Markdown json code block for Copy button', () => {
+  const standalone = buildJsonFixPrompt();
+  assert.match(standalone, /FORCE MARKDOWN COPY BLOCK/i);
+  assert.match(standalone, /```json/);
+  assert.match(standalone, /Copy button/i);
+  assert.match(standalone, /Audit your previous JSON output/i);
+  assert.ok(!standalone.includes('{{'));
+
+  const withErrors = buildJsonFixPrompt({
+    errors: [
+      { path: 'course.modules[0].topics[1].externalId', message: 'Invalid externalId (must be ASCII)' },
+      { path: 'course.modules[0].topics[0].resources[0].url', message: 'Playlist-only URLs are rejected' },
+    ],
+  });
+  assert.ok(withErrors.includes('1. Path `course.modules[0].topics[1].externalId`: Invalid externalId (must be ASCII)'));
+  assert.ok(withErrors.includes('2. Path `course.modules[0].topics[0].resources[0].url`: Playlist-only URLs are rejected'));
+  assert.match(withErrors, /```json/);
+  assert.ok(!withErrors.includes('{{'));
+
+  // Custom override without placeholder appends validation errors automatically
+  const custom = buildJsonFixPrompt({
+    customTemplate: 'Fix this JSON and return ```json.',
+    errors: [{ path: 'course.code', message: 'Must be string' }],
+  });
+  assert.ok(custom.includes('Fix this JSON and return ```json.'));
+  assert.ok(custom.includes('1. Path `course.code`: Must be string'));
+
+  assert.equal(resolvePromptTemplates({ jsonFix: '   ' }).jsonFix, DEFAULT_JSON_FIX_PROMPT_TEMPLATE);
 });
 
 test('calendar exams prompt injects leading-zero course codes, target calendar name, and standardized format', () => {

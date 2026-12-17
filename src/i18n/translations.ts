@@ -95,6 +95,7 @@ export interface Translations {
     copyResearchAndOpenGemini: string;
     copyVerificationPrompt: string;
     copyFormattingPromptShort: string;
+    copyJsonFixPrompt: string;
     editTemplatesLink: string;
     showPromptFallback: string;
     hidePromptFallback: string;
@@ -102,6 +103,7 @@ export interface Translations {
     promptLabelResearch: string;
     promptLabelVerification: string;
     promptLabelFormatting: string;
+    promptLabelJsonFix: string;
   };
   exams: {
     title: string;
@@ -148,6 +150,7 @@ export interface Translations {
     templateTabResearch: string;
     templateTabVerification: string;
     templateTabFormatting: string;
+    templateTabJsonFix: string;
     templateStatusDefault: string;
     templateStatusCustom: string;
     saveTemplate: string;
@@ -244,7 +247,7 @@ export const TRANSLATIONS: Record<LanguageCode, Translations> = {
       destinationSemester: 'Destination Semester',
       previewTitle: 'Validation Preview',
       confirmImport: 'Confirm Import',
-      copyCorrection: 'Copy Correction Request',
+      copyCorrection: 'Copy JSON Fix Prompt (with errors)',
       courseNameLabel: 'Course Name (Required)',
       courseNameHeLabel: 'Hebrew Title (Optional)',
       courseCodeLabel: 'Course Code (Preserves leading zeros, e.g. 0300141)',
@@ -257,10 +260,11 @@ export const TRANSLATIONS: Record<LanguageCode, Translations> = {
       needSemesterFirst: 'Create an Academic Year and Semester first to place this course.',
       researchAssistantTitle: 'Gemini Syllabus Research Assistant',
       researchAssistantHint:
-        'Copy the research prompt to open Gemini, attach your official university syllabus, run the syllabus verification check, then paste the final JSON below.',
+        'Copy the research prompt to open Gemini, attach your official university syllabus, run the syllabus verification check, format as JSON, or use the JSON Fix prompt if validation fails.',
       copyResearchAndOpenGemini: 'Copy Research Prompt & Open Gemini',
       copyVerificationPrompt: 'Copy Syllabus Verification Prompt',
       copyFormattingPromptShort: 'Copy JSON Formatting Prompt',
+      copyJsonFixPrompt: 'Copy JSON Fix Prompt',
       editTemplatesLink: 'Edit templates in Settings',
       showPromptFallback: 'View / select prompt text',
       hidePromptFallback: 'Hide prompt text',
@@ -268,6 +272,7 @@ export const TRANSLATIONS: Record<LanguageCode, Translations> = {
       promptLabelResearch: 'Research Prompt (with Schema v1.1)',
       promptLabelVerification: 'Syllabus Verification Prompt',
       promptLabelFormatting: 'JSON Formatting Prompt (with Schema v1.1)',
+      promptLabelJsonFix: 'JSON Fix Prompt (Markdown copy block)',
     },
     exams: {
       title: 'Exams',
@@ -313,10 +318,11 @@ export const TRANSLATIONS: Record<LanguageCode, Translations> = {
       topicCount: (n) => (n === 1 ? '1 topic' : `${n} topics`),
       promptTemplatesSection: 'Gemini Prompt Templates',
       promptTemplatesHint:
-        'Customize the Research, Syllabus Verification, and JSON Formatting prompts used in Add Course. Changes are saved locally and included in portable backups.',
+        'Customize the Research, Syllabus Verification, JSON Formatting, and JSON Fix prompts used in Add Course & Edit JSON. Changes are saved locally and included in portable backups.',
       templateTabResearch: 'Research Prompt',
       templateTabVerification: 'Syllabus Verification',
       templateTabFormatting: 'JSON Formatting',
+      templateTabJsonFix: 'JSON Fix',
       templateStatusDefault: 'Default template',
       templateStatusCustom: 'Customized',
       saveTemplate: 'Save Template',
@@ -440,7 +446,7 @@ export const TRANSLATIONS: Record<LanguageCode, Translations> = {
       destinationSemester: 'סמסטר יעד',
       previewTitle: 'תצוגה מקדימה ואימות',
       confirmImport: 'אישור ייבוא',
-      copyCorrection: 'העתקת בקשת תיקון',
+      copyCorrection: 'העתקת פרומפט תיקון JSON (עם השגיאות)',
       courseNameLabel: 'שם הקורס (חובה)',
       courseNameHeLabel: 'שם בעברית (אופציונלי)',
       courseCodeLabel: 'מספר קורס (שומר אפסים מובילים, למשל 0300141)',
@@ -453,10 +459,11 @@ export const TRANSLATIONS: Record<LanguageCode, Translations> = {
       needSemesterFirst: 'יש ליצור שנת לימודים וסמסטר לפני הוספת קורס.',
       researchAssistantTitle: 'עוזר מחקר סילבוס ב-Gemini',
       researchAssistantHint:
-        'העתק את פרומפט המחקר ופתיחת Gemini, צרף את הסילבוס הרשמי, הרץ בדיקת התאמה לסילבוס, והדבק כאן את ה-JSON הסופי.',
+        'העתק את פרומפט המחקר ופתיחת Gemini, צרף את הסילבוס הרשמי, הרץ אימות סילבוס, הפק JSON, או השתמש בפרומפט התיקון במקרה של שגיאות.',
       copyResearchAndOpenGemini: 'העתקת פרומפט מחקר ופתיחת Gemini',
       copyVerificationPrompt: 'העתקת פרומפט אימות סילבוס',
       copyFormattingPromptShort: 'העתקת פרומפט עיצוב JSON',
+      copyJsonFixPrompt: 'העתקת פרומפט תיקון JSON',
       editTemplatesLink: 'עריכת תבניות בהגדרות',
       showPromptFallback: 'הצגת טקסט להעתקה ידנית',
       hidePromptFallback: 'הסתרת טקסט הפרומפט',
@@ -464,6 +471,7 @@ export const TRANSLATIONS: Record<LanguageCode, Translations> = {
       promptLabelResearch: 'פרומפט מחקר (כולל סכימה v1.1)',
       promptLabelVerification: 'פרומפט אימות סילבוס',
       promptLabelFormatting: 'פרומפט עיצוב JSON (כולל סכימה v1.1)',
+      promptLabelJsonFix: 'פרומפט תיקון JSON (כולל בלוק העתקה)',
     },
     exams: {
       title: 'מבחנים',
@@ -509,10 +517,11 @@ export const TRANSLATIONS: Record<LanguageCode, Translations> = {
       topicCount: (n) => (n === 1 ? 'נושא 1' : `${n} נושאים`),
       promptTemplatesSection: 'תבניות פרומפטים ל-Gemini',
       promptTemplatesHint:
-        'התאם אישית את פרומפט המחקר, אימות הסילבוס ועיצוב ה-JSON בשימוש בהוספת קורס. השינויים נשמרים מקומית ונכללים בגיבויים הניידים.',
+        'התאם אישית את פרומפט המחקר, אימות הסילבוס, עיצוב ה-JSON ותיקון ה-JSON. השינויים נשמרים מקומית ונכללים בגיבויים הניידים.',
       templateTabResearch: 'פרומפט מחקר',
       templateTabVerification: 'אימות סילבוס',
       templateTabFormatting: 'עיצוב JSON',
+      templateTabJsonFix: 'תיקון JSON',
       templateStatusDefault: 'תבנית ברירת מחדל',
       templateStatusCustom: 'מותאם אישית',
       saveTemplate: 'שמירת תבנית',

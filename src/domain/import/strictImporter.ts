@@ -1014,16 +1014,17 @@ export function buildValueFreeCorrectionRequest(
   errors: ReadonlyArray<{ path: string; message: string }>,
 ): string {
   const lines = [
-    'Fix ONLY the following StudyOS v1.1 JSON validation errors and return ONE complete, valid UTF-8 JSON object with ZERO surrounding prose:',
+    'Fix ONLY the following StudyOS v1.1 JSON validation errors and return the complete, corrected JSON wrapped inside ONE single fenced Markdown code block (```json on its own line ... ``` on its own line) so Gemini displays the one-click Copy button, with ZERO text before or after the block:',
     '',
     'Errors to fix:',
-    ...errors.slice(0, 25).map((e, i) => `${i + 1}. Path \`${e.path}\`: ${e.message}`),
+    ...errors.slice(0, 30).map((e, i) => `${i + 1}. Path \`${e.path}\`: ${e.message}`),
     '',
     'Hard constraints while fixing:',
-    '- Keep all existing valid topics, bilingual titles, and verified URLs intact.',
+    '- Wrap the entire output in ONE ```json ... ``` Markdown code block (never unformatted raw text, never multiple code blocks).',
+    '- Keep all existing valid modules, topics, bilingual titles, and verified URLs intact — do not truncate.',
     '- Every `externalId` must be ASCII-only (`a-z`, `0-9`, `-`, `_`, `.`) and unique.',
     '- Never use YouTube `/playlist` URLs; use individual video URLs or `"url": null, "verification": "needs_link"`.',
-    '- Omit unknown optional fields rather than setting empty strings or invalid values.',
+    '- Omit `youtubeVideoId` and any unknown optional fields rather than writing `null` or empty strings.',
   ];
   return lines.join('\n');
 }

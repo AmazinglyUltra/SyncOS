@@ -13,13 +13,14 @@ import {
 
 export const GEMINI_WEB_URL = 'https://gemini.google.com/';
 
-export type CoursePromptTemplateKey = 'research' | 'verification' | 'formatting';
+export type CoursePromptTemplateKey = 'research' | 'verification' | 'formatting' | 'jsonFix';
 export type PromptTemplateKey = CoursePromptTemplateKey | 'calendarExams';
 
 export interface ResolvedPromptTemplates {
   research: string;
   verification: string;
   formatting: string;
+  jsonFix: string;
   calendarExams: string;
 }
 
@@ -48,7 +49,7 @@ export const DEFAULT_RESEARCH_PROMPT_TEMPLATE = [
   '',
   'STEP 3 — Final Export Rules (ONLY when I ask for the StudyOS JSON):',
   '- Present your research in readable Markdown first so I can review and run the syllabus verification check.',
-  '- When I ask for the final StudyOS v{{SCHEMA_VERSION}} JSON, follow EVERY rule in the Zero-Mistake JSON Contract below, preserve leading zeros in course codes as strings (e.g. "0300141", "0400011"), exclude all personal progress/notes/exam dates, and output ONLY ONE valid JSON object with zero surrounding commentary.',
+  '- When I ask for the final StudyOS v{{SCHEMA_VERSION}} JSON, follow EVERY rule in the Zero-Mistake JSON Contract below, preserve leading zeros in course codes as strings (e.g. "0300141", "0400011"), exclude all personal progress/notes/exam dates, and wrap the ENTIRE JSON inside ONE single fenced Markdown code block (```json ... ```) with ZERO text before or after it so Gemini shows the one-click Copy button.',
 ].join('\n');
 
 /**
@@ -77,7 +78,7 @@ export const DEFAULT_FORMATTING_PROMPT_TEMPLATE = [
   'Convert the complete, verified curriculum from this conversation into ONE valid StudyOS v{{SCHEMA_VERSION}} JSON object.',
   '',
   'ZERO-MISTAKE JSON CONTRACT (breaking ANY rule causes import rejection):',
-  '1. OUTPUT FORMAT: Output ONLY ONE raw JSON object (or ONE ```json ... ``` block) with ZERO text, intro, notes, or commentary before or after it.',
+  '1. MANDATORY MARKDOWN CODE BLOCK (FOR COPY BUTTON): Wrap the ENTIRE JSON inside ONE single fenced Markdown code block starting with ```json on its own line and ending with ``` on its own line so Gemini displays the built-in Copy button. NEVER output plain unformatted text JSON, NEVER split into multiple code blocks, and write ZERO intro, apologies, or notes before or after the ```json block.',
   '2. EXTERNAL IDs: Every `externalId` (course, module, topic, resource) MUST match `^[a-zA-Z0-9][a-zA-Z0-9._-]{0,99}$` — ASCII English letters, digits, hyphens, underscores, or dots ONLY (NEVER Hebrew characters, NEVER spaces, NEVER slashes) and MUST be unique within its entity type across the entire course (e.g. "mod-01-vectors", "top-01-span", "res-01-span-lec"). Reuse any supplied existing externalIds verbatim.',
   '3. COURSE CODE: Preserve leading zeros as a string (e.g. "0300141", "0400011"). Omit `code` if the course has no code — NEVER set `code` to "" or a number.',
   '4. EXACT ENUMS ONLY:',
@@ -104,13 +105,41 @@ export const DEFAULT_FORMATTING_PROMPT_TEMPLATE = [
   '   - Array order is canonical syllabus order; only set `recommendedOrder` if study order differs.',
   '',
   'SILENT PRE-FLIGHT CHECK (verify before emitting JSON):',
-  '- [ ] Single valid JSON object, zero duplicate keys, zero trailing commas, zero surrounding prose?',
+  '- [ ] Wrapped in ONE single Markdown ```json ... ``` code block (for the Copy button) with zero surrounding prose, zero duplicate keys, zero trailing commas?',
   '- [ ] Root has `"schemaVersion": "{{SCHEMA_VERSION}}"`, `"kind": "studyos-course"`, and `"course": { "externalId", "title", "modules": [...] }`?',
   '- [ ] Every `externalId` is ASCII-only (no Hebrew/spaces) and unique?',
   '- [ ] Every `kind` and `priority` matches the exact allowed enum list?',
   '- [ ] Zero YouTube `/playlist` URLs, zero `http://` URLs, zero fabricated links?',
   '- [ ] Every `prerequisiteTopicIds` entry exists as a topic `externalId` in this JSON with zero cycles?',
   '- [ ] Every `alternativeTo` points to a primary resource `externalId` in the SAME topic?',
+].join('\n');
+
+/**
+ * Default Step 4 JSON Fix / Repair Prompt Template.
+ * Used whenever a generated StudyOS JSON fails import validation, or when the user
+ * asks Gemini to repair its previous JSON output and re-emit a clean fenced ```json block.
+ */
+export const DEFAULT_JSON_FIX_PROMPT_TEMPLATE = [
+  'The StudyOS v{{SCHEMA_VERSION}} JSON you just generated failed import validation. Repair EVERY error below and return the complete, corrected course JSON.',
+  '',
+  'ERRORS / ISSUES TO FIX:',
+  '{{VALIDATION_ERRORS}}',
+  '',
+  'MANDATORY REPAIR & OUTPUT RULES:',
+  '1. FORCE MARKDOWN COPY BLOCK: Wrap the ENTIRE repaired JSON inside ONE single fenced Markdown code block starting with ```json on its own line and ending with ``` on its own line so Gemini displays the one-click Copy button. Write ZERO explanation, apologies, or text before or after the ```json block.',
+  '2. DO NOT TRUNCATE OR DROP CONTENT: Keep ALL existing valid modules, topics, subtopics, Hebrew/English titles, aliases, and verified video URLs intact — fix only the broken fields/syntax.',
+  '3. STRICT SCHEMA FIXES:',
+  '   - Every `externalId` MUST match `^[a-zA-Z0-9][a-zA-Z0-9._-]{0,99}$` (ASCII English letters/digits/hyphens only — NEVER Hebrew, spaces, or duplicates).',
+  '   - Keep `code` as a string preserving leading zeros (e.g. "0300141"); omit `code` if unknown.',
+  '   - `kind` MUST be one of: {{RESOURCE_KINDS}}.',
+  '   - `priority` MUST be one of: {{RESOURCE_PRIORITIES}}.',
+  '   - `verification` MUST be one of: {{VERIFICATION_STATUSES}}.',
+  '   - ONLY `https://` URLs. NEVER output YouTube `/playlist?list=...` URLs — replace with individual video links or set `"url": null` and `"verification": "needs_link"`.',
+  '   - Omit `youtubeVideoId` completely (StudyOS derives it from `url`) and never put `?t=` in `url` alongside `startSeconds`.',
+  '   - Only `url` and `durationSeconds` may be `null`; OMIT all other unknown optional fields instead of `null` or `""`. `durationSeconds` must be `null` or integer >= 1.',
+  '   - Every `prerequisiteTopicIds` entry must reference an existing topic `externalId` in this JSON with zero cycles/self-references.',
+  '   - Every `alternativeTo` must reference a primary resource `externalId` in the SAME topic (no chaining, no `isPrimary`).',
+  '   - Remove any unknown/extra keys not defined in StudyOS Schema v{{SCHEMA_VERSION}}, any duplicate keys, and any trailing commas.',
 ].join('\n');
 
 /**
@@ -157,6 +186,7 @@ export const DEFAULT_PROMPT_TEMPLATES: ResolvedPromptTemplates = {
   research: DEFAULT_RESEARCH_PROMPT_TEMPLATE,
   verification: DEFAULT_VERIFICATION_PROMPT_TEMPLATE,
   formatting: DEFAULT_FORMATTING_PROMPT_TEMPLATE,
+  jsonFix: DEFAULT_JSON_FIX_PROMPT_TEMPLATE,
   calendarExams: DEFAULT_CALENDAR_EXAMS_PROMPT_TEMPLATE,
 };
 
@@ -173,6 +203,7 @@ export function resolvePromptTemplates(
     research: pick(overrides?.research, DEFAULT_RESEARCH_PROMPT_TEMPLATE),
     verification: pick(overrides?.verification, DEFAULT_VERIFICATION_PROMPT_TEMPLATE),
     formatting: pick(overrides?.formatting, DEFAULT_FORMATTING_PROMPT_TEMPLATE),
+    jsonFix: pick(overrides?.jsonFix, DEFAULT_JSON_FIX_PROMPT_TEMPLATE),
     calendarExams: pick(overrides?.calendarExams, DEFAULT_CALENDAR_EXAMS_PROMPT_TEMPLATE),
   };
 }
@@ -278,6 +309,43 @@ export function buildFormattingPrompt(options?: {
 
   parts.push(buildSchemaReferenceAppendix());
   return parts.join('\n\n');
+}
+
+/**
+ * Builds the Step 4 JSON Fix / Repair Prompt.
+ * When StudyOS validation errors are provided, injects the exact value-free error paths
+ * into {{VALIDATION_ERRORS}}. When called standalone (no pasted errors yet), provides a
+ * targeted self-audit checklist so Gemini repairs its previous JSON and outputs a clean
+ * fenced Markdown ```json block with a Copy button.
+ */
+export function buildJsonFixPrompt(options?: {
+  errors?: ReadonlyArray<{ path: string; message: string }>;
+  customTemplate?: string | null;
+}): string {
+  const baseTemplate = resolvePromptTemplates({
+    jsonFix: options?.customTemplate,
+  }).jsonFix;
+
+  const hasSpecificErrors = Boolean(options?.errors && options.errors.length > 0);
+  const errorBlock = hasSpecificErrors
+    ? options!.errors!
+        .slice(0, 30)
+        .map((e, i) => `${i + 1}. Path \`${e.path}\`: ${e.message}`)
+        .join('\n')
+    : [
+        '- Audit your previous JSON output end-to-end against StudyOS Schema v' +
+          CURRENT_EXCHANGE_SCHEMA_VERSION +
+          ' and fix ALL syntax, enum, ID, URL, prerequisite, alternative, and chapter errors.',
+        '- Check specifically for: invalid/truncated JSON or trailing commas, non-ASCII/Hebrew or duplicate externalIds, YouTube /playlist?list=... URLs, youtubeVideoId mismatches, invalid kind/priority/verification values, null/empty optional fields, missing prerequisiteTopicIds or cycles, chained alternativeTo, and unescaped quotes.',
+      ].join('\n');
+
+  const withErrors = baseTemplate.includes('{{VALIDATION_ERRORS}}')
+    ? baseTemplate.replaceAll('{{VALIDATION_ERRORS}}', errorBlock)
+    : hasSpecificErrors
+      ? `${baseTemplate}\n\nValidation Errors to Fix:\n${errorBlock}`
+      : baseTemplate;
+
+  return interpolateSchemaTokens(withErrors);
 }
 
 /**

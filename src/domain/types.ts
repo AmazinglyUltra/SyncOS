@@ -468,6 +468,7 @@ export interface PromptTemplateOverrides {
   research?: string | null;
   verification?: string | null;
   formatting?: string | null;
+  jsonFix?: string | null;
   calendarExams?: string | null;
 }
 

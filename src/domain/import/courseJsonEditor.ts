@@ -97,6 +97,7 @@ export function serializeCourseToSchemaV11Json(input: {
   }
 
   const serializeResource = (a: ResourceAssignment, sameTopicAssignmentIds: Set<string>): Record<string, unknown> => {
+    const target = a.currentTarget;
     const obj: Record<string, unknown> = {
       externalId: resIdToExt.get(a.id)!,
       title: a.title,
@@ -106,11 +107,11 @@ export function serializeCourseToSchemaV11Json(input: {
     if (a.titleEn) obj.titleEn = a.titleEn;
     if (a.titleHe) obj.titleHe = a.titleHe;
     if (a.originalTitle) obj.originalTitle = a.originalTitle;
-    if (a.aliases.length > 0) obj.aliases = a.aliases;
+    if ((a.aliases?.length ?? 0) > 0) obj.aliases = a.aliases;
     if (a.descriptionEn) obj.descriptionEn = a.descriptionEn;
     if (a.descriptionHe) obj.descriptionHe = a.descriptionHe;
-    if (a.weeks.length > 0) obj.weeks = a.weeks;
-    if (a.objectives.length > 0) obj.objectives = a.objectives;
+    if ((a.weeks?.length ?? 0) > 0) obj.weeks = a.weeks;
+    if ((a.objectives?.length ?? 0) > 0) obj.objectives = a.objectives;
     if (
       a.alternativeToAssignmentId &&
       sameTopicAssignmentIds.has(a.alternativeToAssignmentId) &&
@@ -118,33 +119,33 @@ export function serializeCourseToSchemaV11Json(input: {
     ) {
       obj.alternativeTo = resIdToExt.get(a.alternativeToAssignmentId)!;
     }
-    if (a.currentTarget.url) obj.url = a.currentTarget.url;
+    if (target?.url) obj.url = target.url;
     if (
-      a.currentTarget.youtubeVideoId &&
+      target?.youtubeVideoId &&
       a.kind !== 'website' &&
       a.kind !== 'pdf' &&
       a.kind !== 'textbook'
     ) {
-      obj.youtubeVideoId = a.currentTarget.youtubeVideoId;
+      obj.youtubeVideoId = target.youtubeVideoId;
     }
-    if (a.currentTarget.durationSeconds !== null) {
-      obj.durationSeconds = a.currentTarget.durationSeconds;
+    if (target && target.durationSeconds !== null && target.durationSeconds !== undefined) {
+      obj.durationSeconds = target.durationSeconds;
     }
-    if (a.currentTarget.startSeconds !== null) {
-      obj.startSeconds = a.currentTarget.startSeconds;
+    if (target && target.startSeconds !== null && target.startSeconds !== undefined) {
+      obj.startSeconds = target.startSeconds;
     }
-    if (a.currentTarget.endSeconds !== null) {
-      obj.endSeconds = a.currentTarget.endSeconds;
+    if (target && target.endSeconds !== null && target.endSeconds !== undefined) {
+      obj.endSeconds = target.endSeconds;
     }
     if (a.lecturer) obj.lecturer = a.lecturer;
     if (a.channel) obj.channel = a.channel;
     if (a.language) obj.language = a.language;
     if (a.source) obj.source = a.source;
-    if (a.currentTarget.verification !== 'unknown') {
-      obj.verification = a.currentTarget.verification;
+    if (target?.verification && target.verification !== 'unknown') {
+      obj.verification = target.verification;
     }
-    if (a.currentTarget.chapters.length > 0) {
-      obj.chapters = a.currentTarget.chapters.map((ch) => {
+    if ((target?.chapters?.length ?? 0) > 0) {
+      obj.chapters = target!.chapters.map((ch) => {
         const chObj: Record<string, unknown> = {
           timeSeconds: ch.timeSeconds,
           title: ch.title,
@@ -172,7 +173,7 @@ export function serializeCourseToSchemaV11Json(input: {
     const walkTopic = (tp: TopicRecord, depth: number): Record<string, unknown> => {
       const resList = assignmentsByTopic.get(tp.id) ?? [];
       const sameTopicIds = new Set(resList.map((r) => r.id));
-      const prereqExtIds = tp.prerequisiteTopicIds
+      const prereqExtIds = (tp.prerequisiteTopicIds ?? [])
         .map((pid) => topicIdToExt.get(pid))
         .filter((ext): ext is string => Boolean(ext) && ext !== topicIdToExt.get(tp.id));
 
@@ -182,11 +183,11 @@ export function serializeCourseToSchemaV11Json(input: {
       };
       if (tp.titleEn) obj.titleEn = tp.titleEn;
       if (tp.titleHe) obj.titleHe = tp.titleHe;
-      if (tp.aliases.length > 0) obj.aliases = tp.aliases;
+      if ((tp.aliases?.length ?? 0) > 0) obj.aliases = tp.aliases;
       if (tp.descriptionEn) obj.descriptionEn = tp.descriptionEn;
       if (tp.descriptionHe) obj.descriptionHe = tp.descriptionHe;
-      if (tp.weeks.length > 0) obj.weeks = tp.weeks;
-      if (tp.objectives.length > 0) obj.objectives = tp.objectives;
+      if ((tp.weeks?.length ?? 0) > 0) obj.weeks = tp.weeks;
+      if ((tp.objectives?.length ?? 0) > 0) obj.objectives = tp.objectives;
       if (prereqExtIds.length > 0) obj.prerequisiteTopicIds = prereqExtIds;
       if (tp.recommendedOrder !== undefined) obj.recommendedOrder = tp.recommendedOrder;
       obj.resources = resList.map((r) => serializeResource(r, sameTopicIds));
@@ -205,11 +206,11 @@ export function serializeCourseToSchemaV11Json(input: {
     };
     if (mod.titleEn) modObj.titleEn = mod.titleEn;
     if (mod.titleHe) modObj.titleHe = mod.titleHe;
-    if (mod.aliases.length > 0) modObj.aliases = mod.aliases;
+    if ((mod.aliases?.length ?? 0) > 0) modObj.aliases = mod.aliases;
     if (mod.descriptionEn) modObj.descriptionEn = mod.descriptionEn;
     if (mod.descriptionHe) modObj.descriptionHe = mod.descriptionHe;
-    if (mod.weeks.length > 0) modObj.weeks = mod.weeks;
-    if (mod.objectives.length > 0) modObj.objectives = mod.objectives;
+    if ((mod.weeks?.length ?? 0) > 0) modObj.weeks = mod.weeks;
+    if ((mod.objectives?.length ?? 0) > 0) modObj.objectives = mod.objectives;
     if (mod.recommendedOrder !== undefined) modObj.recommendedOrder = mod.recommendedOrder;
     modObj.topics = topLevelTopics.map((tp) => walkTopic(tp, 1));
     return modObj;
@@ -222,13 +223,13 @@ export function serializeCourseToSchemaV11Json(input: {
   if (course.code) courseObj.code = course.code;
   if (course.titleEn) courseObj.titleEn = course.titleEn;
   if (course.titleHe) courseObj.titleHe = course.titleHe;
-  if (course.aliases.length > 0) courseObj.aliases = course.aliases;
+  if ((course.aliases?.length ?? 0) > 0) courseObj.aliases = course.aliases;
   if (course.descriptionEn) courseObj.descriptionEn = course.descriptionEn;
   if (course.descriptionHe) courseObj.descriptionHe = course.descriptionHe;
   if (course.lecturer) courseObj.lecturer = course.lecturer;
   if (course.credits !== undefined) courseObj.credits = course.credits;
   if (course.moodleUrl) courseObj.moodleUrl = course.moodleUrl;
-  if (course.prerequisitesText.length > 0) courseObj.prerequisites = course.prerequisitesText;
+  if ((course.prerequisitesText?.length ?? 0) > 0) courseObj.prerequisites = course.prerequisitesText;
   courseObj.modules = activeModules.map(serializeModule);
 
   const doc = {

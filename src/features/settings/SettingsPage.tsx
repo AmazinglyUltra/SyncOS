@@ -45,6 +45,7 @@ import {
 import {
   buildCalendarExamsPrompt,
   buildFormattingPrompt,
+  buildJsonFixPrompt,
   buildResearchPrompt,
   buildVerificationPrompt,
   DEFAULT_PROMPT_TEMPLATES,
@@ -109,6 +110,7 @@ export function SettingsPage() {
       param === 'research' ||
       param === 'verification' ||
       param === 'formatting' ||
+      param === 'jsonFix' ||
       param === 'calendarExams'
     ) {
       return param;
@@ -151,6 +153,8 @@ export function SettingsPage() {
         syncedPrefs.promptTemplates.verification.trim() !== DEFAULT_PROMPT_TEMPLATES.verification) ||
       (syncedPrefs?.promptTemplates?.formatting &&
         syncedPrefs.promptTemplates.formatting.trim() !== DEFAULT_PROMPT_TEMPLATES.formatting) ||
+      (syncedPrefs?.promptTemplates?.jsonFix &&
+        syncedPrefs.promptTemplates.jsonFix.trim() !== DEFAULT_PROMPT_TEMPLATES.jsonFix) ||
       (syncedPrefs?.promptTemplates?.calendarExams &&
         syncedPrefs.promptTemplates.calendarExams.trim() !==
           DEFAULT_PROMPT_TEMPLATES.calendarExams),
@@ -276,6 +280,7 @@ export function SettingsPage() {
           research: null,
           verification: null,
           formatting: null,
+          jsonFix: null,
           calendarExams: null,
         },
       });
@@ -297,11 +302,13 @@ export function SettingsPage() {
           ? buildVerificationPrompt({ customTemplate: templateDraft })
           : activeTemplateTab === 'formatting'
             ? buildFormattingPrompt({ customTemplate: templateDraft })
-            : buildCalendarExamsPrompt({
-                courses: activeCourses ?? [],
-                calendarName: meta?.selectedExamCalendarName,
-                customTemplate: templateDraft,
-              });
+            : activeTemplateTab === 'jsonFix'
+              ? buildJsonFixPrompt({ customTemplate: templateDraft })
+              : buildCalendarExamsPrompt({
+                  courses: activeCourses ?? [],
+                  calendarName: meta?.selectedExamCalendarName,
+                  customTemplate: templateDraft,
+                });
     try {
       await navigator.clipboard.writeText(built);
       showToast('Copied live prompt to clipboard', 'success');
@@ -670,7 +677,7 @@ export function SettingsPage() {
         </div>
 
         <div
-          className="grid grid-cols-2 sm:grid-cols-4 gap-1 rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] p-1"
+          className="grid grid-cols-2 sm:grid-cols-5 gap-1 rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] p-1"
           role="tablist"
           aria-label="Prompt template editor tabs"
         >
@@ -679,6 +686,7 @@ export function SettingsPage() {
               ['research', t.settings.templateTabResearch],
               ['verification', t.settings.templateTabVerification],
               ['formatting', t.settings.templateTabFormatting],
+              ['jsonFix', t.settings.templateTabJsonFix],
               ['calendarExams', lang === 'he' ? 'יומן מבחנים' : 'Exam Calendar'],
             ] as const
           ).map(([key, label]) => (
@@ -731,7 +739,11 @@ export function SettingsPage() {
               ? lang === 'he'
                 ? 'StudyOS ממלא אוטומטית את {{COURSE_LIST}} (עם מספרי הקורסים כולל אפסים מובילים) ואת {{CALENDAR_NAME}} בעת העתקת הפרומפט.'
                 : 'StudyOS automatically fills {{COURSE_LIST}} (including leading-zero course codes) and {{CALENDAR_NAME}} whenever you copy this prompt.'
-              : t.settings.schemaSyncNote}
+              : activeTemplateTab === 'jsonFix'
+                ? lang === 'he'
+                  ? 'כאשר JSON נכשל באימות, StudyOS ממלא אוטומטית את {{VALIDATION_ERRORS}} ברשימת השגיאות המדויקת ומאלץ את Gemini להחזיר בלוק ```json עם כפתור העתקה.'
+                  : 'Whenever a pasted JSON fails validation, StudyOS automatically fills {{VALIDATION_ERRORS}} with the exact error list and forces Gemini to output a fenced ```json block with a Copy button.'
+                : t.settings.schemaSyncNote}
           </p>
         </div>
 

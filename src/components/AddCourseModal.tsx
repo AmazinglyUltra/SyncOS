@@ -13,13 +13,13 @@ import {
 } from '../storage/repositories/academicRepo';
 import {
   buildFormattingPrompt,
+  buildJsonFixPrompt,
   buildResearchPrompt,
   buildVerificationPrompt,
   GEMINI_WEB_URL,
   type CoursePromptTemplateKey,
 } from '../domain/schema/promptTemplates';
 import {
-  buildValueFreeCorrectionRequest,
   commitValidatedCourseImport,
   parseAndValidateCourseJson,
 } from '../domain/import/strictImporter';
@@ -142,20 +142,32 @@ export function AddCourseModal() {
     () => buildFormattingPrompt({ customTemplate: syncedPrefs?.promptTemplates?.formatting }),
     [syncedPrefs?.promptTemplates?.formatting],
   );
+  const jsonFixPrompt = useMemo(
+    () =>
+      buildJsonFixPrompt({
+        errors: jsonPreview?.errors,
+        customTemplate: syncedPrefs?.promptTemplates?.jsonFix,
+      }),
+    [jsonPreview?.errors, syncedPrefs?.promptTemplates?.jsonFix],
+  );
 
   const activeFallbackPrompt =
     fallbackPromptKey === 'research'
       ? researchPrompt
       : fallbackPromptKey === 'verification'
         ? verificationPrompt
-        : formattingPrompt;
+        : fallbackPromptKey === 'formatting'
+          ? formattingPrompt
+          : jsonFixPrompt;
 
   const activeFallbackLabel =
     fallbackPromptKey === 'research'
       ? t.importModal.promptLabelResearch
       : fallbackPromptKey === 'verification'
         ? t.importModal.promptLabelVerification
-        : t.importModal.promptLabelFormatting;
+        : fallbackPromptKey === 'formatting'
+          ? t.importModal.promptLabelFormatting
+          : t.importModal.promptLabelJsonFix;
 
   async function ensureSemesterExists(): Promise<string> {
     if (semesterId) return semesterId;
@@ -176,7 +188,9 @@ export function AddCourseModal() {
         ? researchPrompt
         : key === 'verification'
           ? verificationPrompt
-          : formattingPrompt;
+          : key === 'formatting'
+            ? formattingPrompt
+            : jsonFixPrompt;
     setFallbackPromptKey(key);
     try {
       await navigator.clipboard.writeText(text);
@@ -189,13 +203,14 @@ export function AddCourseModal() {
 
   async function handleCopyCorrection() {
     if (!jsonPreview || jsonPreview.errors.length === 0) return;
-    const text = buildValueFreeCorrectionRequest(jsonPreview.errors);
     try {
-      await navigator.clipboard.writeText(text);
+      await navigator.clipboard.writeText(jsonFixPrompt);
       setCopiedCorrection(true);
       setTimeout(() => setCopiedCorrection(false), 2500);
     } catch {
-      showToast('Clipboard blocked — copy errors directly from the list.', 'error');
+      setFallbackPromptKey('jsonFix');
+      setShowPromptFallback(true);
+      showToast('Clipboard blocked — copy the fix prompt from the selectable box above.', 'error');
     }
   }
 
@@ -571,6 +586,21 @@ export function AddCourseModal() {
                       : t.importModal.copyFormattingPromptShort}
                   </span>
                 </SecondaryButton>
+
+                <SecondaryButton onClick={() => void copyPromptByKey('jsonFix')}>
+                  {copiedKey === 'jsonFix' ? (
+                    <Check className="h-4 w-4 text-[#34D399]" />
+                  ) : (
+                    <Copy className="h-4 w-4" />
+                  )}
+                  <span>
+                    {copiedKey === 'jsonFix'
+                      ? t.actions.copied
+                      : jsonPreview && jsonPreview.errors.length > 0
+                        ? t.importModal.copyCorrection
+                        : t.importModal.copyJsonFixPrompt}
+                  </span>
+                </SecondaryButton>
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[#F4F3EF]/[0.1]/70">
@@ -601,12 +631,13 @@ export function AddCourseModal() {
                     >
                       {t.importModal.clipboardFallbackLabel(activeFallbackLabel)}
                     </label>
-                    <div className="flex items-center gap-1 text-[11px]">
+                    <div className="flex flex-wrap items-center gap-1 text-[11px]">
                       {(
                         [
                           ['research', t.settings.templateTabResearch],
                           ['verification', t.settings.templateTabVerification],
                           ['formatting', t.settings.templateTabFormatting],
+                          ['jsonFix', t.settings.templateTabJsonFix],
                         ] as const
                       ).map(([k, label]) => (
                         <button

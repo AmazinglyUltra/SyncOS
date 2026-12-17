@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import type { CourseColorToken, MasteryLevel, PracticeLevel } from '../domain/types';
 
@@ -269,7 +270,7 @@ export function Modal({
 
   if (!open) return null;
 
-  return (
+  const dialogNode = (
     <div
       className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-[2px] p-0 sm:p-4"
       role="dialog"
@@ -302,6 +303,9 @@ export function Modal({
       </div>
     </div>
   );
+
+  if (typeof document === 'undefined') return dialogNode;
+  return createPortal(dialogNode, document.body);
 }
 
 export function PrimaryButton({

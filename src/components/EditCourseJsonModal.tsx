@@ -1,5 +1,14 @@
-import { useEffect, useMemo, useState } from 'react';
-import { Check, ClipboardPaste, Code2, Copy, RotateCcw, Sparkles } from 'lucide-react';
+import { useMemo, useRef, useState } from 'react';
+import {
+  Check,
+  ChevronDown,
+  ChevronUp,
+  ClipboardPaste,
+  Code2,
+  Copy,
+  FileUp,
+  Trash2,
+} from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import type {
   CourseInstance,
@@ -7,10 +16,8 @@ import type {
   ResourceAssignment,
   TopicRecord,
 } from '../domain/types';
-import {
-  buildValueFreeCorrectionRequest,
-  parseAndValidateCourseJson,
-} from '../domain/import/strictImporter';
+import { parseAndValidateCourseJson } from '../domain/import/strictImporter';
+import { buildJsonFixPrompt } from '../domain/schema/promptTemplates';
 import {
   commitValidatedCourseJsonUpdate,
   previewCourseJsonUpdate,
@@ -27,7 +34,19 @@ interface EditCourseJsonModalProps {
   assignments: ResourceAssignment[];
 }
 
-export function EditCourseJsonModal({
+export function EditCourseJsonModal(props: EditCourseJsonModalProps) {
+  // Mount zero serialization or validation work until the dialog is explicitly opened
+  if (!props.open) return null;
+  return <EditCourseJsonModalInner {...props} />;
+}
+
+function formatByteSize(text: string): string {
+  const bytes = new TextEncoder().encode(text).byteLength;
+  if (bytes < 1024) return `${bytes} B`;
+  return `${(bytes / 1024).toFixed(1)} KB`;
+}
+
+function EditCourseJsonModalInner({
   open,
   onClose,
   course,
@@ -35,40 +54,22 @@ export function EditCourseJsonModal({
   topics,
   assignments,
 }: EditCourseJsonModalProps) {
-  const { t, lang, showToast } = useApp();
+  const { t, lang, syncedPrefs, showToast } = useApp();
 
-  const initialJson = useMemo(
-    () =>
-      serializeCourseToSchemaV11Json({
-        course,
-        modules,
-        topics,
-        assignments,
-      }),
-    [course, modules, topics, assignments],
-  );
-
-  const [draftJson, setDraftJson] = useState(initialJson);
+  const [incomingJson, setIncomingJson] = useState('');
+  const [sourceLabel, setSourceLabel] = useState<string | null>(null);
+  const [manualOpen, setManualOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [copiedJson, setCopiedJson] = useState(false);
+  const [copiedCurrent, setCopiedCurrent] = useState(false);
   const [copiedCorrection, setCopiedCorrection] = useState(false);
   const [pastedFeedback, setPastedFeedback] = useState(false);
-
-  useEffect(() => {
-    if (open) {
-      setDraftJson(initialJson);
-      setErrorMsg(null);
-      setCopiedJson(false);
-      setCopiedCorrection(false);
-      setPastedFeedback(false);
-    }
-  }, [open, initialJson]);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const parsed = useMemo(() => {
-    if (!draftJson.trim()) return null;
-    return parseAndValidateCourseJson(draftJson);
-  }, [draftJson]);
+    if (!incomingJson.trim()) return null;
+    return parseAndValidateCourseJson(incomingJson);
+  }, [incomingJson]);
 
   const diff = useMemo(() => {
     if (!parsed?.valid || !parsed.normalizedPayload || parsed.kind !== 'studyos-course') {
@@ -82,16 +83,15 @@ export function EditCourseJsonModal({
     });
   }, [parsed, modules, topics, assignments]);
 
-  const hasUnsavedChanges = draftJson.trim() !== initialJson.trim();
-
   async function handlePasteFromClipboard() {
     setErrorMsg(null);
     try {
       if (!navigator.clipboard?.readText) {
+        setManualOpen(true);
         setErrorMsg(
           lang === 'he'
-            ? 'גישה ללוח ההעתקה אינה נתמכת בדפדפן זה — הדבק ישירות בעורך למטה (Ctrl/⌘+V).'
-            : 'Clipboard read is not supported in this browser — paste directly in the editor below (Ctrl/⌘+V).',
+            ? 'גישה ללוח ההעתקה אינה נתמכת בדפדפן זה — הדבק ישירות בתיבה למטה (Ctrl/⌘+V).'
+            : 'Clipboard read is not supported in this browser — paste directly in the box below (Ctrl/⌘+V).',
         );
         return;
       }
@@ -100,48 +100,75 @@ export function EditCourseJsonModal({
         setErrorMsg(lang === 'he' ? 'הלוח ריק.' : 'Clipboard is empty.');
         return;
       }
-      setDraftJson(clipText);
+      setIncomingJson(clipText);
+      setSourceLabel(lang === 'he' ? 'הודבק מהלוח' : 'Pasted from clipboard');
       setPastedFeedback(true);
       setTimeout(() => setPastedFeedback(false), 2000);
     } catch {
+      setManualOpen(true);
       setErrorMsg(
         lang === 'he'
-          ? 'הדפדפן חסם גישה ללוח — לחץ בתוך העורך למטה והדבק באמצעות Ctrl/⌘+V.'
-          : 'Clipboard access was blocked — click inside the editor below and press Ctrl/⌘+V.',
+          ? 'הדפדפן חסם גישה ללוח — הדבק ישירות בתיבה למטה (Ctrl/⌘+V).'
+          : 'Clipboard access was blocked — paste directly in the box below (Ctrl/⌘+V).',
       );
     }
   }
 
-  async function handleCopyCurrentJson() {
+  async function handleFileUpload(file: File | undefined) {
+    if (!file) return;
+    setErrorMsg(null);
     try {
-      await navigator.clipboard.writeText(draftJson);
-      setCopiedJson(true);
-      setTimeout(() => setCopiedJson(false), 2000);
+      const text = await file.text();
+      if (!text.trim()) {
+        setErrorMsg(lang === 'he' ? 'הקובץ ריק.' : 'The selected file is empty.');
+        return;
+      }
+      setIncomingJson(text);
+      setSourceLabel(file.name);
+    } catch {
+      setErrorMsg(lang === 'he' ? 'לא ניתן לקרוא את הקובץ.' : 'Unable to read the selected file.');
+    }
+  }
+
+  async function handleCopyCurrentJson() {
+    setErrorMsg(null);
+    try {
+      const serialized = serializeCourseToSchemaV11Json({
+        course,
+        modules,
+        topics,
+        assignments,
+      });
+      await navigator.clipboard.writeText(serialized);
+      setCopiedCurrent(true);
+      setTimeout(() => setCopiedCurrent(false), 2000);
     } catch {
       showToast(
-        lang === 'he' ? 'העתקה נחסמה — סמן והעתק ישירות מהעורך.' : 'Clipboard blocked — copy directly from the editor.',
+        lang === 'he' ? 'העתקה ללוח נחסמה על ידי הדפדפן.' : 'Clipboard copy was blocked by the browser.',
         'error',
       );
     }
   }
 
-  function handleFormatJson() {
-    try {
-      const obj = JSON.parse(draftJson);
-      setDraftJson(JSON.stringify(obj, null, 2));
-      setErrorMsg(null);
-    } catch {
-      setErrorMsg(
-        lang === 'he'
-          ? 'לא ניתן לעצב: יש שגיאת תחביר ב-JSON.'
-          : 'Cannot format: fix JSON syntax errors first.',
-      );
-    }
+  function handleLoadCurrentIntoManualEditor() {
+    const serialized = serializeCourseToSchemaV11Json({
+      course,
+      modules,
+      topics,
+      assignments,
+    });
+    setIncomingJson(serialized);
+    setSourceLabel(lang === 'he' ? 'JSON נוכחי נטען לעריכה' : 'Current course JSON loaded');
+    setManualOpen(true);
+    setErrorMsg(null);
   }
 
   async function handleCopyCorrection() {
     if (!parsed || parsed.errors.length === 0) return;
-    const text = buildValueFreeCorrectionRequest(parsed.errors);
+    const text = buildJsonFixPrompt({
+      errors: parsed.errors,
+      customTemplate: syncedPrefs?.promptTemplates?.jsonFix,
+    });
     try {
       await navigator.clipboard.writeText(text);
       setCopiedCorrection(true);
@@ -178,8 +205,8 @@ export function EditCourseJsonModal({
     <Modal
       open={open}
       onClose={onClose}
-      title={lang === 'he' ? `עריכת JSON · ${course.title}` : `Edit Course JSON · ${course.title}`}
-      maxWidth="max-w-4xl"
+      title={lang === 'he' ? `עדכון JSON · ${course.title}` : `Update Course JSON · ${course.title}`}
+      maxWidth="max-w-2xl"
       footer={
         <>
           <SecondaryButton onClick={onClose}>{t.actions.cancel}</SecondaryButton>
@@ -187,7 +214,7 @@ export function EditCourseJsonModal({
             onClick={() => void handleSave()}
             disabled={
               submitting ||
-              !hasUnsavedChanges ||
+              !incomingJson.trim() ||
               !parsed?.valid ||
               parsed.kind !== 'studyos-course'
             }
@@ -198,68 +225,157 @@ export function EditCourseJsonModal({
       }
     >
       <div className="space-y-4">
-        {/* Progress preservation & toolbar */}
-        <div className="rounded-lg border border-[#F4F3EF]/[0.085] bg-[#0A0C0F] p-3.5 space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2 text-xs text-[#A9A8A1]">
-              <Code2 className="h-4 w-4 text-[#C8FF2E] shrink-0" />
-              <span>
-                {lang === 'he'
-                  ? 'שמירה על externalId קיימים משמרת ב-100% שליטה, תרגול, זמני צפייה, סימניות ומבחנים.'
-                  : 'Keeping existing externalId values preserves 100% of mastery, practice, video progress, bookmarks, and exams.'}
-              </span>
-            </div>
+        {/* Paste-First Action Panel — zero giant JSON rendered into DOM */}
+        <div className="rounded-lg border border-[#F4F3EF]/[0.085] bg-[#0A0C0F] p-4 space-y-3.5">
+          <div className="flex items-start gap-2.5 text-xs text-[#A9A8A1] leading-relaxed">
+            <Code2 className="h-4 w-4 text-[#C8FF2E] shrink-0 mt-0.5" />
+            <span>
+              {lang === 'he'
+                ? 'הדבק JSON מעודכן של הקורס כדי לעדכן מודולים, נושאים וקישורים. שמירה על externalId קיימים משמרת ב-100% שליטה, תרגול, זמני צפייה, סימניות ומבחנים.'
+                : 'Paste a new course JSON to update modules, topics, and links. Keeping existing externalId values preserves 100% of mastery, practice, video progress, bookmarks, and exams.'}
+            </span>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => void handlePasteFromClipboard()}
-              className="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-md bg-[#C8FF2E] px-3 py-1.5 text-xs font-semibold text-[#080A04] hover:bg-[#D6FF5C] transition-colors cursor-pointer"
+              className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-md bg-[#C8FF2E] px-4 py-2 text-sm font-semibold text-[#080A04] hover:bg-[#D6FF5C] active:scale-[0.985] transition-all cursor-pointer"
             >
               {pastedFeedback ? (
-                <Check className="h-3.5 w-3.5" />
+                <Check className="h-4 w-4" />
               ) : (
-                <ClipboardPaste className="h-3.5 w-3.5" />
+                <ClipboardPaste className="h-4 w-4" />
               )}
               <span>
                 {pastedFeedback
                   ? lang === 'he'
-                    ? 'הודבק מהלוח'
-                    : 'Pasted JSON'
+                    ? 'ה-JSON הודבק'
+                    : 'JSON Pasted'
                   : lang === 'he'
-                    ? 'הדבקת JSON מהלוח'
-                    : 'Paste JSON'}
+                    ? 'הדבקת JSON חדש'
+                    : 'Paste New JSON'}
               </span>
             </button>
 
-            <SecondaryButton onClick={() => void handleCopyCurrentJson()} className="min-h-[36px] px-3 py-1.5 text-xs">
-              {copiedJson ? <Check className="h-3.5 w-3.5 text-[#C8FF2E]" /> : <Copy className="h-3.5 w-3.5" />}
+            <SecondaryButton
+              onClick={() => fileInputRef.current?.click()}
+              className="min-h-[40px] px-3.5 py-2 text-xs"
+            >
+              <FileUp className="h-3.5 w-3.5" />
+              <span>{lang === 'he' ? 'העלאת קובץ .json' : 'Upload .json'}</span>
+            </SecondaryButton>
+
+            <SecondaryButton
+              onClick={() => void handleCopyCurrentJson()}
+              className="min-h-[40px] px-3.5 py-2 text-xs"
+            >
+              {copiedCurrent ? (
+                <Check className="h-3.5 w-3.5 text-[#C8FF2E]" />
+              ) : (
+                <Copy className="h-3.5 w-3.5" />
+              )}
               <span>
-                {copiedJson
+                {copiedCurrent
                   ? t.actions.copied
                   : lang === 'he'
                     ? 'העתקת JSON נוכחי'
-                    : 'Copy JSON'}
+                    : 'Copy Current JSON'}
               </span>
             </SecondaryButton>
 
-            <SecondaryButton onClick={handleFormatJson} className="min-h-[36px] px-3 py-1.5 text-xs">
-              <Sparkles className="h-3.5 w-3.5" />
-              <span>{lang === 'he' ? 'עיצוב JSON' : 'Format'}</span>
-            </SecondaryButton>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept=".json,application/json"
+              className="hidden"
+              onChange={(e) => {
+                void handleFileUpload(e.target.files?.[0]);
+                e.target.value = '';
+              }}
+            />
+          </div>
 
-            {hasUnsavedChanges && (
-              <SecondaryButton
+          {/* Loaded payload chip (never dumps raw JSON onto screen) */}
+          {incomingJson.trim().length > 0 && (
+            <div className="flex items-center justify-between gap-2 rounded-md border border-[#F4F3EF]/[0.08] bg-[#111419] px-3 py-2 text-xs">
+              <div className="flex items-center gap-2 min-w-0 text-[#F4F3EF]">
+                <span className="truncate font-medium">
+                  {sourceLabel ?? (lang === 'he' ? 'JSON נטען' : 'JSON loaded')}
+                </span>
+                <MetaDot />
+                <span className="font-mono text-[11px] text-[#A9A8A1] tabular-nums shrink-0">
+                  {formatByteSize(incomingJson)}
+                </span>
+              </div>
+              <button
+                type="button"
                 onClick={() => {
-                  setDraftJson(initialJson);
+                  setIncomingJson('');
+                  setSourceLabel(null);
                   setErrorMsg(null);
                 }}
-                className="min-h-[36px] px-3 py-1.5 text-xs"
+                aria-label={lang === 'he' ? 'ניקוי JSON' : 'Clear pasted JSON'}
+                className="inline-flex items-center gap-1 rounded px-2 py-1 text-[11px] text-[#A9A8A1] hover:bg-[#F4F3EF]/[0.06] hover:text-[#F87171] transition-colors cursor-pointer shrink-0"
               >
-                <RotateCcw className="h-3.5 w-3.5" />
-                <span>{lang === 'he' ? 'איפוס' : 'Reset'}</span>
-              </SecondaryButton>
+                <Trash2 className="h-3 w-3" />
+                <span>{lang === 'he' ? 'ניקוי' : 'Clear'}</span>
+              </button>
+            </div>
+          )}
+
+          {/* Optional collapsible manual paste / fallback box */}
+          <div className="pt-1 border-t border-[#F4F3EF]/[0.06]">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={() => setManualOpen((prev) => !prev)}
+                aria-expanded={manualOpen}
+                className="inline-flex items-center gap-1.5 text-xs text-[#A9A8A1] hover:text-[#F4F3EF] transition-colors cursor-pointer"
+              >
+                {manualOpen ? (
+                  <ChevronUp className="h-3.5 w-3.5" />
+                ) : (
+                  <ChevronDown className="h-3.5 w-3.5" />
+                )}
+                <span>
+                  {lang === 'he'
+                    ? 'הדבקה ידנית (Ctrl/⌘+V) או עריכת טקסט'
+                    : 'Paste manually (Ctrl/⌘+V) or inspect text'}
+                </span>
+              </button>
+
+              {manualOpen && !incomingJson.trim() && (
+                <button
+                  type="button"
+                  onClick={handleLoadCurrentIntoManualEditor}
+                  className="text-xs text-[#C8FF2E] hover:text-[#D6FF5C] transition-colors cursor-pointer"
+                >
+                  {lang === 'he' ? 'טעינת ה-JSON הנוכחי לעורך' : 'Load current JSON'}
+                </button>
+              )}
+            </div>
+
+            {manualOpen && (
+              <div className="mt-2.5">
+                <label htmlFor="edit-course-json-editor" className="sr-only">
+                  Paste new course JSON
+                </label>
+                <textarea
+                  id="edit-course-json-editor"
+                  rows={6}
+                  dir="ltr"
+                  spellCheck={false}
+                  value={incomingJson}
+                  placeholder='{"schemaVersion":"1.1","kind":"studyos-course","course":{...}}'
+                  onChange={(e) => {
+                    setIncomingJson(e.target.value);
+                    setSourceLabel(lang === 'he' ? 'הודבק ידנית' : 'Manual paste');
+                    setErrorMsg(null);
+                  }}
+                  className="w-full rounded-lg border border-[#F4F3EF]/[0.11] bg-[#08090B] p-3 font-mono text-xs leading-relaxed text-[#F4F3EF] placeholder:text-[#76756E] focus:border-[#C8FF2E]/50 focus:outline-none"
+                />
+              </div>
             )}
           </div>
         </div>
@@ -273,31 +389,12 @@ export function EditCourseJsonModal({
           </div>
         )}
 
-        {/* Code Editor */}
-        <div>
-          <label htmlFor="edit-course-json-editor" className="sr-only">
-            Course JSON editor
-          </label>
-          <textarea
-            id="edit-course-json-editor"
-            rows={11}
-            dir="ltr"
-            spellCheck={false}
-            value={draftJson}
-            onChange={(e) => {
-              setDraftJson(e.target.value);
-              setErrorMsg(null);
-            }}
-            className="w-full min-h-[210px] max-h-[36vh] rounded-lg border border-[#F4F3EF]/[0.11] bg-[#0A0C0F] p-3.5 font-mono text-xs leading-relaxed text-[#F4F3EF] focus:border-[#C8FF2E]/50 focus:outline-none"
-          />
-        </div>
-
         {/* Live Validation & Non-Destructive Diff Summary */}
         {parsed && (
-          <div className="rounded-lg border border-[#F4F3EF]/[0.085] bg-[#0A0C0F] p-3.5 space-y-2.5">
+          <div className="rounded-lg border border-[#F4F3EF]/[0.085] bg-[#0A0C0F] p-4 space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
               <span className="font-semibold text-[#F4F3EF]">
-                {lang === 'he' ? 'אימות ותצוגת שינויים' : 'Live Validation & Change Preview'}
+                {lang === 'he' ? 'אימות ותצוגת שינויים' : 'Validation & Change Preview'}
               </span>
               <span
                 className={`font-mono font-medium ${
@@ -307,20 +404,16 @@ export function EditCourseJsonModal({
                 }`}
               >
                 {parsed.valid && parsed.kind === 'studyos-course'
-                  ? hasUnsavedChanges
-                    ? lang === 'he'
-                      ? 'תקין · מוכן לשמירה'
-                      : 'Valid Schema v1.1 · Ready to save'
-                    : lang === 'he'
-                      ? 'תקין · ללא שינויים'
-                      : 'Valid Schema v1.1 · No edits yet'
+                  ? lang === 'he'
+                    ? 'תקין · מוכן לשמירה'
+                    : 'Valid Schema v1.1 · Ready to save'
                   : parsed.kind === 'studyos-module'
                     ? 'Expected studyos-course JSON (not studyos-module)'
                     : `${parsed.errors.length} validation error(s)`}
               </span>
             </div>
 
-            {diff && hasUnsavedChanges && (
+            {diff && (
               <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11px] text-[#A9A8A1] tabular-nums">
                 <span>
                   Modules: <span className="text-[#C8FF2E]">+{diff.modulesAdded}</span> / ~{diff.modulesUpdated}

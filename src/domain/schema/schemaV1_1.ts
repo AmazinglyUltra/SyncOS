@@ -301,7 +301,7 @@ export function generateAiFormattingPrompt(existingCourseMap?: EducationalIdMapE
     'Convert the complete curriculum already researched in this conversation into a StudyOS v1.1 JSON import.',
     '',
     'ZERO-MISTAKE JSON CONTRACT (follow every rule strictly):',
-    '1. Output ONLY ONE valid UTF-8 JSON object (no surrounding prose, apologies, or extra code blocks). If the curriculum is very large, output a course shell (modules: []) followed by individual studyos-module JSON objects in prerequisite order.',
+    '1. MANDATORY MARKDOWN CODE BLOCK (FOR COPY BUTTON): Wrap the ENTIRE JSON inside ONE single fenced Markdown code block starting with ```json on its own line and ending with ``` on its own line so Gemini displays the built-in Copy button. Write ZERO intro, apologies, or commentary before or after it. If the curriculum is very large, output a course shell (modules: []) followed by individual studyos-module JSON objects in prerequisite order.',
     '2. Preserve all selected videos, original titles, lecturers, URLs, verified timestamps, syllabus order, Hebrew and English aliases, prerequisites, priorities (essential, recommended, optional), and alternative resources. Do not conduct new research or shorten the list; respect later corrections in the conversation.',
     '3. ASCII-ONLY UNIQUE IDs: Every `externalId` MUST match `^[a-zA-Z0-9][a-zA-Z0-9._-]{0,99}$` (lowercase English letters, digits, hyphens — NEVER Hebrew, spaces, or bare numbers like "1"). Reuse supplied externalIds exactly when updating; never duplicate an externalId within the same entity type.',
     '4. Leading-zero string codes: Preserve university course codes as strings (e.g. "0300141", "0400011"). Omit `code` if unknown.',
