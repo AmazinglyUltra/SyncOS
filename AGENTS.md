@@ -1,6 +1,6 @@
 # AGENTS.md — StudyOS Engineering Guardrails
 
-Read `STUDYOS-MASTER-PLAN.md` and `IMPLEMENTATION-STATUS.md` before making any changes.
+Read `STUDYOS-MASTER-PLAN.md`, `SIGNAL-DESIGN-SYSTEM.md`, and `IMPLEMENTATION-STATUS.md` before making any changes.
 
 ## Non-Negotiable Architectural Invariants
 

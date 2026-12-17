@@ -10,3 +10,4 @@ coverage/
 studyos-backup-*.json
 .playwright-cli/
 playwright-report/
+firebase-applet-config.json

@@ -392,29 +392,29 @@ export function YouTubeStudyPlayer({
     completion.watchedRatio !== null ? Math.round(completion.watchedRatio * 100) : null;
 
   return (
-    <section className="rounded-xl border border-[#2A3441] bg-[#151B23] overflow-hidden">
+    <section className="rounded-lg border border-[#F4F3EF]/[0.1] bg-[#111419] overflow-hidden">
       {/* Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-[#2A3441] text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-[#F4F3EF]/[0.08] text-xs">
         <div className="flex items-center gap-2 min-w-0">
-          <span className="font-medium text-[#F0F4F8] truncate">{assignment.title}</span>
+          <span className="font-medium text-[#F4F3EF] truncate">{assignment.title}</span>
           {watchedPct !== null && (
-            <span className="font-mono text-[11px] text-[#34D399] tabular-nums shrink-0">
+            <span className="font-mono text-[11px] text-[#C8FF2E] tabular-nums shrink-0">
               {watchedPct}% {lang === 'he' ? 'נצפה' : 'watched'}
             </span>
           )}
         </div>
         <div className="flex flex-wrap items-center gap-2 shrink-0">
           {/* Speed selector */}
-          <div className="inline-flex items-center rounded-md border border-[#2A3441] bg-[#0D1117] p-0.5">
+          <div className="inline-flex items-center rounded-md border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] p-0.5">
             {SPEED_OPTIONS.map((sp) => (
               <button
                 key={sp}
                 type="button"
                 onClick={() => void updateSyncedPreferences({ defaultPlaybackSpeed: sp })}
-                className={`rounded px-1.5 py-0.5 text-[11px] font-mono cursor-pointer transition-colors ${
+                className={`rounded-[3px] px-1.5 py-0.5 text-[11px] font-mono cursor-pointer transition-colors ${
                   playbackSpeed === sp
-                    ? 'bg-[#2563EB] text-white'
-                    : 'text-[#8B98A8] hover:text-[#F0F4F8]'
+                    ? 'bg-[#C8FF2E] text-[#080A04] font-semibold'
+                    : 'text-[#A9A8A1] hover:text-[#F4F3EF]'
                 }`}
               >
                 {sp}x
@@ -426,11 +426,11 @@ export function YouTubeStudyPlayer({
             href={youtubeWatchUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 rounded-md border border-[#2A3441] bg-[#0D1117] px-2.5 py-1 text-[#60A5FA] hover:bg-[#1E2631]"
+            className="inline-flex items-center gap-1 rounded-md border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-2.5 py-1 text-[#C8FF2E] hover:bg-[#161A21]"
           >
             <span>{lang === 'he' ? 'פתיחה ב-YouTube' : 'Open on YouTube'}</span>
             {currentSeconds > 0 && (
-              <Ltr className="font-mono text-[11px] text-[#93C5FD]">
+              <Ltr className="text-[11px] text-[#38BDF8]">
                 @{formatClock(currentSeconds)}
               </Ltr>
             )}
@@ -444,7 +444,7 @@ export function YouTubeStudyPlayer({
               onClose();
             }}
             aria-label="Close video player"
-            className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[#9AA5B4] hover:text-[#F0F4F8] cursor-pointer"
+            className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[#A9A8A1] hover:text-[#F4F3EF] cursor-pointer"
           >
             <X className="h-3.5 w-3.5" />
           </button>
@@ -454,13 +454,13 @@ export function YouTubeStudyPlayer({
       {/* Video Surface */}
       <div className="aspect-video w-full bg-black relative">
         {isOffline || playerError ? (
-          <div className="h-full w-full flex flex-col items-center justify-center p-6 text-center space-y-3 bg-[#0D1117]">
+          <div className="h-full w-full flex flex-col items-center justify-center p-6 text-center space-y-3 bg-[#08090B]">
             {isOffline ? (
-              <WifiOff className="h-8 w-8 text-[#9AA5B4]" />
+              <WifiOff className="h-8 w-8 text-[#A9A8A1]" />
             ) : (
-              <ExternalLink className="h-8 w-8 text-[#60A5FA]" />
+              <ExternalLink className="h-8 w-8 text-[#C8FF2E]" />
             )}
-            <p className="text-sm text-[#E2E8F0] max-w-md">
+            <p className="text-sm text-[#F4F3EF] max-w-md">
               {isOffline
                 ? lang === 'he'
                   ? 'אין חיבור לאינטרנט — YouTube אינו זמין אופליין, אך ניתן להמשיך לעדכן שליטה ותרגול.'
@@ -471,7 +471,7 @@ export function YouTubeStudyPlayer({
               href={youtubeWatchUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#2563EB] px-4 py-2 text-xs font-semibold text-white hover:bg-[#3B82F6]"
+              className="inline-flex items-center gap-1.5 rounded-md bg-[#C8FF2E] px-4 py-2 text-xs font-semibold text-[#080A04] hover:bg-[#D6FF5C]"
             >
               <span>{lang === 'he' ? 'פתיחה ישירה ב-YouTube' : 'Open on YouTube'}</span>
               <ExternalLink className="h-3.5 w-3.5" />
@@ -483,8 +483,8 @@ export function YouTubeStudyPlayer({
       </div>
 
       {/* Playback Status & Manual Override Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 border-t border-[#2A3441] bg-[#11161D] text-xs">
-        <div className="flex flex-wrap items-center gap-3 text-[#9AA5B4]">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 border-t border-[#F4F3EF]/[0.08] bg-[#0C0E12] text-xs">
+        <div className="flex flex-wrap items-center gap-3 text-[#A9A8A1]">
           <span className="inline-flex items-center gap-1 font-mono tabular-nums">
             <Clock className="h-3.5 w-3.5" />
             <Ltr>
@@ -496,7 +496,7 @@ export function YouTubeStudyPlayer({
           </span>
           <span
             className={
-              completion.isComplete ? 'text-[#34D399] font-medium' : 'text-[#8B98A8]'
+              completion.isComplete ? 'text-[#C8FF2E] font-medium' : 'text-[#A9A8A1]'
             }
           >
             {completion.source === 'manual_complete'
@@ -528,9 +528,9 @@ export function YouTubeStudyPlayer({
                 completion.isComplete ? 'manual_incomplete' : 'manual_complete',
               )
             }
-            className="inline-flex items-center gap-1 rounded-md border border-[#2A3441] bg-[#151B23] px-2.5 py-1 text-[#E2E8F0] hover:bg-[#1E2631] cursor-pointer"
+            className="inline-flex items-center gap-1 rounded-md border border-[#F4F3EF]/[0.1] bg-[#161A21] px-2.5 py-1 text-[#F4F3EF] hover:border-[#C8FF2E]/45 cursor-pointer"
           >
-            <CheckCircle2 className="h-3.5 w-3.5 text-[#34D399]" />
+            <CheckCircle2 className="h-3.5 w-3.5 text-[#C8FF2E]" />
             <span>
               {completion.isComplete
                 ? lang === 'he'
@@ -550,7 +550,7 @@ export function YouTubeStudyPlayer({
                 assignment.currentTarget.targetRevisionId,
               )
             }
-            className="inline-flex items-center gap-1 rounded-md border border-[#2A3441] bg-[#151B23] px-2.5 py-1 text-[#9AA5B4] hover:text-[#F0F4F8] cursor-pointer"
+            className="inline-flex items-center gap-1 rounded-md border border-[#F4F3EF]/[0.1] bg-[#161A21] px-2.5 py-1 text-[#A9A8A1] hover:text-[#F4F3EF] cursor-pointer"
           >
             <RotateCcw className="h-3 w-3" />
             <span>{lang === 'he' ? 'איפוס צפייה' : 'Reset'}</span>
@@ -560,8 +560,8 @@ export function YouTubeStudyPlayer({
 
       {/* Clickable Chapters (when present) */}
       {assignment.currentTarget.chapters.length > 0 && (
-        <div className="px-4 py-3 border-t border-[#2A3441] bg-[#0D1117]/70 space-y-2">
-          <div className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-[#8B98A8]">
+        <div className="px-4 py-3 border-t border-[#F4F3EF]/[0.08] bg-[#0A0C0F] space-y-2">
+          <div className="flex items-center gap-1.5 signal-kicker">
             <ListVideo className="h-3.5 w-3.5" />
             <span>{lang === 'he' ? 'פרקי הסרטון' : 'Chapters'}</span>
           </div>
@@ -571,9 +571,9 @@ export function YouTubeStudyPlayer({
                 key={`${ch.timeSeconds}-${idx}`}
                 type="button"
                 onClick={() => seekTo(ch.timeSeconds)}
-                className="inline-flex items-center gap-1.5 rounded-md border border-[#2A3441] bg-[#151B23] px-2.5 py-1 text-xs text-[#E2E8F0] hover:border-[#60A5FA] cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-md border border-[#F4F3EF]/[0.1] bg-[#111419] px-2.5 py-1 text-xs text-[#F4F3EF] hover:border-[#C8FF2E]/50 cursor-pointer"
               >
-                <Ltr className="font-mono text-[11px] text-[#60A5FA]">
+                <Ltr className="text-[11px] text-[#C8FF2E]">
                   {formatClock(ch.timeSeconds)}
                 </Ltr>
                 <span>{lang === 'he' && ch.titleHe ? ch.titleHe : ch.title}</span>

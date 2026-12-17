@@ -385,24 +385,24 @@ export function SettingsPage() {
   return (
     <div className="space-y-7 max-w-4xl">
       <div className="space-y-1 border-b border-white/[0.08] pb-5">
-        <h2 className="text-3xl font-semibold tracking-tight text-[#F3F6FA]">
+        <h2 className="text-3xl font-semibold tracking-tight text-[#F4F3EF]">
           {t.settings.title}
         </h2>
-        <p className="text-sm text-[#9BA7B8]">{t.settings.subtitle}</p>
+        <p className="text-sm text-[#A9A8A1]">{t.settings.subtitle}</p>
       </div>
 
       {/* Cross-Device Cloud Sync (Google Sign-In) */}
-      <section className="rounded-2xl surface-panel p-6 space-y-4">
+      <section className="rounded-lg surface-panel p-6 space-y-4">
         <div className="space-y-1">
-          <h3 className="text-sm font-semibold text-[#F3F6FA] flex items-center gap-2">
-            <Cloud className="h-4 w-4 text-[#60A5FA]" />
+          <h3 className="text-sm font-semibold text-[#F4F3EF] flex items-center gap-2">
+            <Cloud className="h-4 w-4 text-[#C8FF2E]" />
             <span>
               {lang === 'he'
                 ? 'סנכרון ענן בין מכשירים (Google)'
                 : 'Cross-Device Cloud Sync (Google Sign-In)'}
             </span>
           </h3>
-          <p className="text-xs leading-relaxed text-[#9BA7B8]">
+          <p className="text-xs leading-relaxed text-[#A9A8A1]">
             {lang === 'he'
               ? 'שמור את הקורסים, ההתקדמות, יומן הטעויות וההעדפות שלך מסונכרנים אוטומטית בין Windows, MacBook, iPad ו-iPhone. בסיס הנתונים המקומי נשאר זמין תמיד גם ללא אינטרנט.'
               : 'Keep your courses, mastery progress, watched timestamps, mistake journal, and preferences automatically synced across Windows, MacBook, iPad, and iPhone. Your local database stays instant and available offline.'}
@@ -410,14 +410,14 @@ export function SettingsPage() {
         </div>
 
         {cloudSyncBlockedByDev ? (
-          <div className="rounded-xl border border-[#F59E0B]/30 bg-[#F59E0B]/[0.06] p-4 space-y-3">
+          <div className="rounded-lg border border-[#F59E0B]/30 bg-[#F59E0B]/[0.06] p-4 space-y-3">
             <div className="text-xs font-medium text-[#FDE68A]">
               {lang === 'he'
                 ? 'סנכרון הענן מושהה אוטומטית בסביבת הבדיקה כדי ששינויי ניסוי לא ייגעו בחשבון החי שלך.'
                 : 'Cloud sync is paused automatically in this Test Environment so test changes never touch your live account.'}
             </div>
             <SecondaryButton onClick={enableDevCloudSync}>
-              <Cloud className="h-4 w-4 text-[#60A5FA]" />
+              <Cloud className="h-4 w-4 text-[#C8FF2E]" />
               <span>
                 {lang === 'he' ? 'אפשר סנכרון להפעלה זו בלבד' : 'Enable Cloud Sync for This Session'}
               </span>
@@ -425,15 +425,15 @@ export function SettingsPage() {
           </div>
         ) : user ? (
           <div className="space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-black/25 px-4 py-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-white/[0.08] bg-black/25 px-4 py-3.5">
               <div className="space-y-0.5 min-w-0">
-                <div className="text-sm font-medium text-[#F3F6FA] truncate">
+                <div className="text-sm font-medium text-[#F4F3EF] truncate">
                   {user.displayName || 'Google Account'}
                 </div>
-                <div className="text-xs text-[#9BA7B8] truncate">
+                <div className="text-xs text-[#A9A8A1] truncate">
                   <Ltr>{user.email ?? user.uid}</Ltr>
                 </div>
-                <div className="text-xs text-[#8B98A8] pt-0.5">
+                <div className="text-xs text-[#A9A8A1] pt-0.5">
                   {syncStatus === 'syncing' || syncStatus === 'connecting'
                     ? 'Syncing changes...'
                     : syncStatus === 'offline'
@@ -475,7 +475,7 @@ export function SettingsPage() {
                 <span>{lang === 'he' ? 'החזר הגנת בדיקה' : 'Pause in Test Env'}</span>
               </SecondaryButton>
             )}
-            <span className="text-xs text-[#8B98A8]">
+            <span className="text-xs text-[#A9A8A1]">
               {lang === 'he'
                 ? 'כרגע במצב מקומי בלבד (אופליין).'
                 : 'Currently local-only on this browser.'}
@@ -485,13 +485,13 @@ export function SettingsPage() {
       </section>
 
       {/* Install StudyOS (Offline App / PWA) */}
-      <section className="rounded-2xl surface-panel p-6 space-y-3">
+      <section className="rounded-lg surface-panel p-6 space-y-3">
         <div className="space-y-1">
-          <h3 className="text-sm font-semibold text-[#F3F6FA] flex items-center gap-2">
-            <Smartphone className="h-4 w-4 text-[#60A5FA]" />
+          <h3 className="text-sm font-semibold text-[#F4F3EF] flex items-center gap-2">
+            <Smartphone className="h-4 w-4 text-[#C8FF2E]" />
             <span>{lang === 'he' ? 'התקנת StudyOS כאפליקציה' : 'Install StudyOS App (Offline PWA)'}</span>
           </h3>
-          <p className="text-xs leading-relaxed text-[#9BA7B8]">
+          <p className="text-xs leading-relaxed text-[#A9A8A1]">
             {lang === 'he'
               ? 'התקן את StudyOS על שולחן העבודה או על מסך הבית באייפון/אייפד לגישה מהירה גם ללא חיבור לאינטרנט.'
               : 'Install StudyOS on your desktop, iPad, or iPhone home screen for distraction-free standalone study and full offline access.'}
@@ -501,15 +501,15 @@ export function SettingsPage() {
       </section>
 
       {/* Language & Direction */}
-      <section className="rounded-2xl surface-panel p-6 space-y-4">
-        <h3 className="text-sm font-semibold text-[#F3F6FA]">{t.settings.languageSection}</h3>
+      <section className="rounded-lg surface-panel p-6 space-y-4">
+        <h3 className="text-sm font-semibold text-[#F4F3EF]">{t.settings.languageSection}</h3>
         <div className="flex flex-wrap items-center gap-3">
-          <div className="inline-flex rounded-xl border border-white/[0.08] bg-black/25 p-1">
+          <div className="inline-flex rounded-lg border border-white/[0.08] bg-black/25 p-1">
             <button
               type="button"
               onClick={() => void setLanguage('en')}
               className={`px-3.5 py-1.5 rounded-md text-xs font-medium cursor-pointer ${
-                lang === 'en' ? 'bg-[#1E2631] text-[#F0F4F8]' : 'text-[#9AA5B4]'
+                lang === 'en' ? 'bg-[#161A21] text-[#F4F3EF]' : 'text-[#A9A8A1]'
               }`}
             >
               English (LTR)
@@ -518,21 +518,21 @@ export function SettingsPage() {
               type="button"
               onClick={() => void setLanguage('he')}
               className={`px-3.5 py-1.5 rounded-md text-xs font-medium cursor-pointer ${
-                lang === 'he' ? 'bg-[#1E2631] text-[#F0F4F8]' : 'text-[#9AA5B4]'
+                lang === 'he' ? 'bg-[#161A21] text-[#F4F3EF]' : 'text-[#A9A8A1]'
               }`}
             >
               עברית (RTL)
             </button>
           </div>
-          <span className="text-xs text-[#9AA5B4]">
+          <span className="text-xs text-[#A9A8A1]">
             {t.settings.timezoneLabel}: <Ltr>Asia/Jerusalem</Ltr>
           </span>
         </div>
       </section>
 
       {/* YouTube Premium & Embed Preference */}
-      <section className="rounded-2xl surface-panel p-6 space-y-3">
-        <h3 className="text-sm font-semibold text-[#F3F6FA]">{t.settings.youtubeSection}</h3>
+      <section className="rounded-lg surface-panel p-6 space-y-3">
+        <h3 className="text-sm font-semibold text-[#F4F3EF]">{t.settings.youtubeSection}</h3>
         <div className="space-y-2.5 text-sm">
           <label className="flex items-start gap-3 cursor-pointer">
             <input
@@ -543,8 +543,8 @@ export function SettingsPage() {
               className="mt-1"
             />
             <div>
-              <div className="font-medium text-[#F0F4F8]">{t.settings.youtubeStandard}</div>
-              <p className="text-xs text-[#9AA5B4] mt-0.5">{t.settings.youtubeStandardHint}</p>
+              <div className="font-medium text-[#F4F3EF]">{t.settings.youtubeStandard}</div>
+              <p className="text-xs text-[#A9A8A1] mt-0.5">{t.settings.youtubeStandardHint}</p>
             </div>
           </label>
           <label className="flex items-start gap-3 cursor-pointer">
@@ -556,31 +556,31 @@ export function SettingsPage() {
               className="mt-1"
             />
             <div>
-              <div className="font-medium text-[#F0F4F8]">{t.settings.youtubeNoCookie}</div>
-              <p className="text-xs text-[#9AA5B4] mt-0.5">{t.settings.youtubeNoCookieHint}</p>
+              <div className="font-medium text-[#F4F3EF]">{t.settings.youtubeNoCookie}</div>
+              <p className="text-xs text-[#A9A8A1] mt-0.5">{t.settings.youtubeNoCookieHint}</p>
             </div>
           </label>
         </div>
       </section>
 
       {/* Portable Backups (Google Drive / Local) */}
-      <section className="rounded-2xl surface-panel p-6 space-y-4">
+      <section className="rounded-lg surface-panel p-6 space-y-4">
         <div className="space-y-1">
-          <h3 className="text-sm font-semibold text-[#F3F6FA]">{t.settings.backupSection}</h3>
-          <p className="text-xs leading-relaxed text-[#9AA5B4]">{t.settings.backupHint}</p>
+          <h3 className="text-sm font-semibold text-[#F4F3EF]">{t.settings.backupSection}</h3>
+          <p className="text-xs leading-relaxed text-[#A9A8A1]">{t.settings.backupHint}</p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 text-xs text-[#9AA5B4]">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-[#A9A8A1]">
           <span>
             {t.settings.lastExport}:{' '}
-            <strong className="text-[#F0F4F8] font-medium">
+            <strong className="text-[#F4F3EF] font-medium">
               {formatTimestamp(meta?.lastBackupExportAt)}
             </strong>
           </span>
           <MetaDot />
           <span>
             {t.settings.lastVerified}:{' '}
-            <strong className="text-[#F0F4F8] font-medium">
+            <strong className="text-[#F4F3EF] font-medium">
               {formatTimestamp(meta?.lastBackupVerifiedAt)}
             </strong>
           </span>
@@ -623,12 +623,12 @@ export function SettingsPage() {
         </div>
 
         {verifyResult && (
-          <div className="rounded-lg border border-[#2A3441] bg-[#0D1117] p-3.5 text-xs space-y-1.5">
+          <div className="rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] p-3.5 text-xs space-y-1.5">
             <div className={verifyResult.valid ? 'text-[#34D399] font-medium' : 'text-[#F87171] font-medium'}>
               {verifyResult.valid ? 'Read-Only Verification Passed (SHA-256 Verified)' : 'Verification Failed'}
             </div>
             {verifyResult.counts && (
-              <div className="text-[#9AA5B4] tabular-nums">
+              <div className="text-[#A9A8A1] tabular-nums">
                 {verifyResult.counts.academicYears} years · {verifyResult.counts.semesters} semesters ·{' '}
                 {verifyResult.counts.courses} courses · {verifyResult.counts.topics} topics ·{' '}
                 {verifyResult.counts.exams} exams · {verifyResult.counts.topicProgress} mastery records
@@ -646,14 +646,14 @@ export function SettingsPage() {
       {/* Editable Gemini Prompt Templates */}
       <section
         id="prompt-templates"
-        className="rounded-2xl surface-panel p-6 space-y-4 scroll-mt-20"
+        className="rounded-lg surface-panel p-6 space-y-4 scroll-mt-20"
       >
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="space-y-1">
-            <h3 className="text-sm font-semibold text-[#F3F6FA]">
+            <h3 className="text-sm font-semibold text-[#F4F3EF]">
               {t.settings.promptTemplatesSection}
             </h3>
-            <p className="text-xs leading-relaxed text-[#9AA5B4]">
+            <p className="text-xs leading-relaxed text-[#A9A8A1]">
               {t.settings.promptTemplatesHint}
             </p>
           </div>
@@ -670,7 +670,7 @@ export function SettingsPage() {
         </div>
 
         <div
-          className="grid grid-cols-2 sm:grid-cols-4 gap-1 rounded-lg border border-[#2A3441] bg-[#0D1117] p-1"
+          className="grid grid-cols-2 sm:grid-cols-4 gap-1 rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] p-1"
           role="tablist"
           aria-label="Prompt template editor tabs"
         >
@@ -690,8 +690,8 @@ export function SettingsPage() {
               onClick={() => setActiveTemplateTab(key)}
               className={`min-h-[36px] rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors truncate cursor-pointer ${
                 activeTemplateTab === key
-                  ? 'bg-[#1E2631] text-[#F0F4F8]'
-                  : 'text-[#9AA5B4] hover:text-[#F0F4F8]'
+                  ? 'bg-[#161A21] text-[#F4F3EF]'
+                  : 'text-[#A9A8A1] hover:text-[#F4F3EF]'
               }`}
             >
               {label}
@@ -701,13 +701,13 @@ export function SettingsPage() {
 
         <div className="space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span className={isActiveCustomized ? 'text-[#60A5FA] font-medium' : 'text-[#8B98A8]'}>
+            <span className={isActiveCustomized ? 'text-[#C8FF2E] font-medium' : 'text-[#A9A8A1]'}>
               {isActiveCustomized ? t.settings.templateStatusCustom : t.settings.templateStatusDefault}
             </span>
             <button
               type="button"
               onClick={() => void handleCopyActiveBuiltPrompt()}
-              className="inline-flex items-center gap-1.5 text-xs text-[#9AA5B4] hover:text-[#F0F4F8] cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs text-[#A9A8A1] hover:text-[#F4F3EF] cursor-pointer"
             >
               <Copy className="h-3.5 w-3.5" />
               <span>{lang === 'he' ? 'העתקת הפרומפט המלא' : 'Copy live prompt'}</span>
@@ -723,10 +723,10 @@ export function SettingsPage() {
             dir="ltr"
             value={templateDraft}
             onChange={(e) => setTemplateDraft(e.target.value)}
-            className="w-full rounded-lg border border-[#2A3441] bg-[#0D1117] p-3 font-mono text-xs leading-relaxed text-[#E2E8F0]"
+            className="w-full rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] p-3 font-mono text-xs leading-relaxed text-[#E2E8F0]"
           />
 
-          <p className="text-xs text-[#8B98A8] leading-relaxed">
+          <p className="text-xs text-[#A9A8A1] leading-relaxed">
             {activeTemplateTab === 'calendarExams'
               ? lang === 'he'
                 ? 'StudyOS ממלא אוטומטית את {{COURSE_LIST}} (עם מספרי הקורסים כולל אפסים מובילים) ואת {{CALENDAR_NAME}} בעת העתקת הפרומפט.'
@@ -753,17 +753,17 @@ export function SettingsPage() {
         </div>
 
         {/* Custom Gemini Gem URL */}
-        <div className="border-t border-[#2A3441] pt-4 space-y-2.5">
+        <div className="border-t border-[#F4F3EF]/[0.1] pt-4 space-y-2.5">
           <div className="space-y-1">
-            <h4 className="text-xs font-semibold text-[#F0F4F8] flex items-center gap-1.5">
-              <Sparkles className="h-3.5 w-3.5 text-[#60A5FA]" />
+            <h4 className="text-xs font-semibold text-[#F4F3EF] flex items-center gap-1.5">
+              <Sparkles className="h-3.5 w-3.5 text-[#C8FF2E]" />
               <span>
                 {lang === 'he'
                   ? 'קישור מותאם אישית ל-Gemini Gem (אופציונלי)'
                   : 'Custom Gemini Gem URL (Optional)'}
               </span>
             </h4>
-            <p className="text-xs leading-relaxed text-[#9AA5B4]">
+            <p className="text-xs leading-relaxed text-[#A9A8A1]">
               {lang === 'he'
                 ? 'הדבק את פרומפט המחקר פעם אחת בתוך Gemini Gem אישי ושמור כאן את הקישור שלו (https://gemini.google.com/...). כפתור ״פתיחת Gemini״ בהוספת קורס יפתח ישירות את ה-Gem שלך.'
                 : 'Tip: Paste the Research Prompt once into your own Gemini Gem instructions, then save its link here (https://gemini.google.com/...). Add Course will open your custom Gem directly instead of the default Gemini page.'}
@@ -780,7 +780,7 @@ export function SettingsPage() {
               }}
               placeholder="https://gemini.google.com/gem/..."
               aria-label="Custom Gemini Gem URL"
-              className="flex-1 min-w-[220px] rounded-lg border border-[#2A3441] bg-[#0D1117] px-3 py-2 text-xs font-mono text-[#F0F4F8]"
+              className="flex-1 min-w-[220px] rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-3 py-2 text-xs font-mono text-[#F4F3EF]"
             />
             <PrimaryButton type="submit">
               <span>{lang === 'he' ? 'שמירת קישור' : 'Save Gem URL'}</span>
@@ -791,7 +791,7 @@ export function SettingsPage() {
                   href={safeGeminiHref(syncedPrefs.customGeminiGemUrl)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#2A3441] bg-[#0D1117] px-3 py-1.5 text-xs font-medium text-[#60A5FA] hover:border-[#3B82F6]/60"
+                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-3 py-1.5 text-xs font-medium text-[#C8FF2E] hover:border-[#C8FF2E]/55"
                 >
                   <span>{lang === 'he' ? 'פתיחת Gem' : 'Open Gem'}</span>
                   <ExternalLink className="h-3.5 w-3.5" />
@@ -807,10 +807,10 @@ export function SettingsPage() {
       </section>
 
       {/* External AI Schema v1.1 Downloads */}
-      <section className="rounded-2xl surface-panel p-6 space-y-4">
+      <section className="rounded-lg surface-panel p-6 space-y-4">
         <div className="space-y-1">
-          <h3 className="text-sm font-semibold text-[#F3F6FA]">{t.settings.schemaSection}</h3>
-          <p className="text-xs text-[#9AA5B4]">{t.settings.schemaHint}</p>
+          <h3 className="text-sm font-semibold text-[#F4F3EF]">{t.settings.schemaSection}</h3>
+          <p className="text-xs text-[#A9A8A1]">{t.settings.schemaHint}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
@@ -864,15 +864,15 @@ export function SettingsPage() {
       </section>
 
       {/* Favorite Lecturers & Educational Channels */}
-      <section className="rounded-2xl surface-panel p-6 space-y-4">
+      <section className="rounded-lg surface-panel p-6 space-y-4">
         <div className="space-y-1">
-          <h3 className="text-sm font-semibold text-[#F3F6FA] flex items-center gap-1.5">
+          <h3 className="text-sm font-semibold text-[#F4F3EF] flex items-center gap-1.5">
             <Star className="h-4 w-4 text-[#FBBF24]" />
             <span>
               {lang === 'he' ? 'מרצים וערוצי לימוד מועדפים' : 'Favorite Lecturers & Channels'}
             </span>
           </h3>
-          <p className="text-xs leading-relaxed text-[#9AA5B4]">
+          <p className="text-xs leading-relaxed text-[#A9A8A1]">
             {lang === 'he'
               ? 'מרצים מועדפים מקבלים עדיפות בהמלצות הסברים חלופיים ומוכללים אוטומטית בפרומפט המחקר ב-Gemini (ללא הסתרת חומר חובה ממרצים אחרים).'
               : 'Favorite lecturers and channels are prioritized when surfacing alternative explanations and automatically included in the Gemini research prompt (essential material from other lecturers is never hidden).'}
@@ -886,7 +886,7 @@ export function SettingsPage() {
             onChange={(e) => setNewFavoriteLecturer(e.target.value)}
             placeholder={lang === 'he' ? 'למשל אביב צנזור, 3Blue1Brown...' : 'e.g. Aviv Censor, 3Blue1Brown, Prof. Leonard'}
             aria-label={lang === 'he' ? 'הוספת מרצה מועדף' : 'Add favorite lecturer or channel'}
-            className="flex-1 min-w-[200px] rounded-lg border border-[#2A3441] bg-[#0D1117] px-3 py-2 text-xs text-[#F0F4F8]"
+            className="flex-1 min-w-[200px] rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-3 py-2 text-xs text-[#F4F3EF]"
           />
           <SecondaryButton type="submit">
             <Plus className="h-3.5 w-3.5" />
@@ -895,15 +895,15 @@ export function SettingsPage() {
         </form>
 
         {(syncedPrefs?.favoriteLecturers ?? []).length > 0 ? (
-          <div className="divide-y divide-[#2A3441] rounded-lg border border-[#2A3441] bg-[#0D1117]">
+          <div className="divide-y divide-[#F4F3EF]/[0.08] rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F]">
             {(syncedPrefs?.favoriteLecturers ?? []).map((lec) => (
               <div key={lec} className="flex items-center justify-between gap-2 px-3.5 py-2 text-xs">
-                <span className="font-medium text-[#F0F4F8]">{lec}</span>
+                <span className="font-medium text-[#F4F3EF]">{lec}</span>
                 <button
                   type="button"
                   onClick={() => void toggleFavoriteLecturer(lec)}
                   aria-label={`Remove ${lec} from favorites`}
-                  className="text-[#9AA5B4] hover:text-[#F87171] cursor-pointer"
+                  className="text-[#A9A8A1] hover:text-[#F87171] cursor-pointer"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>
@@ -911,19 +911,19 @@ export function SettingsPage() {
             ))}
           </div>
         ) : (
-          <p className="text-xs text-[#6E7B8B]">
+          <p className="text-xs text-[#76756E]">
             {lang === 'he' ? 'טרם סומנו מרצים מועדפים.' : 'No favorite lecturers added yet.'}
           </p>
         )}
       </section>
 
       {/* Reusable Course Templates */}
-      <section className="rounded-2xl surface-panel p-6 space-y-4">
+      <section className="rounded-lg surface-panel p-6 space-y-4">
         <div className="space-y-1">
-          <h3 className="text-sm font-semibold text-[#F3F6FA]">
+          <h3 className="text-sm font-semibold text-[#F4F3EF]">
             {lang === 'he' ? 'תבניות קורסים שמורות' : 'Saved Course Templates'}
           </h3>
-          <p className="text-xs text-[#9AA5B4]">
+          <p className="text-xs text-[#A9A8A1]">
             {lang === 'he'
               ? 'תבניות שומרות מבנה סילבוס בלבד ללא התקדמות אישית או מבחנים. ניתן להשתמש בהן ב״הוספת קורס״.'
               : 'Templates preserve reusable syllabus structure without personal progress or exams. Instantiate them from Add Course → From Template.'}
@@ -931,14 +931,14 @@ export function SettingsPage() {
         </div>
 
         {courseTemplates && courseTemplates.length > 0 ? (
-          <div className="divide-y divide-[#2A3441] rounded-lg border border-[#2A3441] bg-[#0D1117]">
+          <div className="divide-y divide-[#F4F3EF]/[0.08] rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F]">
             {courseTemplates.map((tpl) => {
               const topicCount = tpl.modules.reduce((acc, m) => acc + m.topics.length, 0);
               return (
                 <div key={tpl.id} className="flex items-center justify-between gap-3 px-3.5 py-2.5 text-xs">
                   <div className="space-y-0.5 min-w-0">
-                    <div className="font-medium text-[#F0F4F8]">{tpl.name}</div>
-                    <div className="text-[#8B98A8] tabular-nums">
+                    <div className="font-medium text-[#F4F3EF]">{tpl.name}</div>
+                    <div className="text-[#A9A8A1] tabular-nums">
                       {tpl.modules.length} modules · {topicCount} topics
                       {tpl.description ? ` · ${tpl.description}` : ''}
                     </div>
@@ -947,7 +947,7 @@ export function SettingsPage() {
                     type="button"
                     onClick={() => void deleteCourseTemplate(tpl.id)}
                     aria-label={`Delete template ${tpl.name}`}
-                    className="p-1 text-[#9AA5B4] hover:text-[#F87171] cursor-pointer"
+                    className="p-1 text-[#A9A8A1] hover:text-[#F87171] cursor-pointer"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -956,7 +956,7 @@ export function SettingsPage() {
             })}
           </div>
         ) : (
-          <p className="text-xs text-[#6E7B8B]">
+          <p className="text-xs text-[#76756E]">
             {lang === 'he'
               ? 'אין עדיין תבניות שמורות. ניתן לשמור תבנית מכל דף קורס.'
               : 'No saved course templates yet. Open any course and click "Save as Template".'}
@@ -965,10 +965,10 @@ export function SettingsPage() {
       </section>
 
       {/* Sample Cleanup & Version Info */}
-      <section className="rounded-2xl surface-panel p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <section className="rounded-lg surface-panel p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
-          <h3 className="text-sm font-semibold text-[#F3F6FA]">{t.settings.demoSection}</h3>
-          <p className="text-xs text-[#9AA5B4]">{t.settings.demoHint}</p>
+          <h3 className="text-sm font-semibold text-[#F4F3EF]">{t.settings.demoSection}</h3>
+          <p className="text-xs text-[#A9A8A1]">{t.settings.demoHint}</p>
         </div>
         <SecondaryButton onClick={() => void handleClearDemo()}>
           <Trash2 className="h-4 w-4" />
@@ -976,7 +976,7 @@ export function SettingsPage() {
         </SecondaryButton>
       </section>
 
-      <div className="text-xs text-[#6E7B8B] flex flex-wrap items-center gap-2">
+      <div className="text-xs text-[#76756E] flex flex-wrap items-center gap-2">
         <span>StudyOS <Ltr>v{APP_VERSION}</Ltr></span>
         <MetaDot />
         <span>Local DB Schema <Ltr>v{CURRENT_DB_SCHEMA_VERSION}</Ltr></span>
@@ -1020,16 +1020,16 @@ export function SettingsPage() {
           <div className="space-y-4 text-sm">
             {pendingRestoreCheck.valid && pendingRestoreCheck.counts ? (
               <>
-                <p className="text-xs text-[#9AA5B4]">
+                <p className="text-xs text-[#A9A8A1]">
                   This validated backup will atomically replace your current local browser database.
                   Export a fresh backup first if you want to keep unsaved changes.
                 </p>
-                <div className="rounded-lg border border-[#2A3441] bg-[#0D1117] p-3.5 text-xs space-y-1 tabular-nums">
+                <div className="rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] p-3.5 text-xs space-y-1 tabular-nums">
                   <div className="text-[#34D399] font-medium">SHA-256 & Referential Integrity Verified</div>
-                  <div className="text-[#9AA5B4]">
+                  <div className="text-[#A9A8A1]">
                     Exported: {formatTimestamp(pendingRestoreCheck.manifest?.exportedAt)}
                   </div>
-                  <div className="text-[#F0F4F8]">
+                  <div className="text-[#F4F3EF]">
                     {pendingRestoreCheck.counts.academicYears} years ·{' '}
                     {pendingRestoreCheck.counts.semesters} semesters ·{' '}
                     {pendingRestoreCheck.counts.courses} courses ·{' '}

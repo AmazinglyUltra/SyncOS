@@ -100,11 +100,11 @@ export function ExamsPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/[0.08] pb-5">
         <div className="space-y-1">
-          <h2 className="text-3xl font-semibold tracking-tight text-[#F3F6FA]">{t.exams.title}</h2>
-          <p className="text-sm text-[#9BA7B8]">
+          <h2 className="text-3xl font-semibold tracking-tight text-[#F4F3EF]">{t.exams.title}</h2>
+          <p className="text-sm text-[#A9A8A1]">
             {t.exams.subtitle}
             {meta?.selectedExamCalendarName && meta.lastExamSyncAt && (
-              <span className="ms-2 text-xs text-[#6C788B]">
+              <span className="ms-2 text-xs text-[#76756E]">
                 · {lang === 'he' ? 'סונכרן מ-' : 'Synced from '}
                 {meta.selectedExamCalendarName}
               </span>
@@ -120,7 +120,7 @@ export function ExamsPage() {
             {copiedPrompt ? (
               <Check className="h-4 w-4 text-[#34D399]" />
             ) : (
-              <Sparkles className="h-4 w-4 text-[#60A5FA]" />
+              <Sparkles className="h-4 w-4 text-[#C8FF2E]" />
             )}
             <span>
               {copiedPrompt
@@ -143,18 +143,18 @@ export function ExamsPage() {
       {adding && courses && courses.length > 0 && (
         <form
           onSubmit={(e) => void handleSubmit(e)}
-          className="rounded-xl border border-[#2A3441] bg-[#151B23] p-5 space-y-4"
+          className="rounded-lg border border-[#F4F3EF]/[0.1] bg-[#111419] p-5 space-y-4"
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div>
-              <label htmlFor="ex-course" className="block text-xs text-[#9AA5B4] mb-1">
+              <label htmlFor="ex-course" className="block text-xs text-[#A9A8A1] mb-1">
                 {t.exams.courseLabel}
               </label>
               <select
                 id="ex-course"
                 value={courseId || courses[0]!.id}
                 onChange={(e) => setCourseId(e.target.value)}
-                className="w-full rounded-lg border border-[#2A3441] bg-[#0D1117] px-3 py-2 text-sm text-[#F0F4F8]"
+                className="w-full rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-3 py-2 text-sm text-[#F4F3EF]"
               >
                 {courses.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -165,14 +165,14 @@ export function ExamsPage() {
             </div>
 
             <div>
-              <label htmlFor="ex-type" className="block text-xs text-[#9AA5B4] mb-1">
+              <label htmlFor="ex-type" className="block text-xs text-[#A9A8A1] mb-1">
                 {t.exams.typeLabel}
               </label>
               <select
                 id="ex-type"
                 value={type}
                 onChange={(e) => setType(e.target.value as ExamType)}
-                className="w-full rounded-lg border border-[#2A3441] bg-[#0D1117] px-3 py-2 text-sm text-[#F0F4F8]"
+                className="w-full rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-3 py-2 text-sm text-[#F4F3EF]"
               >
                 {EXAM_TYPES.map((et) => (
                   <option key={et} value={et}>
@@ -183,7 +183,7 @@ export function ExamsPage() {
             </div>
 
             <div>
-              <label htmlFor="ex-date" className="block text-xs text-[#9AA5B4] mb-1">
+              <label htmlFor="ex-date" className="block text-xs text-[#A9A8A1] mb-1">
                 {t.exams.dateLabel}
               </label>
               <input
@@ -193,12 +193,12 @@ export function ExamsPage() {
                 dir="ltr"
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="w-full rounded-lg border border-[#2A3441] bg-[#0D1117] px-3 py-2 text-sm text-[#F0F4F8]"
+                className="w-full rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-3 py-2 text-sm text-[#F4F3EF]"
               />
             </div>
 
             <div>
-              <label htmlFor="ex-time" className="block text-xs text-[#9AA5B4] mb-1">
+              <label htmlFor="ex-time" className="block text-xs text-[#A9A8A1] mb-1">
                 {t.exams.timeLabel}
               </label>
               <input
@@ -207,14 +207,14 @@ export function ExamsPage() {
                 dir="ltr"
                 value={time}
                 onChange={(e) => setTime(e.target.value)}
-                className="w-full rounded-lg border border-[#2A3441] bg-[#0D1117] px-3 py-2 text-sm text-[#F0F4F8]"
+                className="w-full rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-3 py-2 text-sm text-[#F4F3EF]"
               />
             </div>
           </div>
 
           {type === 'custom' && (
             <div>
-              <label htmlFor="ex-custom" className="block text-xs text-[#9AA5B4] mb-1">
+              <label htmlFor="ex-custom" className="block text-xs text-[#A9A8A1] mb-1">
                 {t.exams.customLabel}
               </label>
               <input
@@ -222,13 +222,13 @@ export function ExamsPage() {
                 type="text"
                 value={customLabel}
                 onChange={(e) => setCustomLabel(e.target.value)}
-                className="w-full sm:w-72 rounded-lg border border-[#2A3441] bg-[#0D1117] px-3 py-2 text-sm text-[#F0F4F8]"
+                className="w-full sm:w-72 rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-3 py-2 text-sm text-[#F4F3EF]"
               />
             </div>
           )}
 
           {type === 'moed_b' && (
-            <label className="inline-flex items-center gap-2 text-xs text-[#9AA5B4] cursor-pointer">
+            <label className="inline-flex items-center gap-2 text-xs text-[#A9A8A1] cursor-pointer">
               <input
                 type="checkbox"
                 checked={moedBAttending}
@@ -246,11 +246,11 @@ export function ExamsPage() {
       )}
 
       {sortedExams.length === 0 ? (
-        <div className="rounded-2xl surface-panel p-6 text-sm text-[#9BA7B8]">
+        <div className="rounded-lg surface-panel p-6 text-sm text-[#A9A8A1]">
           {t.exams.noExams}
         </div>
       ) : (
-        <div className="rounded-2xl surface-panel divide-y divide-white/[0.07] overflow-hidden">
+        <div className="rounded-lg surface-panel divide-y divide-white/[0.07] overflow-hidden">
           {sortedExams.map((ex) => {
             const course = courseMap.get(ex.courseInstanceId);
             const cd = getExamCountdown(ex.date, new Date(), tz);
@@ -270,12 +270,12 @@ export function ExamsPage() {
                   <div className="flex flex-wrap items-center gap-2 text-sm">
                     <Link
                       to={`/courses/${ex.courseInstanceId}`}
-                      className="font-semibold text-[#F0F4F8] hover:text-[#60A5FA]"
+                      className="font-semibold text-[#F4F3EF] hover:text-[#C8FF2E]"
                     >
                       {courseTitle}
                     </Link>
                     <MetaDot />
-                    <span className="text-[#9AA5B4]">
+                    <span className="text-[#A9A8A1]">
                       {ex.type === 'custom' && ex.customLabel
                         ? ex.customLabel
                         : t.examTypes[ex.type]}
@@ -283,7 +283,7 @@ export function ExamsPage() {
                     {isHiddenMoedB && (
                       <>
                         <MetaDot />
-                        <span className="text-xs text-[#6E7B8B]">Opt-in off</span>
+                        <span className="text-xs text-[#76756E]">Opt-in off</span>
                       </>
                     )}
                     {ex.syncStatus === 'rescheduled' && (
@@ -303,7 +303,7 @@ export function ExamsPage() {
                       </>
                     )}
                   </div>
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-[#9AA5B4]">
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-[#A9A8A1]">
                     <Ltr>{formatCalendarDateDisplay(ex.date, lang)}</Ltr>
                     {ex.time && (
                       <>
@@ -332,7 +332,7 @@ export function ExamsPage() {
 
                 <div className="flex flex-wrap items-center gap-4 text-xs">
                   {ex.type === 'moed_b' && (
-                    <label className="inline-flex items-center gap-1.5 text-[#9AA5B4] cursor-pointer">
+                    <label className="inline-flex items-center gap-1.5 text-[#A9A8A1] cursor-pointer">
                       <input
                         type="checkbox"
                         checked={ex.moedBAttending}
@@ -343,7 +343,7 @@ export function ExamsPage() {
                       <span>{t.exams.moedBOptIn}</span>
                     </label>
                   )}
-                  <label className="inline-flex items-center gap-1.5 text-[#9AA5B4] cursor-pointer">
+                  <label className="inline-flex items-center gap-1.5 text-[#A9A8A1] cursor-pointer">
                     <input
                       type="checkbox"
                       checked={ex.isCompleted}
@@ -353,7 +353,7 @@ export function ExamsPage() {
                   </label>
                   <Link
                     to={`/exams/${ex.id}/focus`}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-[#2A3441] bg-[#1E2631] px-2.5 py-1.5 text-xs font-medium text-[#93C5FD] hover:text-white transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-[#F4F3EF]/[0.1] bg-[#161A21] px-2.5 py-1.5 text-xs font-medium text-[#C8FF2E] hover:text-[#D6FF5C] transition-colors"
                   >
                     <Target className="h-3.5 w-3.5" />
                     <span>{lang === 'he' ? 'מצב מיקוד מבחן' : 'Exam Focus'}</span>
@@ -374,7 +374,7 @@ export function ExamsPage() {
                       <button
                         type="button"
                         onClick={() => setConfirmDeleteExamId(null)}
-                        className="rounded-md border border-[#2A3441] px-2 py-1 text-[11px] text-[#9AA5B4] hover:text-white cursor-pointer"
+                        className="rounded-md border border-[#F4F3EF]/[0.1] px-2 py-1 text-[11px] text-[#A9A8A1] hover:text-white cursor-pointer"
                       >
                         {t.actions.cancel}
                       </button>
@@ -384,7 +384,7 @@ export function ExamsPage() {
                       type="button"
                       onClick={() => setConfirmDeleteExamId(ex.id)}
                       aria-label="Delete exam"
-                      className="p-1.5 text-[#9AA5B4] hover:text-[#F87171] cursor-pointer"
+                      className="p-1.5 text-[#A9A8A1] hover:text-[#F87171] cursor-pointer"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>

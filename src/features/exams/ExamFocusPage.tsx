@@ -160,11 +160,11 @@ export function ExamFocusPage() {
   if (!exam || !course) {
     return (
       <div className="space-y-4">
-        <Link to="/exams" className="inline-flex items-center gap-1.5 text-sm text-[#9AA5B4] hover:text-[#F0F4F8]">
+        <Link to="/exams" className="inline-flex items-center gap-1.5 text-sm text-[#A9A8A1] hover:text-[#F4F3EF]">
           <ArrowLeft className="h-4 w-4 rtl:rotate-180" />
           <span>{t.nav.exams}</span>
         </Link>
-        <div className="rounded-xl border border-[#2A3441] bg-[#151B23] p-6 text-sm text-[#9AA5B4]">
+        <div className="rounded-lg border border-[#F4F3EF]/[0.1] bg-[#111419] p-6 text-sm text-[#A9A8A1]">
           {lang === 'he' ? 'המבחן לא נמצא.' : 'Exam not found.'}
         </div>
       </div>
@@ -234,10 +234,10 @@ export function ExamFocusPage() {
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="space-y-4 border-b border-[#2A3441] pb-6">
+      <div className="space-y-4 border-b border-[#F4F3EF]/[0.1] pb-6">
         <Link
           to="/exams"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#9AA5B4] hover:text-[#F0F4F8]"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#A9A8A1] hover:text-[#F4F3EF]"
         >
           <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" />
           <span>{t.nav.exams}</span>
@@ -245,14 +245,14 @@ export function ExamFocusPage() {
 
         <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
           <div className="space-y-1.5">
-            <div className="text-xs font-medium text-[#60A5FA]">
+            <div className="text-xs font-medium text-[#C8FF2E]">
               {lang === 'he' ? 'מצב מיקוד מבחן' : 'Exam Focus Mode'}
             </div>
-            <h2 className="text-2xl font-semibold tracking-tight text-[#F0F4F8]">
+            <h2 className="text-2xl font-semibold tracking-tight text-[#F4F3EF]">
               {courseDisplay} —{' '}
               {exam.type === 'custom' && exam.customLabel ? exam.customLabel : t.examTypes[exam.type]}
             </h2>
-            <div className="flex flex-wrap items-center gap-2 text-xs text-[#9AA5B4]">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-[#A9A8A1]">
               <Ltr>{formatCalendarDateDisplay(exam.date, lang)}</Ltr>
               {exam.time && (
                 <>
@@ -267,7 +267,7 @@ export function ExamFocusPage() {
                 </>
               )}
               <MetaDot />
-              <span className="font-semibold text-[#F0F4F8] tabular-nums">
+              <span className="font-semibold text-[#F4F3EF] tabular-nums">
                 {cd.state === 'today'
                   ? t.dashboard.today
                   : cd.state === 'upcoming'
@@ -288,7 +288,7 @@ export function ExamFocusPage() {
                 aria-label="Exam study session duration"
                 value={sessionMinutes}
                 onChange={(e) => setSessionMinutes(Number(e.target.value))}
-                className="min-h-[40px] rounded-lg border border-[#2A3441] bg-[#151B23] px-3 text-xs text-[#F0F4F8]"
+                className="min-h-[40px] rounded-lg border border-[#F4F3EF]/[0.1] bg-[#111419] px-3 text-xs text-[#F4F3EF]"
               >
                 {[30, 60, 90, 120].map((m) => (
                   <option key={m} value={m}>
@@ -306,52 +306,52 @@ export function ExamFocusPage() {
 
         {/* Distribution Summary (honestly framed — never a predicted grade) */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-          <div className="rounded-xl border border-[#2A3441] bg-[#151B23] p-4 space-y-2.5">
+          <div className="rounded-lg border border-[#F4F3EF]/[0.1] bg-[#111419] p-4 space-y-2.5">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-medium text-[#F0F4F8]">
+              <span className="font-medium text-[#F4F3EF]">
                 {lang === 'he' ? 'התפלגות שליטה בנושאי המבחן' : 'Required Topics Mastery'}
               </span>
-              <span className="text-[#9AA5B4] tabular-nums">
+              <span className="text-[#A9A8A1] tabular-nums">
                 {(stats.masteryCounts[3] ?? 0) + (stats.masteryCounts[4] ?? 0)} / {scopedTopics.length}
               </span>
             </div>
             <MasteryDistributionBar counts={stats.masteryCounts} total={scopedTopics.length} />
-            <div className="text-[11px] text-[#8B98A8] tabular-nums">
+            <div className="text-[11px] text-[#A9A8A1] tabular-nums">
               {stats.masteryCounts[4]} {t.mastery[4]} · {stats.masteryCounts[3]} {t.mastery[3]} ·{' '}
               {stats.masteryCounts[2]} {t.mastery[2]} · {stats.masteryCounts[1]} {t.mastery[1]} ·{' '}
               {stats.masteryCounts[0]} {t.mastery[0]}
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#2A3441] bg-[#151B23] p-4 space-y-2">
+          <div className="rounded-lg border border-[#F4F3EF]/[0.1] bg-[#111419] p-4 space-y-2">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-medium text-[#F0F4F8]">
+              <span className="font-medium text-[#F4F3EF]">
                 {lang === 'he' ? 'התפלגות תרגול ומשאבי חובה' : 'Practice & Essential Resources'}
               </span>
-              <span className="text-[#9AA5B4] tabular-nums">
+              <span className="text-[#A9A8A1] tabular-nums">
                 {stats.incompleteEssential.length}{' '}
                 {lang === 'he' ? 'משאבי חובה נותרו' : 'essential remaining'}
               </span>
             </div>
-            <div className="grid grid-cols-2 gap-2 text-xs text-[#9AA5B4] tabular-nums">
+            <div className="grid grid-cols-2 gap-2 text-xs text-[#A9A8A1] tabular-nums">
               <div>{t.practice[3]}: <strong className="text-[#6EE7B7]">{stats.practiceCounts[3]}</strong></div>
-              <div>{t.practice[2]}: <strong className="text-[#93C5FD]">{stats.practiceCounts[2]}</strong></div>
+              <div>{t.practice[2]}: <strong className="text-[#38BDF8]">{stats.practiceCounts[2]}</strong></div>
               <div>{t.practice[1]}: <strong className="text-[#FCD34D]">{stats.practiceCounts[1]}</strong></div>
-              <div>{t.practice[0]}: <strong className="text-[#F0F4F8]">{stats.practiceCounts[0]}</strong></div>
+              <div>{t.practice[0]}: <strong className="text-[#F4F3EF]">{stats.practiceCounts[0]}</strong></div>
             </div>
           </div>
 
           {(() => {
             const pace = computeExamDailyPace(stats.workload, Math.max(1, cd.daysRemaining));
             return (
-              <div className="rounded-xl border border-[#2A3441] bg-[#151B23] p-4 space-y-2">
+              <div className="rounded-lg border border-[#F4F3EF]/[0.1] bg-[#111419] p-4 space-y-2">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-medium text-[#F0F4F8]">
+                  <span className="font-medium text-[#F4F3EF]">
                     {lang === 'he'
                       ? `קצב צפייה יומי (${pace.playbackSpeed}x)`
                       : `Daily Viewing Pace (${pace.playbackSpeed}x)`}
                   </span>
-                  <span className="text-[#60A5FA] font-semibold tabular-nums">
+                  <span className="text-[#C8FF2E] font-semibold tabular-nums">
                     {pace.minutesPerDayAtSpeed > 0
                       ? lang === 'he'
                         ? `${pace.minutesPerDayAtSpeed} דק׳ / יום`
@@ -361,9 +361,9 @@ export function ExamFocusPage() {
                         : 'Clear'}
                   </span>
                 </div>
-                <div className="text-xs text-[#9AA5B4] tabular-nums">
+                <div className="text-xs text-[#A9A8A1] tabular-nums">
                   {lang === 'he' ? 'וידאו חובה שנותר:' : 'Remaining essential video:'}{' '}
-                  <strong className="text-[#F0F4F8]">
+                  <strong className="text-[#F4F3EF]">
                     {formatDurationCompact(stats.workload.speedAdjustedRemainingEssentialSeconds, lang)}
                   </strong>
                 </div>
@@ -382,14 +382,14 @@ export function ExamFocusPage() {
 
       {/* Non-Destructive Syllabus Scope Picker */}
       {editingScope && (
-        <section className="rounded-xl border border-[#2A3441] bg-[#151B23] p-5 space-y-4">
+        <section className="rounded-lg border border-[#F4F3EF]/[0.1] bg-[#111419] p-5 space-y-4">
           <div className="space-y-1">
-            <h3 className="text-sm font-semibold text-[#F0F4F8]">
+            <h3 className="text-sm font-semibold text-[#F4F3EF]">
               {lang === 'he'
                 ? 'בחירת מודולים ונושאים הכלולים במבחן זה (אינו מוחק חומר מהקורס)'
                 : 'Include or Exclude Modules & Topics for This Exam (Non-Destructive)'}
             </h3>
-            <p className="text-xs text-[#9AA5B4]">
+            <p className="text-xs text-[#A9A8A1]">
               {lang === 'he'
                 ? 'החרגת נושא כאן מסתירה אותו רק מהמבחן הנוכחי מבלי למחוק שום תוכן או התקדמות.'
                 : 'Excluding material here only narrows this exam’s focus scope. All course content and progress remain untouched.'}
@@ -401,8 +401,8 @@ export function ExamFocusPage() {
               const modIncluded = activeModIds.has(mod.id);
               const modTopics = (topics ?? []).filter((tp) => tp.moduleId === mod.id);
               return (
-                <div key={mod.id} className="rounded-lg border border-[#2A3441] bg-[#0D1117] p-3.5 space-y-2">
-                  <label className="inline-flex items-center gap-2 text-sm font-medium text-[#F0F4F8] cursor-pointer">
+                <div key={mod.id} className="rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] p-3.5 space-y-2">
+                  <label className="inline-flex items-center gap-2 text-sm font-medium text-[#F4F3EF] cursor-pointer">
                     <input
                       type="checkbox"
                       checked={modIncluded}
@@ -418,14 +418,14 @@ export function ExamFocusPage() {
                         return (
                           <label
                             key={tp.id}
-                            className="inline-flex items-center gap-1.5 text-xs text-[#9AA5B4] cursor-pointer"
+                            className="inline-flex items-center gap-1.5 text-xs text-[#A9A8A1] cursor-pointer"
                           >
                             <input
                               type="checkbox"
                               checked={included}
                               onChange={() => void toggleTopicExclusion(tp.id)}
                             />
-                            <span className={included ? 'text-[#E2E8F0]' : 'line-through text-[#6E7B8B]'}>
+                            <span className={included ? 'text-[#E2E8F0]' : 'line-through text-[#76756E]'}>
                               {lang === 'he' && tp.titleHe ? tp.titleHe : tp.title}
                             </span>
                           </label>
@@ -443,12 +443,12 @@ export function ExamFocusPage() {
       {/* Priority Gaps: Weak & Unstudied Topics */}
       {(stats.weakTopics.length > 0 || stats.unstudiedTopics.length > 0) && (
         <section className="space-y-3">
-          <h3 className="text-sm font-semibold text-[#F0F4F8]">
+          <h3 className="text-sm font-semibold text-[#F4F3EF]">
             {lang === 'he'
               ? `פערים דחופים למבחן (${stats.weakTopics.length} חלשים · ${stats.unstudiedTopics.length} טרם נלמדו)`
               : `Priority Exam Gaps (${stats.weakTopics.length} Weak · ${stats.unstudiedTopics.length} Unstudied)`}
           </h3>
-          <div className="rounded-xl border border-[#2A3441] bg-[#151B23] divide-y divide-[#2A3441]">
+          <div className="rounded-lg border border-[#F4F3EF]/[0.1] bg-[#111419] divide-y divide-[#F4F3EF]/[0.08]">
             {[...stats.weakTopics, ...stats.unstudiedTopics].map((tp) => {
               const p = progressMap.get(tp.id);
               return (
@@ -457,11 +457,11 @@ export function ExamFocusPage() {
                   className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 px-4 py-3.5"
                 >
                   <div className="space-y-0.5 min-w-0">
-                    <div className="text-sm font-medium text-[#F0F4F8]">
+                    <div className="text-sm font-medium text-[#F4F3EF]">
                       {lang === 'he' && tp.titleHe ? tp.titleHe : tp.title}
                     </div>
                     {tp.aliases.length > 0 && (
-                      <div className="text-xs text-[#8B98A8]">{tp.aliases.join(' · ')}</div>
+                      <div className="text-xs text-[#A9A8A1]">{tp.aliases.join(' · ')}</div>
                     )}
                   </div>
                   <div className="flex flex-wrap items-center gap-3">
@@ -474,7 +474,7 @@ export function ExamFocusPage() {
                     />
                     <Link
                       to={`/study/${course.id}/${tp.id}`}
-                      className="inline-flex items-center gap-1 text-xs font-medium text-[#60A5FA] hover:underline"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[#C8FF2E] hover:underline"
                     >
                       <Focus className="h-3.5 w-3.5" />
                       <span>{lang === 'he' ? 'למידה ממוקדת' : 'Focus'}</span>
@@ -489,12 +489,12 @@ export function ExamFocusPage() {
 
       {/* Full Required Topics Checklist */}
       <section className="space-y-3">
-        <h3 className="text-sm font-semibold text-[#F0F4F8]">
+        <h3 className="text-sm font-semibold text-[#F4F3EF]">
           {lang === 'he'
             ? `כל הנושאים הנדרשים למבחן (${scopedTopics.length})`
             : `All Required Exam Topics (${scopedTopics.length})`}
         </h3>
-        <div className="rounded-xl border border-[#2A3441] bg-[#151B23] divide-y divide-[#2A3441]">
+        <div className="rounded-lg border border-[#F4F3EF]/[0.1] bg-[#111419] divide-y divide-[#F4F3EF]/[0.08]">
           {scopedTopics.map((tp) => {
             const p = progressMap.get(tp.id);
             return (
@@ -503,7 +503,7 @@ export function ExamFocusPage() {
                 className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 px-4 py-3.5"
               >
                 <div className="space-y-0.5 min-w-0">
-                  <div className="text-sm font-medium text-[#F0F4F8]">
+                  <div className="text-sm font-medium text-[#F4F3EF]">
                     {lang === 'he' && tp.titleHe ? tp.titleHe : tp.title}
                   </div>
                 </div>
@@ -520,7 +520,7 @@ export function ExamFocusPage() {
                   />
                   <Link
                     to={`/study/${course.id}/${tp.id}`}
-                    className="inline-flex items-center gap-1 text-xs font-medium text-[#60A5FA] hover:underline"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-[#C8FF2E] hover:underline"
                   >
                     <Focus className="h-3.5 w-3.5" />
                     <span>{lang === 'he' ? 'למידה ממוקדת' : 'Focus'}</span>

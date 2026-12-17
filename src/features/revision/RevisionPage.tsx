@@ -249,10 +249,10 @@ export function RevisionPage() {
       {/* Header */}
       <section className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/[0.08] pb-5">
         <div className="space-y-1">
-          <h2 className="text-3xl font-semibold tracking-tight text-[#F3F6FA]">
+          <h2 className="text-3xl font-semibold tracking-tight text-[#F4F3EF]">
             {lang === 'he' ? 'יומן טעויות ותור חזרה' : 'Mistake Journal & Revision Queue'}
           </h2>
-          <p className="text-sm text-[#9BA7B8]">
+          <p className="text-sm text-[#A9A8A1]">
             {lang === 'he'
               ? 'תיעוד טעויות תרגול עם נוסחאות LaTeX, חזרה על נושאים חלשים וקפיצה ישירה לסימניות.'
               : 'Capture problem-set mistakes with KaTeX formulas, drill weak topics, and jump straight to bookmarked timestamps.'}
@@ -265,7 +265,7 @@ export function RevisionPage() {
               aria-label="Filter revision items by course"
               value={courseFilter}
               onChange={(e) => setCourseFilter(e.target.value)}
-              className="min-h-[38px] rounded-xl border border-white/[0.09] bg-[#121720] px-3 text-xs text-[#F3F6FA]"
+              className="min-h-[38px] rounded-lg border border-white/[0.09] bg-[#121720] px-3 text-xs text-[#F4F3EF]"
             >
               <option value="all">{lang === 'he' ? 'כל הקורסים' : 'All courses'}</option>
               {courses.map((c) => (
@@ -291,7 +291,7 @@ export function RevisionPage() {
       <div
         role="tablist"
         aria-label="Revision sections"
-        className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-white/[0.08] bg-[#121720] p-1"
+        className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-white/[0.08] bg-[#121720] p-1"
       >
         <button
           type="button"
@@ -300,13 +300,13 @@ export function RevisionPage() {
           onClick={() => setTab('mistakes')}
           className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-medium cursor-pointer transition-colors ${
             tab === 'mistakes'
-              ? 'bg-white/[0.08] text-[#F3F6FA]'
-              : 'text-[#9BA7B8] hover:text-[#F3F6FA]'
+              ? 'bg-white/[0.08] text-[#F4F3EF]'
+              : 'text-[#A9A8A1] hover:text-[#F4F3EF]'
           }`}
         >
           <AlertCircle className="h-3.5 w-3.5 text-[#F87171]" />
           <span>{lang === 'he' ? 'יומן טעויות' : 'Mistake Journal'}</span>
-          <span className="font-mono text-[11px] text-[#8B98A8] tabular-nums">
+          <span className="font-mono text-[11px] text-[#A9A8A1] tabular-nums">
             ({openMistakesCount})
           </span>
         </button>
@@ -318,13 +318,13 @@ export function RevisionPage() {
           onClick={() => setTab('weak')}
           className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-medium cursor-pointer transition-colors ${
             tab === 'weak'
-              ? 'bg-white/[0.08] text-[#F3F6FA]'
-              : 'text-[#9BA7B8] hover:text-[#F3F6FA]'
+              ? 'bg-white/[0.08] text-[#F4F3EF]'
+              : 'text-[#A9A8A1] hover:text-[#F4F3EF]'
           }`}
         >
           <Flag className="h-3.5 w-3.5 text-[#FBBF24]" />
           <span>{lang === 'he' ? 'נושאים חלשים וחזרה' : 'Weak Topics & Queue'}</span>
-          <span className="font-mono text-[11px] text-[#8B98A8] tabular-nums">
+          <span className="font-mono text-[11px] text-[#A9A8A1] tabular-nums">
             ({weakQueue.length})
           </span>
         </button>
@@ -336,13 +336,13 @@ export function RevisionPage() {
           onClick={() => setTab('bookmarks')}
           className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-medium cursor-pointer transition-colors ${
             tab === 'bookmarks'
-              ? 'bg-white/[0.08] text-[#F3F6FA]'
-              : 'text-[#9BA7B8] hover:text-[#F3F6FA]'
+              ? 'bg-white/[0.08] text-[#F4F3EF]'
+              : 'text-[#A9A8A1] hover:text-[#F4F3EF]'
           }`}
         >
-          <Bookmark className="h-3.5 w-3.5 text-[#60A5FA]" />
+          <Bookmark className="h-3.5 w-3.5 text-[#C8FF2E]" />
           <span>{lang === 'he' ? 'סימניות' : 'Bookmarks'}</span>
-          <span className="font-mono text-[11px] text-[#8B98A8] tabular-nums">
+          <span className="font-mono text-[11px] text-[#A9A8A1] tabular-nums">
             ({filteredBookmarks.length})
           </span>
         </button>
@@ -354,23 +354,23 @@ export function RevisionPage() {
           {formOpen && (
             <form
               onSubmit={(e) => void handleSaveMistake(e)}
-              className="rounded-2xl surface-panel p-6 space-y-4"
+              className="rounded-lg surface-panel p-6 space-y-4"
             >
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-semibold text-[#F0F4F8]">
+                <h3 className="text-sm font-semibold text-[#F4F3EF]">
                   {lang === 'he' ? 'תיעוד טעות מתרגיל / מבחן' : 'Log a Problem-Set or Exam Mistake'}
                 </h3>
                 <button
                   type="button"
                   onClick={() => setFormOpen(false)}
-                  className="text-xs text-[#9AA5B4] hover:text-[#F0F4F8] cursor-pointer"
+                  className="text-xs text-[#A9A8A1] hover:text-[#F4F3EF] cursor-pointer"
                 >
                   {lang === 'he' ? 'סגירה' : 'Close'}
                 </button>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <label className="space-y-1 text-xs text-[#9AA5B4]">
+                <label className="space-y-1 text-xs text-[#A9A8A1]">
                   <span>{lang === 'he' ? 'קורס' : 'Course'}</span>
                   <select
                     required
@@ -380,7 +380,7 @@ export function RevisionPage() {
                       setMTopicId('');
                       setMLinkedResId('');
                     }}
-                    className="w-full rounded-lg border border-[#2A3441] bg-[#0D1117] px-3 py-2 text-sm text-[#F0F4F8]"
+                    className="w-full rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-3 py-2 text-sm text-[#F4F3EF]"
                   >
                     <option value="">{lang === 'he' ? 'בחר קורס' : 'Select course...'}</option>
                     {(courses ?? []).map((c) => (
@@ -391,12 +391,12 @@ export function RevisionPage() {
                   </select>
                 </label>
 
-                <label className="space-y-1 text-xs text-[#9AA5B4]">
+                <label className="space-y-1 text-xs text-[#A9A8A1]">
                   <span>{lang === 'he' ? 'נושא (אופציונלי)' : 'Topic (Optional)'}</span>
                   <select
                     value={mTopicId}
                     onChange={(e) => setMTopicId(e.target.value)}
-                    className="w-full rounded-lg border border-[#2A3441] bg-[#0D1117] px-3 py-2 text-sm text-[#F0F4F8]"
+                    className="w-full rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-3 py-2 text-sm text-[#F4F3EF]"
                   >
                     <option value="">{lang === 'he' ? 'כללי בקורס' : 'General / Course-wide'}</option>
                     {formTopics.map((tp) => (
@@ -407,7 +407,7 @@ export function RevisionPage() {
                   </select>
                 </label>
 
-                <label className="space-y-1 text-xs text-[#9AA5B4]">
+                <label className="space-y-1 text-xs text-[#A9A8A1]">
                   <span>{lang === 'he' ? 'כותרת קצרה לטעות' : 'Mistake Title (Required)'}</span>
                   <input
                     type="text"
@@ -415,24 +415,24 @@ export function RevisionPage() {
                     value={mTitle}
                     onChange={(e) => setMTitle(e.target.value)}
                     placeholder="e.g. Forgot sign flip when swapping matrix rows"
-                    className="w-full rounded-lg border border-[#2A3441] bg-[#0D1117] px-3 py-2 text-sm text-[#F0F4F8]"
+                    className="w-full rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-3 py-2 text-sm text-[#F4F3EF]"
                   />
                 </label>
 
-                <label className="space-y-1 text-xs text-[#9AA5B4]">
+                <label className="space-y-1 text-xs text-[#A9A8A1]">
                   <span>{lang === 'he' ? 'מקור השאלה (שיעורי בית / מבחן)' : 'Question Reference (HW / Past Exam)'}</span>
                   <input
                     type="text"
                     value={mQuestionRef}
                     onChange={(e) => setMQuestionRef(e.target.value)}
                     placeholder="e.g. HW 4 Q2(b) or Moed A 2025 Q3"
-                    className="w-full rounded-lg border border-[#2A3441] bg-[#0D1117] px-3 py-2 text-sm text-[#F0F4F8]"
+                    className="w-full rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-3 py-2 text-sm text-[#F4F3EF]"
                   />
                 </label>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <label className="space-y-1 text-xs text-[#9AA5B4]">
+                <label className="space-y-1 text-xs text-[#A9A8A1]">
                   <span>{lang === 'he' ? 'מה השתבש?' : 'What went wrong? (Required)'}</span>
                   <textarea
                     required
@@ -440,11 +440,11 @@ export function RevisionPage() {
                     value={mWrong}
                     onChange={(e) => setMWrong(e.target.value)}
                     placeholder="Assumed det(A + B) = det(A) + det(B)..."
-                    className="w-full rounded-lg border border-[#2A3441] bg-[#0D1117] px-3 py-2 text-sm text-[#F0F4F8]"
+                    className="w-full rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-3 py-2 text-sm text-[#F4F3EF]"
                   />
                 </label>
 
-                <label className="space-y-1 text-xs text-[#9AA5B4]">
+                <label className="space-y-1 text-xs text-[#A9A8A1]">
                   <span>{lang === 'he' ? 'הדרך הנכונה / כלל אצבע' : 'Correct reasoning / rule (Required)'}</span>
                   <textarea
                     required
@@ -452,14 +452,14 @@ export function RevisionPage() {
                     value={mCorrect}
                     onChange={(e) => setMCorrect(e.target.value)}
                     placeholder="Determinant is multiplicative det(AB) = det(A)det(B), never additive..."
-                    className="w-full rounded-lg border border-[#2A3441] bg-[#0D1117] px-3 py-2 text-sm text-[#F0F4F8]"
+                    className="w-full rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-3 py-2 text-sm text-[#F4F3EF]"
                   />
                 </label>
               </div>
 
               {/* Formula / Theorem with Live KaTeX Preview */}
               <div className="space-y-2">
-                <label className="block space-y-1 text-xs text-[#9AA5B4]">
+                <label className="block space-y-1 text-xs text-[#A9A8A1]">
                   <span>
                     {lang === 'he'
                       ? 'נוסחה / משפט ב-LaTeX (אופציונלי — רינדור KaTeX חי)'
@@ -471,19 +471,19 @@ export function RevisionPage() {
                     value={mFormula}
                     onChange={(e) => setMFormula(e.target.value)}
                     placeholder="e.g. \det(A - \lambda I) = 0 \quad \text{or} \quad \sum I_{\text{in}} = \sum I_{\text{out}}"
-                    className="w-full rounded-lg border border-[#2A3441] bg-[#0D1117] px-3 py-2 text-xs font-mono text-[#F0F4F8]"
+                    className="w-full rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-3 py-2 text-xs font-mono text-[#F4F3EF]"
                   />
                 </label>
                 {mFormula.trim() && <MathFormula latex={mFormula} />}
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <label className="space-y-1 text-xs text-[#9AA5B4]">
+                <label className="space-y-1 text-xs text-[#A9A8A1]">
                   <span>{lang === 'he' ? 'הרצאה מקושרת (אופציונלי)' : 'Linked Video / Resource (Optional)'}</span>
                   <select
                     value={mLinkedResId}
                     onChange={(e) => setMLinkedResId(e.target.value)}
-                    className="w-full rounded-lg border border-[#2A3441] bg-[#0D1117] px-3 py-2 text-xs text-[#F0F4F8]"
+                    className="w-full rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-3 py-2 text-xs text-[#F4F3EF]"
                   >
                     <option value="">{lang === 'he' ? 'ללא' : 'None'}</option>
                     {formAssignments.map((a) => (
@@ -494,7 +494,7 @@ export function RevisionPage() {
                   </select>
                 </label>
 
-                <label className="space-y-1 text-xs text-[#9AA5B4]">
+                <label className="space-y-1 text-xs text-[#A9A8A1]">
                   <span>{lang === 'he' ? 'חותמת זמן (MM:SS)' : 'Timestamp (MM:SS)'}</span>
                   <input
                     type="text"
@@ -502,18 +502,18 @@ export function RevisionPage() {
                     value={mTimestamp}
                     onChange={(e) => setMTimestamp(e.target.value)}
                     placeholder="14:30"
-                    className="w-full rounded-lg border border-[#2A3441] bg-[#0D1117] px-3 py-2 text-xs font-mono text-[#F0F4F8]"
+                    className="w-full rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-3 py-2 text-xs font-mono text-[#F4F3EF]"
                   />
                 </label>
 
-                <label className="space-y-1 text-xs text-[#9AA5B4]">
+                <label className="space-y-1 text-xs text-[#A9A8A1]">
                   <span>{lang === 'he' ? 'תגיות (מופרדות בפסיק)' : 'Tags (comma-separated)'}</span>
                   <input
                     type="text"
                     value={mTags}
                     onChange={(e) => setMTags(e.target.value)}
                     placeholder="sign-error, exam-trap"
-                    className="w-full rounded-lg border border-[#2A3441] bg-[#0D1117] px-3 py-2 text-xs text-[#F0F4F8]"
+                    className="w-full rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-3 py-2 text-xs text-[#F4F3EF]"
                   />
                 </label>
               </div>
@@ -529,7 +529,7 @@ export function RevisionPage() {
             </form>
           )}
 
-          <div className="flex items-center justify-between text-xs text-[#9AA5B4]">
+          <div className="flex items-center justify-between text-xs text-[#A9A8A1]">
             <span>
               {lang === 'he'
                 ? `${filteredMistakes.length} רשומות מוצגות`
@@ -546,7 +546,7 @@ export function RevisionPage() {
           </div>
 
           {filteredMistakes.length === 0 ? (
-            <div className="rounded-2xl surface-panel p-6 text-sm text-[#9BA7B8]">
+            <div className="rounded-lg surface-panel p-6 text-sm text-[#A9A8A1]">
               {lang === 'he'
                 ? 'אין טעויות פתוחות ביומן עדיין. תעד כאן טעויות מתרגילי בית או מבחנים ישנים כדי לא לחזור עליהן במועד א׳.'
                 : 'No open mistakes logged yet. Record tricky homework or past-exam mistakes here with LaTeX formulas so you drill them before exams.'}
@@ -575,21 +575,21 @@ export function RevisionPage() {
                 return (
                   <article
                     key={m.id}
-                    className={`rounded-2xl surface-panel p-5 space-y-3.5 ${
+                    className={`rounded-lg surface-panel p-5 space-y-3.5 ${
                       m.isResolved ? 'opacity-75' : ''
                     }`}
                   >
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="space-y-1 min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                          <h3 className="text-base font-semibold text-[#F0F4F8]">{m.title}</h3>
+                          <h3 className="text-base font-semibold text-[#F4F3EF]">{m.title}</h3>
                           {m.isResolved && (
                             <span className="text-xs font-medium text-[#34D399]">
                               · {lang === 'he' ? 'נפתר' : 'Resolved'}
                             </span>
                           )}
                         </div>
-                        <div className="flex flex-wrap items-center gap-2 text-xs text-[#9AA5B4]">
+                        <div className="flex flex-wrap items-center gap-2 text-xs text-[#A9A8A1]">
                           {course && (
                             <span>
                               {lang === 'he' && course.titleHe ? course.titleHe : course.title}
@@ -670,7 +670,7 @@ export function RevisionPage() {
                             <button
                               type="button"
                               onClick={() => setConfirmDeleteMistakeId(null)}
-                              className="rounded-md border border-[#2A3441] px-2 py-1 text-[11px] text-[#9AA5B4] hover:text-white cursor-pointer"
+                              className="rounded-md border border-[#F4F3EF]/[0.1] px-2 py-1 text-[11px] text-[#A9A8A1] hover:text-white cursor-pointer"
                             >
                               {lang === 'he' ? 'ביטול' : 'Cancel'}
                             </button>
@@ -680,7 +680,7 @@ export function RevisionPage() {
                             type="button"
                             onClick={() => setConfirmDeleteMistakeId(m.id)}
                             aria-label={`Delete mistake ${m.title}`}
-                            className="p-1.5 text-[#8B98A8] hover:text-[#F87171] cursor-pointer"
+                            className="p-1.5 text-[#A9A8A1] hover:text-[#F87171] cursor-pointer"
                           >
                             <Trash2 className="h-4 w-4" />
                           </button>
@@ -711,11 +711,11 @@ export function RevisionPage() {
 
                     {(studyLink || m.tags.length > 0) && (
                       <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
-                        <div className="flex flex-wrap items-center gap-2 text-[#8B98A8]">
+                        <div className="flex flex-wrap items-center gap-2 text-[#A9A8A1]">
                           {m.tags.map((tag) => (
                             <span
                               key={tag}
-                              className="rounded border border-[#2A3441] bg-[#0D1117] px-2 py-0.5 font-mono text-[11px]"
+                              className="rounded border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-2 py-0.5 font-mono text-[11px]"
                             >
                               #{tag}
                             </span>
@@ -724,7 +724,7 @@ export function RevisionPage() {
                         {studyLink && (
                           <Link
                             to={studyLink}
-                            className="inline-flex items-center gap-1.5 font-medium text-[#60A5FA] hover:underline"
+                            className="inline-flex items-center gap-1.5 font-medium text-[#C8FF2E] hover:underline"
                           >
                             <Clock className="h-3.5 w-3.5" />
                             <span>
@@ -747,13 +747,13 @@ export function RevisionPage() {
       {tab === 'weak' && (
         <div className="space-y-3">
           {weakQueue.length === 0 ? (
-            <div className="rounded-2xl surface-panel p-6 text-sm text-[#9BA7B8]">
+            <div className="rounded-lg surface-panel p-6 text-sm text-[#A9A8A1]">
               {lang === 'he'
                 ? 'אין כרגע נושאים חלשים או מסומנים לחזרה.'
                 : 'No flagged or weak topics in your review queue right now.'}
             </div>
           ) : (
-            <div className="rounded-2xl surface-panel divide-y divide-white/[0.06]">
+            <div className="rounded-lg surface-panel divide-y divide-white/[0.06]">
               {weakQueue.map(({ topic, isFlagged, progress }) => {
                 const course = courseMap.get(topic.courseInstanceId);
                 return (
@@ -761,7 +761,7 @@ export function RevisionPage() {
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="space-y-0.5 min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-sm font-semibold text-[#F0F4F8]">
+                          <span className="text-sm font-semibold text-[#F4F3EF]">
                             {lang === 'he' && topic.titleHe ? topic.titleHe : topic.title}
                           </span>
                           {isFlagged && (
@@ -771,7 +771,7 @@ export function RevisionPage() {
                           )}
                         </div>
                         {course && (
-                          <div className="text-xs text-[#9AA5B4]">
+                          <div className="text-xs text-[#A9A8A1]">
                             {lang === 'he' && course.titleHe ? course.titleHe : course.title}
                           </div>
                         )}
@@ -799,7 +799,7 @@ export function RevisionPage() {
 
                         <Link
                           to={`/study/${topic.courseInstanceId}/${topic.id}`}
-                          className="inline-flex min-h-[32px] items-center gap-1 rounded-lg border border-[#2A3441] bg-[#1E2631] px-2.5 py-1 text-xs font-medium text-[#93C5FD] hover:text-white"
+                          className="inline-flex min-h-[32px] items-center gap-1 rounded-lg border border-[#F4F3EF]/[0.1] bg-[#161A21] px-2.5 py-1 text-xs font-medium text-[#C8FF2E] hover:text-[#D6FF5C]"
                         >
                           <Focus className="h-3.5 w-3.5" />
                           <span>{lang === 'he' ? 'למידה ממוקדת' : 'Focus Study'}</span>
@@ -826,13 +826,13 @@ export function RevisionPage() {
       {tab === 'bookmarks' && (
         <div className="space-y-3">
           {filteredBookmarks.length === 0 ? (
-            <div className="rounded-2xl surface-panel p-6 text-sm text-[#9BA7B8]">
+            <div className="rounded-lg surface-panel p-6 text-sm text-[#A9A8A1]">
               {lang === 'he'
                 ? 'עדיין אין סימניות שמורות. שמור סימניות נושא או חותמות זמן מתוך מסך הקורס או מצב המיקוד.'
                 : 'No bookmarks saved yet. Bookmark topics from any Course page or timestamp key moments in Focus Study Mode.'}
             </div>
           ) : (
-            <div className="rounded-2xl surface-panel divide-y divide-white/[0.06]">
+            <div className="rounded-lg surface-panel divide-y divide-white/[0.06]">
               {filteredBookmarks.map((bm) => {
                 const course = courseMap.get(bm.courseInstanceId);
                 const topic = topicMap.get(bm.targetId);
@@ -850,13 +850,13 @@ export function RevisionPage() {
                     <div className="space-y-0.5 min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
                         {bm.timestampSeconds !== null && (
-                          <Ltr className="font-mono text-xs text-[#60A5FA]">
+                          <Ltr className="font-mono text-xs text-[#C8FF2E]">
                             {formatClock(bm.timestampSeconds)}
                           </Ltr>
                         )}
                         <Link
                           to={studyUrl}
-                          className="font-medium text-[#F0F4F8] hover:text-[#60A5FA] truncate"
+                          className="font-medium text-[#F4F3EF] hover:text-[#C8FF2E] truncate"
                         >
                           {bm.label ||
                             (topic
@@ -866,7 +866,7 @@ export function RevisionPage() {
                               : 'Bookmark')}
                         </Link>
                       </div>
-                      <div className="flex flex-wrap items-center gap-2 text-xs text-[#9AA5B4]">
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-[#A9A8A1]">
                         {course && (
                           <span>
                             {lang === 'he' && course.titleHe ? course.titleHe : course.title}
@@ -886,7 +886,7 @@ export function RevisionPage() {
                     <div className="flex items-center gap-2.5 shrink-0">
                       <Link
                         to={studyUrl}
-                        className="inline-flex items-center gap-1 rounded-md border border-[#2A3441] bg-[#1E2631] px-2.5 py-1 text-xs font-medium text-[#93C5FD] hover:text-white"
+                        className="inline-flex items-center gap-1 rounded-md border border-[#F4F3EF]/[0.1] bg-[#161A21] px-2.5 py-1 text-xs font-medium text-[#C8FF2E] hover:text-[#D6FF5C]"
                       >
                         <Focus className="h-3.5 w-3.5" />
                         <span>{lang === 'he' ? 'פתיחה' : 'Jump'}</span>
@@ -907,7 +907,7 @@ export function RevisionPage() {
                           <button
                             type="button"
                             onClick={() => setConfirmDeleteBookmarkId(null)}
-                            className="rounded-md border border-[#2A3441] px-2 py-1 text-[11px] text-[#9AA5B4] hover:text-white cursor-pointer"
+                            className="rounded-md border border-[#F4F3EF]/[0.1] px-2 py-1 text-[11px] text-[#A9A8A1] hover:text-white cursor-pointer"
                           >
                             {lang === 'he' ? 'ביטול' : 'Cancel'}
                           </button>
@@ -917,7 +917,7 @@ export function RevisionPage() {
                           type="button"
                           onClick={() => setConfirmDeleteBookmarkId(bm.id)}
                           aria-label="Delete bookmark"
-                          className="p-1 text-[#8B98A8] hover:text-[#F87171] cursor-pointer"
+                          className="p-1 text-[#A9A8A1] hover:text-[#F87171] cursor-pointer"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>

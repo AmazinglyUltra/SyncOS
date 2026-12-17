@@ -37,7 +37,7 @@ export function MathFormula({ latex, displayMode = true, className = '' }: MathF
   return (
     <div
       dir="ltr"
-      className={`overflow-x-auto rounded-lg border border-[#2A3441] bg-[#0D1117] px-3.5 py-2.5 text-[#F0F4F8] ${className}`}
+      className={`overflow-x-auto rounded-md border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-3.5 py-2.5 text-[#F4F3EF] ${className}`}
       dangerouslySetInnerHTML={{ __html: html }}
     />
   );

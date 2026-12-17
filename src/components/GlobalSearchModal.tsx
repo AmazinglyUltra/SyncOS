@@ -177,7 +177,7 @@ export function GlobalSearchModal({ open, onClose }: GlobalSearchModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/75 p-4 pt-12 sm:pt-20 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-black/80 p-4 pt-12 sm:pt-20 backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-label={lang === 'he' ? 'חיפוש דו-לשוני מהיר' : 'Instant Bilingual Search'}
@@ -185,9 +185,9 @@ export function GlobalSearchModal({ open, onClose }: GlobalSearchModalProps) {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-2xl rounded-2xl border border-white/[0.1] bg-[#141923] shadow-2xl overflow-hidden flex flex-col max-h-[80vh]">
-        <div className="flex items-center gap-3 border-b border-white/[0.08] px-4 py-3.5">
-          <Search className="h-4 w-4 text-[#8B98A8] shrink-0" />
+      <div className="w-full max-w-2xl rounded-lg border border-[#F4F3EF]/[0.12] bg-[#111419] shadow-2xl overflow-hidden flex flex-col max-h-[80vh]">
+        <div className="flex items-center gap-3 border-b border-[#F4F3EF]/[0.08] px-4 py-3.5">
+          <Search className="h-4 w-4 text-[#C8FF2E] shrink-0" />
           <input
             ref={inputRef}
             type="search"
@@ -199,13 +199,13 @@ export function GlobalSearchModal({ open, onClose }: GlobalSearchModalProps) {
                 : 'Search courses, topics, lecturers, or Hebrew aliases (e.g. בתל, span, 0300141)...'
             }
             aria-label={lang === 'he' ? 'חיפוש גלובלי' : 'Global search input'}
-            className="flex-1 bg-transparent text-sm text-[#F0F4F8] placeholder:text-[#6E7B8B] focus:outline-none"
+            className="flex-1 bg-transparent text-sm text-[#F4F3EF] placeholder:text-[#76756E] focus:outline-none focus:shadow-none"
           />
           <button
             type="button"
             onClick={onClose}
             aria-label="Close search"
-            className="flex h-8 w-8 items-center justify-center rounded-md text-[#9AA5B4] hover:bg-white/[0.07] hover:text-[#F0F4F8] cursor-pointer"
+            className="flex h-8 w-8 items-center justify-center rounded-md text-[#A9A8A1] hover:bg-[#F4F3EF]/[0.07] hover:text-[#F4F3EF] cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
@@ -213,23 +213,23 @@ export function GlobalSearchModal({ open, onClose }: GlobalSearchModalProps) {
 
         <div className="overflow-y-auto p-4 space-y-5">
           {!query.trim() ? (
-            <p className="text-xs text-[#8B98A8] leading-relaxed">
+            <p className="text-xs text-[#A9A8A1] leading-relaxed">
               {lang === 'he'
                 ? 'חיפוש מהיר בכל הקורסים (כולל ארכיון), נושאים, כינויים בעברית ובאנגלית (מנרמל גרשיים וניקוד), ומשאבי למידה. ניתן לעדכן שליטה ותרגול ישירות מתוצאות החיפוש.'
                 : 'Searches across all courses (including archived), topics, Hebrew/English aliases (normalizing quotes & punctuation like בת"ל / בתל), resources, and lecturers. Update Mastery & Practice inline from results.'}
             </p>
           ) : totalMatches === 0 ? (
-            <p className="text-sm text-[#9AA5B4] py-4 text-center">
+            <p className="text-sm text-[#A9A8A1] py-4 text-center">
               {lang === 'he' ? 'לא נמצאו תוצאות תואמות.' : 'No matching courses, topics, or resources.'}
             </p>
           ) : (
             <>
               {results.matchedTopics.length > 0 && (
                 <section className="space-y-2">
-                  <h3 className="text-[11px] font-semibold uppercase tracking-wide text-[#8B98A8]">
+                  <h3 className="signal-kicker">
                     {lang === 'he' ? 'נושאים (עדכון מהיר)' : 'Topics (Quick Mastery & Focus)'}
                   </h3>
-                  <div className="divide-y divide-white/[0.07] rounded-xl border border-white/[0.08] bg-[#0D1117] overflow-hidden">
+                  <div className="divide-y divide-[#F4F3EF]/[0.07] rounded-md border border-[#F4F3EF]/[0.08] bg-[#0A0C0F] overflow-hidden">
                     {results.matchedTopics.map((tp) => {
                       const course = courseMap.get(tp.courseInstanceId);
                       const prog = progressMap.get(tp.id) ?? { mastery: 0, practice: 0 };
@@ -244,7 +244,7 @@ export function GlobalSearchModal({ open, onClose }: GlobalSearchModalProps) {
                         <div
                           key={tp.id}
                           className={`p-3 space-y-2 transition-colors ${
-                            isHighlighted ? 'bg-[#172235]' : ''
+                            isHighlighted ? 'bg-[#171E12]' : ''
                           }`}
                         >
                           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -255,16 +255,16 @@ export function GlobalSearchModal({ open, onClose }: GlobalSearchModalProps) {
                                   onClose();
                                   navigate(`/courses/${tp.courseInstanceId}`);
                                 }}
-                                className="text-sm font-medium text-[#F0F4F8] hover:text-[#60A5FA] text-start cursor-pointer"
+                                className="text-sm font-medium text-[#F4F3EF] hover:text-[#C8FF2E] text-start cursor-pointer"
                               >
                                 {topicLabel}
                               </button>
-                              <div className="flex flex-wrap items-center gap-1.5 text-xs text-[#8B98A8]">
+                              <div className="flex flex-wrap items-center gap-1.5 text-xs text-[#A9A8A1]">
                                 <span>{courseLabel}</span>
                                 {course?.code && (
                                   <>
                                     <MetaDot />
-                                    <Ltr className="font-mono">{course.code}</Ltr>
+                                    <Ltr>{course.code}</Ltr>
                                   </>
                                 )}
                                 {tp.aliases.length > 0 && (
@@ -281,7 +281,7 @@ export function GlobalSearchModal({ open, onClose }: GlobalSearchModalProps) {
                                 onClose();
                                 navigate(`/study/${tp.courseInstanceId}/${tp.id}`);
                               }}
-                              className="inline-flex items-center gap-1 rounded-md border border-white/[0.1] bg-[#1E2631] px-2.5 py-1 text-xs font-medium text-[#93C5FD] hover:text-white cursor-pointer shrink-0"
+                              className="inline-flex items-center gap-1 rounded-md border border-[#F4F3EF]/[0.11] bg-[#161A21] px-2.5 py-1 text-xs font-medium text-[#C8FF2E] hover:border-[#C8FF2E]/45 cursor-pointer shrink-0"
                             >
                               <Focus className="h-3.5 w-3.5" />
                               <span>{lang === 'he' ? 'למידה ממוקדת' : 'Focus Study'}</span>
@@ -304,10 +304,10 @@ export function GlobalSearchModal({ open, onClose }: GlobalSearchModalProps) {
 
               {results.matchedCourses.length > 0 && (
                 <section className="space-y-2">
-                  <h3 className="text-[11px] font-semibold uppercase tracking-wide text-[#8B98A8]">
+                  <h3 className="signal-kicker">
                     {lang === 'he' ? 'קורסים' : 'Courses'}
                   </h3>
-                  <div className="divide-y divide-white/[0.07] rounded-xl border border-white/[0.08] bg-[#0D1117] overflow-hidden">
+                  <div className="divide-y divide-[#F4F3EF]/[0.07] rounded-md border border-[#F4F3EF]/[0.08] bg-[#0A0C0F] overflow-hidden">
                     {results.matchedCourses.map((c) => {
                       const isHighlighted = activeKey === `course:${c.id}`;
                       return (
@@ -318,18 +318,18 @@ export function GlobalSearchModal({ open, onClose }: GlobalSearchModalProps) {
                             onClose();
                             navigate(`/courses/${c.id}`);
                           }}
-                          className={`w-full flex items-center justify-between gap-3 px-3.5 py-2.5 text-start hover:bg-[#151B23] cursor-pointer transition-colors ${
-                            isHighlighted ? 'bg-[#172235]' : ''
+                          className={`w-full flex items-center justify-between gap-3 px-3.5 py-2.5 text-start hover:bg-[#161A21] cursor-pointer transition-colors ${
+                            isHighlighted ? 'bg-[#171E12]' : ''
                           }`}
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
-                            <BookOpen className="h-4 w-4 text-[#60A5FA] shrink-0" />
-                            <span className="text-sm font-medium text-[#F0F4F8] truncate">
+                            <BookOpen className="h-4 w-4 text-[#C8FF2E] shrink-0" />
+                            <span className="text-sm font-medium text-[#F4F3EF] truncate">
                               {lang === 'he' && c.titleHe ? c.titleHe : c.title}
                             </span>
-                            {c.code && <Ltr className="text-xs font-mono text-[#8B98A8]">{c.code}</Ltr>}
+                            {c.code && <Ltr className="text-xs text-[#A9A8A1]">{c.code}</Ltr>}
                           </div>
-                          {c.isArchived && <span className="text-[11px] text-[#8B98A8]">Archived</span>}
+                          {c.isArchived && <span className="text-[11px] text-[#76756E]">Archived</span>}
                         </button>
                       );
                     })}
@@ -339,10 +339,10 @@ export function GlobalSearchModal({ open, onClose }: GlobalSearchModalProps) {
 
               {results.matchedResources.length > 0 && (
                 <section className="space-y-2">
-                  <h3 className="text-[11px] font-semibold uppercase tracking-wide text-[#8B98A8]">
+                  <h3 className="signal-kicker">
                     {lang === 'he' ? 'משאבים ומרצים' : 'Resources & Lecturers'}
                   </h3>
-                  <div className="divide-y divide-white/[0.07] rounded-xl border border-white/[0.08] bg-[#0D1117] overflow-hidden">
+                  <div className="divide-y divide-[#F4F3EF]/[0.07] rounded-md border border-[#F4F3EF]/[0.08] bg-[#0A0C0F] overflow-hidden">
                     {results.matchedResources.map((a) => {
                       const course = courseMap.get(a.courseInstanceId);
                       const isHighlighted = activeKey === `res:${a.id}`;
@@ -354,18 +354,18 @@ export function GlobalSearchModal({ open, onClose }: GlobalSearchModalProps) {
                             onClose();
                             navigate(`/study/${a.courseInstanceId}/${a.topicId}`);
                           }}
-                          className={`w-full flex items-center justify-between gap-3 px-3.5 py-2.5 text-start hover:bg-[#151B23] cursor-pointer transition-colors ${
-                            isHighlighted ? 'bg-[#172235]' : ''
+                          className={`w-full flex items-center justify-between gap-3 px-3.5 py-2.5 text-start hover:bg-[#161A21] cursor-pointer transition-colors ${
+                            isHighlighted ? 'bg-[#171E12]' : ''
                           }`}
                         >
                           <div className="min-w-0">
                             <div className="flex items-center gap-2">
-                              <Video className="h-3.5 w-3.5 text-[#9AA5B4] shrink-0" />
-                              <span className="text-xs font-medium text-[#F0F4F8] truncate">
+                              <Video className="h-3.5 w-3.5 text-[#A9A8A1] shrink-0" />
+                              <span className="text-xs font-medium text-[#F4F3EF] truncate">
                                 {a.title}
                               </span>
                             </div>
-                            <div className="text-[11px] text-[#8B98A8] flex flex-wrap items-center gap-1.5 mt-0.5">
+                            <div className="text-[11px] text-[#76756E] flex flex-wrap items-center gap-1.5 mt-0.5">
                               <span>{course?.title}</span>
                               {a.lecturer && (
                                 <>
@@ -388,29 +388,29 @@ export function GlobalSearchModal({ open, onClose }: GlobalSearchModalProps) {
         </div>
 
         {/* Keyboard Navigation Hints */}
-        <div className="hidden sm:flex items-center justify-between border-t border-white/[0.07] bg-[#0D1117]/80 px-4 py-2 text-[11px] text-[#6C788B]">
+        <div className="hidden sm:flex items-center justify-between border-t border-[#F4F3EF]/[0.08] bg-[#0C0E12] px-4 py-2 text-[11px] text-[#76756E]">
           <div className="flex items-center gap-3">
             <span className="inline-flex items-center gap-1">
-              <kbd className="rounded border border-white/[0.1] bg-white/[0.04] px-1.5 py-0.5 font-mono text-[10px]">
+              <kbd className="rounded-[3px] border border-[#F4F3EF]/[0.12] bg-[#161A21] px-1.5 py-0.5 font-mono text-[10px]">
                 ↑↓
               </kbd>
               <span>{lang === 'he' ? 'ניווט' : 'Navigate'}</span>
             </span>
             <span className="inline-flex items-center gap-1">
-              <kbd className="inline-flex items-center rounded border border-white/[0.1] bg-white/[0.04] px-1.5 py-0.5 font-mono text-[10px]">
+              <kbd className="inline-flex items-center rounded-[3px] border border-[#F4F3EF]/[0.12] bg-[#161A21] px-1.5 py-0.5 font-mono text-[10px]">
                 <CornerDownLeft className="h-2.5 w-2.5" />
               </kbd>
               <span>{lang === 'he' ? 'פתיחה' : 'Open'}</span>
             </span>
             <span className="inline-flex items-center gap-1">
-              <kbd className="rounded border border-white/[0.1] bg-white/[0.04] px-1.5 py-0.5 font-mono text-[10px]">
+              <kbd className="rounded-[3px] border border-[#F4F3EF]/[0.12] bg-[#161A21] px-1.5 py-0.5 font-mono text-[10px]">
                 Esc
               </kbd>
               <span>{lang === 'he' ? 'סגירה' : 'Close'}</span>
             </span>
           </div>
           {totalMatches > 0 && (
-            <span className="tabular-nums">
+            <span className="font-mono tabular-nums">
               {totalMatches} {lang === 'he' ? 'תוצאות' : 'matches'}
             </span>
           )}

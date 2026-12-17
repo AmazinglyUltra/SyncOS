@@ -25,17 +25,16 @@ export interface QuickProgressControlsProps {
 }
 
 const MASTERY_BORDER_CLASS: Record<MasteryLevel, string> = {
-  0: 'border-[#2A3441] text-[#9AA5B4]',
-  1: 'border-[#7F1D1D] text-[#FCA5A5]',
-  2: 'border-[#78350F] text-[#FCD34D]',
-  3: 'border-[#1E3A8A] text-[#93C5FD]',
-  4: 'border-[#14532D] bg-[#0D1E16] text-[#6EE7B7]',
+  0: 'border-[#F4F3EF]/[0.12] text-[#A9A8A1]',
+  1: 'border-[#F87171]/55 bg-[#1B1113] text-[#FCA5A5]',
+  2: 'border-[#F59E0B]/55 bg-[#19150E] text-[#FCD34D]',
+  3: 'border-[#38BDF8]/55 bg-[#0E171E] text-[#7DD3FC]',
+  4: 'border-[#C8FF2E]/60 bg-[#12180B] text-[#C8FF2E]',
 };
 
 /**
  * Low-friction Mastery (0-4) and Practice (0-3) controls with immediate feedback,
- * subtle mastery-upgrade microinteraction, and 1-click Undo.
- * Optional Difficulty (1-3) and Exam Importance (1-3) ratings remain strictly independent of mastery.
+ * electric-lime mastery-upgrade illumination pulse, and 1-click Undo.
  */
 export function QuickProgressControls({
   courseInstanceId,
@@ -104,38 +103,38 @@ export function QuickProgressControls({
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <label className="inline-flex items-center gap-1.5 text-xs text-[#9AA5B4]">
+      <label className="inline-flex items-center gap-1.5 text-xs text-[#A9A8A1]">
         <span>{t.courses.masteryLabel}</span>
         <select
           aria-label={t.courses.masteryLabel}
           value={masteryLevel}
           onChange={(e) => void handleMasteryChange(Number(e.target.value) as MasteryLevel)}
-          className={`min-h-[34px] sm:min-h-[30px] rounded-md border bg-[#0D1117] px-2 ${
+          className={`min-h-[34px] sm:min-h-[30px] rounded-md border bg-[#0A0C0F] px-2 ${
             compact ? 'py-1 text-xs' : 'py-1.5 text-xs'
           } font-medium cursor-pointer transition-colors ${MASTERY_BORDER_CLASS[masteryLevel]} ${
             justUpgraded ? 'animate-mastery-pop' : ''
           }`}
         >
           {([0, 1, 2, 3, 4] as MasteryLevel[]).map((lvl) => (
-            <option key={lvl} value={lvl} className="bg-[#0D1117] text-[#F0F4F8]">
+            <option key={lvl} value={lvl} className="bg-[#0A0C0F] text-[#F4F3EF]">
               {t.mastery[lvl]}
             </option>
           ))}
         </select>
       </label>
 
-      <label className="inline-flex items-center gap-1.5 text-xs text-[#9AA5B4]">
+      <label className="inline-flex items-center gap-1.5 text-xs text-[#A9A8A1]">
         <span>{t.courses.practiceLabel}</span>
         <select
           aria-label={t.courses.practiceLabel}
           value={practiceLevel}
           onChange={(e) => void handlePracticeChange(Number(e.target.value) as PracticeLevel)}
-          className={`min-h-[34px] sm:min-h-[30px] rounded-md border border-[#2A3441] bg-[#0D1117] px-2 ${
+          className={`min-h-[34px] sm:min-h-[30px] rounded-md border border-[#F4F3EF]/[0.12] bg-[#0A0C0F] px-2 ${
             compact ? 'py-1 text-xs' : 'py-1.5 text-xs'
-          } text-[#F0F4F8] cursor-pointer`}
+          } text-[#F4F3EF] cursor-pointer`}
         >
           {([0, 1, 2, 3] as PracticeLevel[]).map((lvl) => (
-            <option key={lvl} value={lvl}>
+            <option key={lvl} value={lvl} className="bg-[#0A0C0F] text-[#F4F3EF]">
               {t.practice[lvl]}
             </option>
           ))}
@@ -144,7 +143,7 @@ export function QuickProgressControls({
 
       {showDifficultyAndImportance && (
         <>
-          <label className="inline-flex items-center gap-1.5 text-xs text-[#8B98A8]">
+          <label className="inline-flex items-center gap-1.5 text-xs text-[#76756E]">
             <span>{lang === 'he' ? 'קושי' : 'Difficulty'}</span>
             <select
               aria-label={lang === 'he' ? 'רמת קושי' : 'Topic difficulty'}
@@ -154,7 +153,7 @@ export function QuickProgressControls({
                   difficulty: e.target.value ? (Number(e.target.value) as TopicDifficulty) : null,
                 })
               }
-              className="min-h-[34px] sm:min-h-[30px] rounded-md border border-[#2A3441] bg-[#0D1117] px-2 py-1 text-xs text-[#C9D3DF] cursor-pointer"
+              className="min-h-[34px] sm:min-h-[30px] rounded-md border border-[#F4F3EF]/[0.12] bg-[#0A0C0F] px-2 py-1 text-xs text-[#D6D4CC] cursor-pointer"
             >
               <option value="">—</option>
               <option value="1">{diffLabels[1]}</option>
@@ -163,7 +162,7 @@ export function QuickProgressControls({
             </select>
           </label>
 
-          <label className="inline-flex items-center gap-1.5 text-xs text-[#8B98A8]">
+          <label className="inline-flex items-center gap-1.5 text-xs text-[#76756E]">
             <span>{lang === 'he' ? 'חשיבות למבחן' : 'Exam Importance'}</span>
             <select
               aria-label={lang === 'he' ? 'חשיבות למבחן' : 'Exam importance'}
@@ -175,7 +174,7 @@ export function QuickProgressControls({
                     : null,
                 })
               }
-              className="min-h-[34px] sm:min-h-[30px] rounded-md border border-[#2A3441] bg-[#0D1117] px-2 py-1 text-xs text-[#C9D3DF] cursor-pointer"
+              className="min-h-[34px] sm:min-h-[30px] rounded-md border border-[#F4F3EF]/[0.12] bg-[#0A0C0F] px-2 py-1 text-xs text-[#D6D4CC] cursor-pointer"
             >
               <option value="">—</option>
               <option value="1">{impLabels[1]}</option>
@@ -190,7 +189,7 @@ export function QuickProgressControls({
         <button
           type="button"
           onClick={() => void handleUndo()}
-          className="inline-flex min-h-[34px] sm:min-h-[30px] items-center gap-1 rounded-md border border-[#2A3441] bg-[#1E2631] px-2.5 py-1 text-[11px] font-medium text-[#93C5FD] hover:text-white cursor-pointer"
+          className="inline-flex min-h-[34px] sm:min-h-[30px] items-center gap-1 rounded-md border border-[#F4F3EF]/[0.14] bg-[#161A21] px-2.5 py-1 text-[11px] font-medium text-[#C8FF2E] hover:border-[#C8FF2E]/40 cursor-pointer"
         >
           <Undo2 className="h-3 w-3" />
           <span>{lang === 'he' ? 'ביטול' : 'Undo'}</span>

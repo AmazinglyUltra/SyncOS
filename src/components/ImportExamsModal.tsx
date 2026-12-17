@@ -370,7 +370,7 @@ export function ImportExamsModal({ open, onClose }: ImportExamsModalProps) {
 
   function renderPreviewTable(items: MatchedExamPreviewItem[]) {
     return (
-      <div className="divide-y divide-white/[0.06] rounded-xl border border-white/[0.08] bg-[#121720] max-h-[300px] overflow-y-auto">
+      <div className="divide-y divide-white/[0.06] rounded-lg border border-white/[0.08] bg-[#121720] max-h-[300px] overflow-y-auto">
         {items.map((item, idx) => {
           const selectedCourseId = manualCourseMap[idx] ?? item.matchedCourseId ?? '';
           const isDuplicate = item.action === 'duplicate_unchanged';
@@ -383,7 +383,7 @@ export function ImportExamsModal({ open, onClose }: ImportExamsModalProps) {
                 : item.action === 'mark_cancelled'
                   ? 'text-[#F87171]'
                   : item.action === 'duplicate_unchanged'
-                    ? 'text-[#6C788B]'
+                    ? 'text-[#76756E]'
                     : 'text-[#FBBF24]';
 
           const actionLabel =
@@ -427,13 +427,13 @@ export function ImportExamsModal({ open, onClose }: ImportExamsModalProps) {
                       className="cursor-pointer"
                     />
                   )}
-                  <span className="font-medium text-[#F3F6FA] truncate">
+                  <span className="font-medium text-[#F4F3EF] truncate">
                     {item.candidate.rawTitle}
                   </span>
                   <MetaDot />
-                  <span className="text-[#9BA7B8]">{t.examTypes[item.candidate.type]}</span>
+                  <span className="text-[#A9A8A1]">{t.examTypes[item.candidate.type]}</span>
                   <MetaDot />
-                  <Ltr className="text-[#F3F6FA] tabular-nums">
+                  <Ltr className="text-[#F4F3EF] tabular-nums">
                     {formatCalendarDateDisplay(item.candidate.date, lang)}
                     {item.candidate.time ? ` ${item.candidate.time}` : ''}
                   </Ltr>
@@ -448,9 +448,9 @@ export function ImportExamsModal({ open, onClose }: ImportExamsModalProps) {
               )}
 
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[#8B98A8]">{lang === 'he' ? 'קורס:' : 'Course:'}</span>
+                <span className="text-[#A9A8A1]">{lang === 'he' ? 'קורס:' : 'Course:'}</span>
                 {item.matchedCourseId && !manualCourseMap[idx] ? (
-                  <span className="text-[#93C5FD]">
+                  <span className="text-[#38BDF8]">
                     {courseNameById.get(item.matchedCourseId)} (
                     {item.matchMethod === 'course_code' ? 'matched by code' : 'matched by name'})
                   </span>
@@ -461,7 +461,7 @@ export function ImportExamsModal({ open, onClose }: ImportExamsModalProps) {
                     onChange={(e) =>
                       setManualCourseMap((prev) => ({ ...prev, [idx]: e.target.value }))
                     }
-                    className="rounded-lg border border-white/[0.1] bg-[#090C11] px-2.5 py-1 text-xs text-[#F3F6FA]"
+                    className="rounded-lg border border-white/[0.1] bg-[#090C11] px-2.5 py-1 text-xs text-[#F4F3EF]"
                   >
                     <option value="">
                       {lang === 'he' ? '— בחר קורס —' : '— Select course —'}
@@ -506,7 +506,7 @@ export function ImportExamsModal({ open, onClose }: ImportExamsModalProps) {
         <div
           role="tablist"
           aria-label="Exam sync source"
-          className="grid grid-cols-2 gap-1 rounded-xl border border-white/[0.08] bg-black/30 p-1"
+          className="grid grid-cols-2 gap-1 rounded-lg border border-white/[0.08] bg-black/30 p-1"
         >
           <button
             type="button"
@@ -519,11 +519,11 @@ export function ImportExamsModal({ open, onClose }: ImportExamsModalProps) {
             }}
             className={`min-h-[38px] rounded-lg px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer flex items-center justify-center gap-2 ${
               tab === 'google_calendar'
-                ? 'bg-white/[0.09] text-[#F3F6FA]'
-                : 'text-[#9BA7B8] hover:text-[#F3F6FA]'
+                ? 'bg-white/[0.09] text-[#F4F3EF]'
+                : 'text-[#A9A8A1] hover:text-[#F4F3EF]'
             }`}
           >
-            <Calendar className="h-3.5 w-3.5 text-[#60A5FA]" />
+            <Calendar className="h-3.5 w-3.5 text-[#C8FF2E]" />
             <span>{lang === 'he' ? 'Google Calendar (סנכרון חי)' : 'Google Calendar (Live Sync)'}</span>
           </button>
 
@@ -538,11 +538,11 @@ export function ImportExamsModal({ open, onClose }: ImportExamsModalProps) {
             }}
             className={`min-h-[38px] rounded-lg px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer flex items-center justify-center gap-2 ${
               tab === 'file_or_json'
-                ? 'bg-white/[0.09] text-[#F3F6FA]'
-                : 'text-[#9BA7B8] hover:text-[#F3F6FA]'
+                ? 'bg-white/[0.09] text-[#F4F3EF]'
+                : 'text-[#A9A8A1] hover:text-[#F4F3EF]'
             }`}
           >
-            <Upload className="h-3.5 w-3.5 text-[#9BA7B8]" />
+            <Upload className="h-3.5 w-3.5 text-[#A9A8A1]" />
             <span>{lang === 'he' ? 'קובץ .ics או Gemini JSON' : '.ics File / Gemini JSON'}</span>
           </button>
         </div>
@@ -551,17 +551,17 @@ export function ImportExamsModal({ open, onClose }: ImportExamsModalProps) {
         {tab === 'google_calendar' && (
           <div className="space-y-4">
             {!calendarToken ? (
-              <div className="rounded-xl border border-white/[0.08] bg-black/25 p-6 text-center space-y-4">
-                <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04]">
-                  <Calendar className="h-5 w-5 text-[#60A5FA]" />
+              <div className="rounded-lg border border-white/[0.08] bg-black/25 p-6 text-center space-y-4">
+                <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.04]">
+                  <Calendar className="h-5 w-5 text-[#C8FF2E]" />
                 </div>
                 <div className="space-y-1.5 max-w-md mx-auto">
-                  <h3 className="text-sm font-semibold text-[#F3F6FA]">
+                  <h3 className="text-sm font-semibold text-[#F4F3EF]">
                     {lang === 'he'
                       ? 'חיבור קריאה בלבד ל-Google Calendar'
                       : 'Connect Google Calendar (Read-Only)'}
                   </h3>
-                  <p className="text-xs leading-relaxed text-[#9BA7B8]">
+                  <p className="text-xs leading-relaxed text-[#A9A8A1]">
                     {lang === 'he'
                       ? 'בחר את יומן המבחנים שלך (או היומן הראשי) וסנכרן מועדי א׳, מועדי ב׳ ובחנים אוטומטית עם התאמה לקורסים שלך. StudyOS קורא אירועים בלבד ולעולם לא משנה או מוחק את היומן שלך.'
                       : 'Pick your dedicated Exams calendar (or your Primary calendar) to pull exam dates and reschedules straight into StudyOS. Access is strictly read-only—StudyOS never edits or deletes your Google Calendar.'}
@@ -599,7 +599,7 @@ export function ImportExamsModal({ open, onClose }: ImportExamsModalProps) {
                   </button>
                 </div>
 
-                <p className="text-[11px] text-[#6C788B]">
+                <p className="text-[11px] text-[#76756E]">
                   {lang === 'he'
                     ? 'טיפ: ביומן Google שלך, אפשר להוסיף ל-Google Calendar קישור הזנה (.ics) מ-Moodle פעם אחת, ואז StudyOS יסנכרן אותו בלחיצה.'
                     : 'Tip: You can also subscribe Google Calendar once to your Moodle calendar feed, then sync from it here with one click.'}
@@ -608,13 +608,13 @@ export function ImportExamsModal({ open, onClose }: ImportExamsModalProps) {
             ) : (
               <div className="space-y-4">
                 {/* Connected Calendar Picker Bar */}
-                <div className="rounded-xl border border-white/[0.08] bg-black/25 p-4 space-y-3">
+                <div className="rounded-lg border border-white/[0.08] bg-black/25 p-4 space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-semibold text-[#F3F6FA]">
+                    <span className="text-xs font-semibold text-[#F4F3EF]">
                       {lang === 'he' ? 'בחר יומן לסנכרון' : 'Select Google Calendar'}
                     </span>
                     {meta?.lastExamSyncAt && (
-                      <span className="text-[11px] text-[#8B98A8]">
+                      <span className="text-[11px] text-[#A9A8A1]">
                         {lang === 'he' ? 'סנכרון אחרון:' : 'Last sync:'}{' '}
                         <Ltr>{meta.lastExamSyncAt.slice(0, 16).replace('T', ' ')}</Ltr>
                       </span>
@@ -629,7 +629,7 @@ export function ImportExamsModal({ open, onClose }: ImportExamsModalProps) {
                         aria-label="Choose Google Calendar"
                         value={selectedCalendarId}
                         onChange={(e) => handleSelectCalendar(e.target.value)}
-                        className="flex-1 min-w-[200px] min-h-[38px] rounded-lg border border-white/[0.1] bg-[#090C11] px-3 py-1.5 text-xs text-[#F3F6FA]"
+                        className="flex-1 min-w-[200px] min-h-[38px] rounded-lg border border-white/[0.1] bg-[#090C11] px-3 py-1.5 text-xs text-[#F4F3EF]"
                       >
                         {calendars.map((cal) => (
                           <option key={cal.id} value={cal.id}>
@@ -656,7 +656,7 @@ export function ImportExamsModal({ open, onClose }: ImportExamsModalProps) {
                     </div>
                   )}
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#9BA7B8]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#A9A8A1]">
                     <label className="inline-flex items-center gap-2 cursor-pointer">
                       <input
                         type="checkbox"
@@ -673,14 +673,14 @@ export function ImportExamsModal({ open, onClose }: ImportExamsModalProps) {
                           : 'Filter to exam & course-matched events only'}
                       </span>
                     </label>
-                    <span className="text-[11px] text-[#6C788B] tabular-nums">
+                    <span className="text-[11px] text-[#76756E] tabular-nums">
                       {lang === 'he' ? 'חלון זמן: 30 ימים אחורה – שנה קדימה' : 'Window: −30d to +365d'}
                     </span>
                   </div>
                 </div>
 
                 {gcalError && (
-                  <div className="rounded-xl border border-[#F87171]/30 bg-[#F87171]/10 px-4 py-3 text-xs text-[#FCA5A5] flex flex-wrap items-center justify-between gap-2">
+                  <div className="rounded-lg border border-[#F87171]/30 bg-[#F87171]/10 px-4 py-3 text-xs text-[#FCA5A5] flex flex-wrap items-center justify-between gap-2">
                     <span className="flex items-center gap-2">
                       <AlertCircle className="h-4 w-4 shrink-0" />
                       <span>{gcalError}</span>
@@ -697,18 +697,18 @@ export function ImportExamsModal({ open, onClose }: ImportExamsModalProps) {
                 {/* Events Loading Skeleton / Empty / Preview */}
                 {loadingEvents ? (
                   <div className="space-y-2.5">
-                    <div className="h-14 rounded-xl bg-white/[0.04] animate-pulse" />
-                    <div className="h-14 rounded-xl bg-white/[0.04] animate-pulse" />
-                    <div className="h-14 rounded-xl bg-white/[0.04] animate-pulse" />
+                    <div className="h-14 rounded-lg bg-white/[0.04] animate-pulse" />
+                    <div className="h-14 rounded-lg bg-white/[0.04] animate-pulse" />
+                    <div className="h-14 rounded-lg bg-white/[0.04] animate-pulse" />
                   </div>
                 ) : gcalMatchedItems.length === 0 ? (
-                  <div className="rounded-xl border border-white/[0.08] bg-black/20 p-5 text-center space-y-1.5">
-                    <p className="text-xs font-medium text-[#F3F6FA]">
+                  <div className="rounded-lg border border-white/[0.08] bg-black/20 p-5 text-center space-y-1.5">
+                    <p className="text-xs font-medium text-[#F4F3EF]">
                       {lang === 'he'
                         ? 'לא נמצאו אירועי מבחנים תואמים ביומן שנבחר'
                         : 'No matching exam events found in this calendar'}
                     </p>
-                    <p className="text-xs text-[#8B98A8]">
+                    <p className="text-xs text-[#A9A8A1]">
                       {onlyExamLike
                         ? lang === 'he'
                           ? 'נסה להסיר את הסימון "סנן רק אירועי מבחנים" כדי לראות את כל האירועים ביומן זה.'
@@ -721,7 +721,7 @@ export function ImportExamsModal({ open, onClose }: ImportExamsModalProps) {
                 ) : (
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-semibold text-[#F3F6FA]">
+                      <span className="font-semibold text-[#F4F3EF]">
                         {lang === 'he' ? 'אירועים שנמצאו ביומן' : 'Calendar Events Preview'}
                       </span>
                       <span className="text-[#34D399] tabular-nums">
@@ -736,10 +736,10 @@ export function ImportExamsModal({ open, onClose }: ImportExamsModalProps) {
             )}
 
             {/* Standardized Gemini Prompt for adding exams directly into Google Calendar */}
-            <div className="rounded-xl border border-white/[0.08] bg-black/25 p-4 space-y-3">
+            <div className="rounded-lg border border-white/[0.08] bg-black/25 p-4 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="text-xs font-semibold text-[#F3F6FA] flex items-center gap-1.5">
-                  <Sparkles className="h-3.5 w-3.5 text-[#60A5FA]" />
+                <h3 className="text-xs font-semibold text-[#F4F3EF] flex items-center gap-1.5">
+                  <Sparkles className="h-3.5 w-3.5 text-[#C8FF2E]" />
                   <span>
                     {lang === 'he'
                       ? 'פרומפט Gemini קבוע להוספת מבחנים ל-Google Calendar'
@@ -752,14 +752,14 @@ export function ImportExamsModal({ open, onClose }: ImportExamsModalProps) {
                     onClose();
                     navigate('/settings?tab=calendarExams#prompt-templates');
                   }}
-                  className="inline-flex items-center gap-1 text-[11px] text-[#9BA7B8] hover:text-[#F3F6FA] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 text-[11px] text-[#A9A8A1] hover:text-[#F4F3EF] transition-colors cursor-pointer"
                 >
                   <SlidersHorizontal className="h-3 w-3" />
                   <span>{lang === 'he' ? 'עריכת פרומפט בהגדרות' : 'Edit prompt in Settings'}</span>
                 </button>
               </div>
 
-              <p className="text-xs leading-relaxed text-[#9BA7B8]">
+              <p className="text-xs leading-relaxed text-[#A9A8A1]">
                 {lang === 'he'
                   ? 'העתק את הפרומפט (כולל הקורסים והקודים שלך עם אפסים מובילים) אל Gemini עם צילום מסך או קובץ לוח מבחנים — Gemini יוסיף אותם ליומן Google בפורמט קבוע שמתאים ב-100% לסנכרון כאן.'
                   : 'Copy this standardized prompt (pre-filled with your active courses and leading-zero codes) into Gemini along with your exam schedule screenshot or PDF. Gemini will add events in the exact format StudyOS syncs cleanly.'}
@@ -771,7 +771,7 @@ export function ImportExamsModal({ open, onClose }: ImportExamsModalProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => void handleCopyCalendarPrompt()}
-                  className="inline-flex min-h-[38px] items-center justify-center gap-2 rounded-lg bg-[#3B82F6] px-4 py-2 text-xs font-medium text-white hover:bg-[#2563EB] transition-colors cursor-pointer"
+                  className="inline-flex min-h-[38px] items-center justify-center gap-2 rounded-lg bg-[#C8FF2E] px-4 py-2 text-xs font-semibold text-[#080A04] hover:bg-[#D6FF5C] transition-colors cursor-pointer"
                 >
                   {copiedCalendarPrompt ? (
                     <Check className="h-4 w-4" />
@@ -791,7 +791,7 @@ export function ImportExamsModal({ open, onClose }: ImportExamsModalProps) {
                 <button
                   type="button"
                   onClick={() => setShowCalendarPromptFallback((v) => !v)}
-                  className="text-xs text-[#9BA7B8] hover:text-[#F3F6FA] cursor-pointer"
+                  className="text-xs text-[#A9A8A1] hover:text-[#F4F3EF] cursor-pointer"
                 >
                   {showCalendarPromptFallback
                     ? t.importModal.hidePromptFallback
@@ -817,10 +817,10 @@ export function ImportExamsModal({ open, onClose }: ImportExamsModalProps) {
         {/* TAB 2: .ICS FILE OR GEMINI JSON */}
         {tab === 'file_or_json' && (
           <div className="space-y-4">
-            <div className="rounded-xl border border-white/[0.08] bg-black/25 p-4 space-y-3">
+            <div className="rounded-lg border border-white/[0.08] bg-black/25 p-4 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="text-xs font-semibold text-[#F3F6FA] flex items-center gap-1.5">
-                  <Calendar className="h-3.5 w-3.5 text-[#60A5FA]" />
+                <h3 className="text-xs font-semibold text-[#F4F3EF] flex items-center gap-1.5">
+                  <Calendar className="h-3.5 w-3.5 text-[#C8FF2E]" />
                   <span>
                     {lang === 'he'
                       ? 'חילוץ לוח מבחנים דרך Gemini או העלאת .ics'
@@ -829,7 +829,7 @@ export function ImportExamsModal({ open, onClose }: ImportExamsModalProps) {
                 </h3>
               </div>
 
-              <p className="text-xs leading-relaxed text-[#9BA7B8]">
+              <p className="text-xs leading-relaxed text-[#A9A8A1]">
                 {lang === 'he'
                   ? 'העתק את פרומפט חילוץ המבחנים (כולל מספרי הקורסים שלך עם אפסים מובילים) אל Gemini, העלה צילום מסך או קובץ לוח מבחנים, והדבק כאן את ה-JSON — או העלה קובץ .ics.'
                   : 'Copy the live exam extraction prompt (pre-filled with your leading-zero course codes) into Gemini, attach a schedule screenshot or PDF, and paste the JSON below — or upload any .ics calendar file.'}
@@ -841,7 +841,7 @@ export function ImportExamsModal({ open, onClose }: ImportExamsModalProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => void handleCopyPrompt()}
-                  className="inline-flex min-h-[38px] items-center justify-center gap-2 rounded-lg bg-[#3B82F6] px-4 py-2 text-xs font-medium text-white hover:bg-[#2563EB] transition-colors cursor-pointer"
+                  className="inline-flex min-h-[38px] items-center justify-center gap-2 rounded-lg bg-[#C8FF2E] px-4 py-2 text-xs font-semibold text-[#080A04] hover:bg-[#D6FF5C] transition-colors cursor-pointer"
                 >
                   {copiedPrompt ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                   <span>
@@ -871,20 +871,20 @@ export function ImportExamsModal({ open, onClose }: ImportExamsModalProps) {
                 <button
                   type="button"
                   onClick={() => setShowFallback((v) => !v)}
-                  className="text-xs text-[#9BA7B8] hover:text-[#F3F6FA] cursor-pointer"
+                  className="text-xs text-[#A9A8A1] hover:text-[#F4F3EF] cursor-pointer"
                 >
                   {showFallback
                     ? t.importModal.hidePromptFallback
                     : t.importModal.showPromptFallback}
                 </button>
 
-                <label className="inline-flex items-center gap-2 text-xs text-[#9BA7B8]">
+                <label className="inline-flex items-center gap-2 text-xs text-[#A9A8A1]">
                   <span>{lang === 'he' ? 'תווית יומן:' : 'Calendar Label:'}</span>
                   <input
                     type="text"
                     value={calendarLabel}
                     onChange={(e) => setCalendarLabel(e.target.value)}
-                    className="w-36 rounded-lg border border-white/[0.1] bg-[#090C11] px-2.5 py-1 text-xs text-[#F3F6FA]"
+                    className="w-36 rounded-lg border border-white/[0.1] bg-[#090C11] px-2.5 py-1 text-xs text-[#F4F3EF]"
                   />
                 </label>
               </div>
@@ -904,7 +904,7 @@ export function ImportExamsModal({ open, onClose }: ImportExamsModalProps) {
             <div>
               <label
                 htmlFor="exam-import-input"
-                className="block text-xs font-medium text-[#9BA7B8] mb-1.5"
+                className="block text-xs font-medium text-[#A9A8A1] mb-1.5"
               >
                 {lang === 'he'
                   ? 'הדבקת JSON מ-Gemini או תוכן קובץ .ics'
@@ -921,14 +921,14 @@ export function ImportExamsModal({ open, onClose }: ImportExamsModalProps) {
                   setExcludedIndices({});
                 }}
                 placeholder='{"kind": "studyos-exams", "exams": [{"courseCode": "0300141", "type": "moed_a", "date": "2027-01-20", "time": "09:00"}]}'
-                className="w-full rounded-xl border border-white/[0.1] bg-[#090C11] p-3 font-mono text-xs text-[#F3F6FA] placeholder:text-[#4B5563]"
+                className="w-full rounded-lg border border-white/[0.1] bg-[#090C11] p-3 font-mono text-xs text-[#F4F3EF] placeholder:text-[#4B5563]"
               />
             </div>
 
             {parseResult && (
-              <div className="rounded-xl border border-white/[0.08] bg-black/25 p-4 space-y-3">
+              <div className="rounded-lg border border-white/[0.08] bg-black/25 p-4 space-y-3">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-semibold text-[#F3F6FA]">
+                  <span className="font-semibold text-[#F4F3EF]">
                     {lang === 'he' ? 'תצוגה מקדימה והתאמת קורסים' : 'Match & Duplicate Review'}
                   </span>
                   <span className={parseResult.valid ? 'text-[#34D399]' : 'text-[#F87171]'}>

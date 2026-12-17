@@ -293,7 +293,6 @@ test('Backward compatibility: legacy schema v1 backup (without courseTemplates o
   await createCourseManual({ semesterId: sem.id, code: '0400011', title: 'Physics 2' }, srcDb);
 
   const exported = await exportFullBackup(srcDb);
-  // Simulate a schema v1 backup envelope lacking v2/v3 optional arrays
   const parsed = JSON.parse(exported.json);
   parsed.manifest.schemaVersion = 1;
   delete parsed.data.courseTemplates;

@@ -1,79 +1,150 @@
 @import "tailwindcss";
-@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
 @import "@fontsource-variable/heebo";
 
+@theme {
+  --font-sans: "Geist Variable", "Heebo Variable", system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* ==========================================================================
+   SIGNAL DESIGN SYSTEM TOKENS
+   Precision engineering instruments · Motorsport telemetry · Industrial craft
+   ========================================================================== */
 :root {
   color-scheme: dark;
-  --bg-canvas: #090C11;
-  --bg-sidebar: #0D1118;
-  --bg-surface: #111620;
-  --bg-surface-hover: #151C28;
-  --bg-elevated: #18202E;
-  --border-hairline: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.14);
-  --text-primary: #F3F6FA;
-  --text-secondary: #9BA7B8;
-  --text-muted: #6C788B;
-  --accent-primary: #3B82F6;
-  --accent-hover: #60A5FA;
+
+  /* 60% Near-Black Canvas & Recessed Wells */
+  --signal-bg: #08090B;
+  --signal-sidebar: #0C0E12;
+  --signal-well: #0A0C0F;
+
+  /* 30% Graphite Surfaces & Hairlines */
+  --signal-surface: #111419;
+  --signal-surface-raised: #161A21;
+  --signal-surface-hover: #1A1F28;
+  --signal-border: rgba(244, 243, 239, 0.085);
+  --signal-border-strong: rgba(244, 243, 239, 0.16);
+  --signal-divider: rgba(244, 243, 239, 0.065);
+
+  /* Warm White Typography Hierarchy */
+  --signal-text: #F4F3EF;
+  --signal-text-secondary: #A9A8A1;
+  --signal-text-muted: #76756E;
+
+  /* 10% Electric Lime — Reserved for primary actions & peak progression */
+  --signal-lime: #C8FF2E;
+  --signal-lime-hover: #D6FF5C;
+  --signal-lime-dim: rgba(200, 255, 46, 0.11);
+  --signal-lime-border: rgba(200, 255, 46, 0.34);
+  --signal-lime-ink: #080A04;
+
+  /* Distinct Semantic Telemetry States */
+  --signal-cyan: #38BDF8;
+  --signal-emerald: #34D399;
+  --signal-amber: #F59E0B;
+  --signal-crimson: #F87171;
+
+  /* Restrained Industrial Corner Radii */
+  --signal-radius-xs: 2px;
+  --signal-radius-sm: 6px;
+  --signal-radius-md: 8px;
+
+  /* Legacy alias bindings for compatibility */
+  --bg-canvas: var(--signal-bg);
+  --bg-sidebar: var(--signal-sidebar);
+  --bg-surface: var(--signal-surface);
+  --bg-surface-hover: var(--signal-surface-hover);
+  --bg-elevated: var(--signal-surface-raised);
+  --border-hairline: var(--signal-border);
+  --border-strong: var(--signal-border-strong);
+  --text-primary: var(--signal-text);
+  --text-secondary: var(--signal-text-secondary);
+  --text-muted: var(--signal-text-muted);
+  --accent-primary: var(--signal-lime);
+  --accent-hover: var(--signal-lime-hover);
 }
 
 html {
-  font-family: "Plus Jakarta Sans Variable", "Heebo Variable", system-ui, -apple-system, sans-serif;
-  background-color: var(--bg-canvas);
-  color: var(--text-primary);
+  font-family: "Geist Variable", "Heebo Variable", system-ui, -apple-system, sans-serif;
+  background-color: var(--signal-bg);
+  color: var(--signal-text);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 html[lang="he"] {
-  font-family: "Heebo Variable", "Plus Jakarta Sans Variable", system-ui, -apple-system, sans-serif;
+  font-family: "Heebo Variable", "Geist Variable", system-ui, -apple-system, sans-serif;
 }
 
 body {
-  background-color: var(--bg-canvas);
-  background-image: radial-gradient(
-    ellipse 80% 50% at 50% -15%,
-    rgba(59, 130, 246, 0.08),
-    transparent 65%
-  );
+  background-color: var(--signal-bg);
+  /* Subtle precision 24px engineering coordinate lattice */
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(244, 243, 239, 0.045) 1px, transparent 0);
+  background-size: 24px 24px;
   background-attachment: fixed;
-  color: var(--text-primary);
+  color: var(--signal-text);
 }
 
-/* Refined dark surface utility for single-elevation workbench cards */
+/* Single-elevation precision graphite surface */
 .surface-panel {
-  background: linear-gradient(180deg, rgba(22, 29, 41, 0.92) 0%, rgba(16, 21, 30, 0.96) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  background-color: var(--signal-surface);
+  border: 1px solid var(--signal-border);
+  box-shadow: inset 0 1px 0 rgba(244, 243, 239, 0.035);
 }
 
 .surface-panel-interactive {
-  background: linear-gradient(180deg, rgba(22, 29, 41, 0.9) 0%, rgba(16, 21, 30, 0.95) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  transition: border-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+  background-color: var(--signal-surface);
+  border: 1px solid var(--signal-border);
+  box-shadow: inset 0 1px 0 rgba(244, 243, 239, 0.035);
+  transition:
+    border-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
     background-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
     transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .surface-panel-interactive:hover {
-  border-color: rgba(255, 255, 255, 0.16);
+  background-color: var(--signal-surface-raised);
+  border-color: var(--signal-border-strong);
 }
 
-/* Dark form controls polish */
+/* Recessed instrument well (inputs, code blocks, segmented tracks) */
+.signal-well {
+  background-color: var(--signal-well);
+  border: 1px solid var(--signal-border);
+}
+
+/* Subtle coordinate grid backdrop for technical headers & skill maps */
+.signal-coord-grid {
+  background-image:
+    linear-gradient(to right, rgba(244, 243, 239, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 243, 239, 0.035) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Subtle tactile lime illumination for active progression & mastered nodes */
+.signal-illumination-lime {
+  box-shadow:
+    inset 0 1px 0 rgba(200, 255, 46, 0.16),
+    0 0 24px -8px rgba(200, 255, 46, 0.22);
+}
+
+/* Form controls */
 input,
 select,
 textarea {
-  transition: border-color 140ms ease, box-shadow 140ms ease;
+  transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
 }
 
 input:focus,
 select:focus,
 textarea:focus {
-  border-color: rgba(96, 165, 250, 0.65);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14);
+  border-color: rgba(200, 255, 46, 0.55);
+  box-shadow: 0 0 0 2px rgba(200, 255, 46, 0.14);
   outline: none;
 }
 
@@ -81,10 +152,19 @@ textarea:focus {
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle dark scrollbars */
+.signal-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--signal-text-muted);
+}
+
+/* Precision scrollbars */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
@@ -92,15 +172,15 @@ textarea:focus {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.18);
-  border-radius: 9999px;
+  background: rgba(244, 243, 239, 0.14);
+  border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.32);
+  background: rgba(244, 243, 239, 0.26);
 }
 
-/* Subtle route transition & mastery upgrade microinteractions */
+/* Route entrance & tactile electric-lime mastery upgrade illumination */
 @keyframes page-enter {
   from {
     opacity: 0;
@@ -114,31 +194,31 @@ textarea:focus {
 
 @keyframes mastery-pop {
   0% {
-    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.45);
+    box-shadow: 0 0 0 0 rgba(200, 255, 46, 0.55);
   }
   65% {
-    box-shadow: 0 0 0 6px rgba(52, 211, 153, 0);
+    box-shadow: 0 0 0 7px rgba(200, 255, 46, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0);
+    box-shadow: 0 0 0 0 rgba(200, 255, 46, 0);
   }
 }
 
 .animate-page-enter {
-  animation: page-enter 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: page-enter 160ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .animate-mastery-pop {
   animation: mastery-pop 420ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Focus ring accessibility */
+/* High-contrast accessible focus ring */
 :focus-visible {
-  outline: 2px solid var(--accent-primary);
+  outline: 2px solid var(--signal-lime);
   outline-offset: 2px;
 }
 
-/* Respect reduced motion globally */
+/* Strict reduced-motion compliance */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

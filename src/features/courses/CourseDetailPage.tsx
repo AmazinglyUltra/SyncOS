@@ -61,6 +61,7 @@ import {
   type TopicCoverageStatus,
 } from '../../domain/types';
 import {
+  COURSE_TOKEN_META,
   Ltr,
   MasteryDistributionBar,
   MetaDot,
@@ -70,6 +71,7 @@ import {
 } from '../../ui/Primitives';
 import { QuickProgressControls } from '../../ui/QuickProgressControls';
 import { CourseSkillTree } from '../../ui/CourseSkillTree';
+import { CourseMathArtwork } from '../../ui/SignalArtwork';
 import { safeExternalHref } from '../../domain/security/urlValidation';
 
 export function CourseDetailPage() {
@@ -251,12 +253,12 @@ export function CourseDetailPage() {
       <div className="space-y-4">
         <Link
           to="/courses"
-          className="inline-flex items-center gap-1.5 text-sm text-[#9AA5B4] hover:text-[#F0F4F8]"
+          className="inline-flex items-center gap-1.5 text-sm text-[#A9A8A1] hover:text-[#F4F3EF]"
         >
           <ArrowLeft className="h-4 w-4 rtl:rotate-180" />
           <span>{t.actions.backToCourses}</span>
         </Link>
-        <div className="rounded-xl border border-[#2A3441] bg-[#151B23] p-6 text-sm text-[#9AA5B4]">
+        <div className="rounded-lg border border-[#F4F3EF]/[0.1] bg-[#111419] p-6 text-sm text-[#A9A8A1]">
           Course not found.
         </div>
       </div>
@@ -459,71 +461,122 @@ export function CourseDetailPage() {
           outside_syllabus: 'Outside syllabus',
         };
 
+  const tokenStyle = COURSE_TOKEN_META[course.colorToken] ?? COURSE_TOKEN_META.steel;
+  const readyPct = totalTopics > 0 ? Math.round((confidentOrMastered / totalTopics) * 100) : 0;
+
   return (
     <div className="space-y-8">
-      {/* Course Header */}
-      <div className="space-y-4 border-b border-[#2A3441] pb-6">
+      {/* Signal Course Instrument Header */}
+      <div className="space-y-4">
         <Link
           to="/courses"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#9AA5B4] hover:text-[#F0F4F8]"
+          className="inline-flex items-center gap-1.5 font-mono text-xs text-[#A9A8A1] hover:text-[#C8FF2E] transition-colors"
         >
           <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" />
           <span>{t.actions.backToCourses}</span>
         </Link>
 
-        <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
-          <div className="space-y-1.5">
-            <div className="flex items-baseline gap-3 flex-wrap">
-              <h2 className="text-2xl font-semibold tracking-tight text-[#F0F4F8]">
-                {displayTitle}
-              </h2>
-              {secondaryTitle && secondaryTitle !== displayTitle && (
-                <span className="text-sm text-[#9AA5B4]">{secondaryTitle}</span>
-              )}
-            </div>
-            <div className="flex flex-wrap items-center gap-2 text-xs text-[#9AA5B4]">
-              {course.code && <Ltr className="font-mono">{course.code}</Ltr>}
-              {course.credits !== undefined && (
-                <>
-                  {course.code && <MetaDot />}
-                  <span className="tabular-nums">
-                    {course.credits} {t.courses.creditsUnit}
-                  </span>
-                </>
-              )}
-              {course.lecturer && (
-                <>
+        <div className="relative overflow-hidden rounded-lg surface-panel signal-coord-grid p-5 sm:p-6 space-y-5">
+          {/* 1px Top Accent Hairline */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-[2px]"
+            style={{
+              background: `linear-gradient(90deg, ${tokenStyle.lineColor}, transparent 70%)`,
+            }}
+          />
+
+          <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
+            <div className="space-y-3 min-w-0 flex-1 max-w-2xl">
+              <div className="space-y-2">
+                <div className="flex flex-wrap items-center gap-2 text-xs text-[#A9A8A1]">
+                  {course.code && (
+                    <Ltr className={`font-semibold ${tokenStyle.accentText}`}>{course.code}</Ltr>
+                  )}
+                  {course.credits !== undefined && (
+                    <>
+                      {course.code && <MetaDot />}
+                      <span className="font-mono tabular-nums">
+                        {course.credits} {t.courses.creditsUnit}
+                      </span>
+                    </>
+                  )}
+                  {course.lecturer && (
+                    <>
+                      <MetaDot />
+                      <span>{course.lecturer}</span>
+                    </>
+                  )}
                   <MetaDot />
-                  <span>{course.lecturer}</span>
-                </>
-              )}
-              <MetaDot />
-              <span>{semLabel(course.semesterId)}</span>
-              {(() => {
-                const safeMoodle = safeExternalHref(course.moodleUrl);
-                if (!safeMoodle) return null;
-                return (
-                  <>
-                    <MetaDot />
-                    <a
-                      href={safeMoodle}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[#60A5FA] hover:underline"
-                    >
-                      <span>Moodle</span>
-                      <ExternalLink className="h-3 w-3" />
-                    </a>
-                  </>
-                );
-              })()}
+                  <span>{semLabel(course.semesterId)}</span>
+                  {(() => {
+                    const safeMoodle = safeExternalHref(course.moodleUrl);
+                    if (!safeMoodle) return null;
+                    return (
+                      <>
+                        <MetaDot />
+                        <a
+                          href={safeMoodle}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-[#C8FF2E] hover:underline"
+                        >
+                          <span>Moodle</span>
+                          <ExternalLink className="h-3 w-3" />
+                        </a>
+                      </>
+                    );
+                  })()}
+                </div>
+
+                <div className="flex items-baseline gap-3 flex-wrap">
+                  <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#F4F3EF]">
+                    {displayTitle}
+                  </h2>
+                  {secondaryTitle && secondaryTitle !== displayTitle && (
+                    <span className="text-sm text-[#A9A8A1]">{secondaryTitle}</span>
+                  )}
+                </div>
+              </div>
+
+              {/* Segmented Mastery Telemetry Summary */}
+              <div className="pt-2 space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[#A9A8A1] tabular-nums">
+                  <span className="text-[#F4F3EF]">
+                    {t.dashboard.topicsMasteredSummary(confidentOrMastered, totalTopics)}{' '}
+                    <span className={readyPct >= 80 ? 'text-[#C8FF2E] font-semibold' : 'text-[#A9A8A1]'}>
+                      ({readyPct}%)
+                    </span>
+                  </span>
+                  <span>
+                    <span className="text-[#C8FF2E]">{masteryCounts[4]}</span> {t.mastery[4]} ·{' '}
+                    <span className="text-[#38BDF8]">{masteryCounts[3]}</span> {t.mastery[3]} ·{' '}
+                    <span className="text-[#F59E0B]">{masteryCounts[2]}</span> {t.mastery[2]} ·{' '}
+                    <span className="text-[#F87171]">{masteryCounts[1]}</span> {t.mastery[1]}
+                  </span>
+                </div>
+                <MasteryDistributionBar counts={masteryCounts} total={totalTopics} segments={24} />
+              </div>
+            </div>
+
+            {/* Unobstructed Course-Specific Mathematical Artwork Stage */}
+            <div className="hidden md:flex shrink-0 items-center justify-center rounded-md border border-[#F4F3EF]/[0.06] bg-[#0B0D11]/90 px-3 py-2 w-[280px] lg:w-[320px] h-[116px]">
+              <CourseMathArtwork
+                title={course.title}
+                titleHe={course.titleHe}
+                code={course.code}
+                colorToken={course.colorToken}
+                variant="banner"
+                className="h-full w-full opacity-90"
+              />
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          {/* Aligned Course Instrument Action Rail */}
+          <div className="relative z-10 pt-3.5 border-t border-[#F4F3EF]/[0.07] flex flex-wrap items-center gap-2">
             <SecondaryButton onClick={() => void handleCopyUpdatePrompt()}>
               {copiedUpdatePrompt ? (
-                <Check className="h-3.5 w-3.5 text-[#34D399]" />
+                <Check className="h-3.5 w-3.5 text-[#C8FF2E]" />
               ) : (
                 <Copy className="h-3.5 w-3.5" />
               )}
@@ -566,24 +619,12 @@ export function CourseDetailPage() {
             </SecondaryButton>
           </div>
         </div>
-
-        {/* Honest Mastery Distribution Summary */}
-        <div className="pt-2 space-y-2 max-w-xl">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#9AA5B4] tabular-nums">
-            <span>{t.dashboard.topicsMasteredSummary(confidentOrMastered, totalTopics)}</span>
-            <span>
-              {masteryCounts[4]} {t.mastery[4]} · {masteryCounts[3]} {t.mastery[3]} ·{' '}
-              {masteryCounts[2]} {t.mastery[2]} · {masteryCounts[1]} {t.mastery[1]}
-            </span>
-          </div>
-          <MasteryDistributionBar counts={masteryCounts} total={totalTopics} />
-        </div>
       </div>
 
       {/* Course Exams Section */}
       <section className="space-y-3">
         <div className="flex items-center justify-between gap-4">
-          <h3 className="text-sm font-semibold text-[#F0F4F8]">{t.exams.title}</h3>
+          <h3 className="text-sm font-semibold text-[#F4F3EF]">{t.exams.title}</h3>
           <SecondaryButton onClick={() => setAddingExam((v) => !v)}>
             <Plus className="h-3.5 w-3.5" />
             <span>{t.actions.addExam}</span>
@@ -593,13 +634,13 @@ export function CourseDetailPage() {
         {addingExam && (
           <form
             onSubmit={(e) => void handleAddExam(e)}
-            className="rounded-xl border border-[#2A3441] bg-[#151B23] p-4 space-y-3"
+            className="rounded-lg border border-[#F4F3EF]/[0.1] bg-[#111419] p-4 space-y-3"
           >
             <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
               <select
                 value={examType}
                 onChange={(e) => setExamType(e.target.value as ExamType)}
-                className="rounded-lg border border-[#2A3441] bg-[#0D1117] px-3 py-2 text-sm text-[#F0F4F8]"
+                className="rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-3 py-2 text-sm text-[#F4F3EF]"
               >
                 {EXAM_TYPES.map((et) => (
                   <option key={et} value={et}>
@@ -613,14 +654,14 @@ export function CourseDetailPage() {
                 dir="ltr"
                 value={examDate}
                 onChange={(e) => setExamDate(e.target.value)}
-                className="rounded-lg border border-[#2A3441] bg-[#0D1117] px-3 py-2 text-sm text-[#F0F4F8]"
+                className="rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-3 py-2 text-sm text-[#F4F3EF]"
               />
               <input
                 type="time"
                 dir="ltr"
                 value={examTime}
                 onChange={(e) => setExamTime(e.target.value)}
-                className="rounded-lg border border-[#2A3441] bg-[#0D1117] px-3 py-2 text-sm text-[#F0F4F8]"
+                className="rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-3 py-2 text-sm text-[#F4F3EF]"
               />
               {examType === 'custom' && (
                 <input
@@ -628,12 +669,12 @@ export function CourseDetailPage() {
                   value={examCustomLabel}
                   onChange={(e) => setExamCustomLabel(e.target.value)}
                   placeholder={t.exams.customLabel}
-                  className="rounded-lg border border-[#2A3441] bg-[#0D1117] px-3 py-2 text-sm text-[#F0F4F8]"
+                  className="rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-3 py-2 text-sm text-[#F4F3EF]"
                 />
               )}
             </div>
             {examType === 'moed_b' && (
-              <label className="inline-flex items-center gap-2 text-xs text-[#9AA5B4] cursor-pointer">
+              <label className="inline-flex items-center gap-2 text-xs text-[#A9A8A1] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={examMoedB}
@@ -650,7 +691,7 @@ export function CourseDetailPage() {
         )}
 
         {sortedExams.length > 0 && (
-          <div className="rounded-xl border border-[#2A3441] bg-[#151B23] divide-y divide-[#2A3441]">
+          <div className="rounded-lg border border-[#F4F3EF]/[0.1] bg-[#111419] divide-y divide-[#F4F3EF]/[0.08]">
             {sortedExams.map((ex) => {
               const cd = getExamCountdown(ex.date, new Date(), tz);
               return (
@@ -659,21 +700,21 @@ export function CourseDetailPage() {
                   className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-sm"
                 >
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <span className="font-medium text-[#F0F4F8]">
+                    <span className="font-medium text-[#F4F3EF]">
                       {ex.type === 'custom' && ex.customLabel
                         ? ex.customLabel
                         : t.examTypes[ex.type]}
                     </span>
                     <MetaDot />
-                    <Ltr className="text-[#9AA5B4]">{formatCalendarDateDisplay(ex.date, lang)}</Ltr>
+                    <Ltr className="text-[#A9A8A1]">{formatCalendarDateDisplay(ex.date, lang)}</Ltr>
                     {ex.time && (
                       <>
                         <MetaDot />
-                        <Ltr className="text-[#9AA5B4]">{ex.time}</Ltr>
+                        <Ltr className="text-[#A9A8A1]">{ex.time}</Ltr>
                       </>
                     )}
                     <MetaDot />
-                    <span className="text-xs text-[#9AA5B4] tabular-nums">
+                    <span className="text-xs text-[#A9A8A1] tabular-nums">
                       {ex.isCompleted
                         ? t.exams.completed
                         : cd.state === 'today'
@@ -686,7 +727,7 @@ export function CourseDetailPage() {
 
                   <div className="flex flex-wrap items-center gap-3 text-xs">
                     {ex.type === 'moed_b' && (
-                      <label className="inline-flex items-center gap-1.5 text-[#9AA5B4] cursor-pointer">
+                      <label className="inline-flex items-center gap-1.5 text-[#A9A8A1] cursor-pointer">
                         <input
                           type="checkbox"
                           checked={ex.moedBAttending}
@@ -697,7 +738,7 @@ export function CourseDetailPage() {
                         <span>{t.exams.moedBOptIn}</span>
                       </label>
                     )}
-                    <label className="inline-flex items-center gap-1.5 text-[#9AA5B4] cursor-pointer">
+                    <label className="inline-flex items-center gap-1.5 text-[#A9A8A1] cursor-pointer">
                       <input
                         type="checkbox"
                         checked={ex.isCompleted}
@@ -707,7 +748,7 @@ export function CourseDetailPage() {
                     </label>
                     <Link
                       to={`/exams/${ex.id}/focus`}
-                      className="inline-flex items-center gap-1 rounded-md border border-[#2A3441] bg-[#1E2631] px-2 py-1 text-xs font-medium text-[#93C5FD] hover:text-white"
+                      className="inline-flex items-center gap-1 rounded-md border border-[#F4F3EF]/[0.1] bg-[#161A21] px-2 py-1 text-xs font-medium text-[#C8FF2E] hover:text-[#D6FF5C]"
                     >
                       <Target className="h-3.5 w-3.5" />
                       <span>{lang === 'he' ? 'מיקוד' : 'Focus'}</span>
@@ -728,7 +769,7 @@ export function CourseDetailPage() {
                         <button
                           type="button"
                           onClick={() => setConfirmDeleteExamId(null)}
-                          className="rounded-md border border-[#2A3441] px-2 py-1 text-[11px] text-[#9AA5B4] hover:text-white cursor-pointer"
+                          className="rounded-md border border-[#F4F3EF]/[0.1] px-2 py-1 text-[11px] text-[#A9A8A1] hover:text-white cursor-pointer"
                         >
                           {t.actions.cancel}
                         </button>
@@ -738,7 +779,7 @@ export function CourseDetailPage() {
                         type="button"
                         onClick={() => setConfirmDeleteExamId(ex.id)}
                         aria-label={`Delete ${t.examTypes[ex.type]} exam`}
-                        className="p-1 text-[#9AA5B4] hover:text-[#F87171] cursor-pointer"
+                        className="p-1 text-[#A9A8A1] hover:text-[#F87171] cursor-pointer"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
@@ -755,21 +796,21 @@ export function CourseDetailPage() {
       <section className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-3">
-            <h3 className="text-sm font-semibold text-[#F0F4F8]">
+            <h3 className="text-sm font-semibold text-[#F4F3EF]">
               {lang === 'he' ? 'סילבוס, כיסוי ושליטה בנושאים' : 'Syllabus Coverage & Topic Mastery'}
             </h3>
             <div
-              className="inline-flex items-center rounded-lg border border-white/[0.08] bg-white/[0.03] p-0.5 text-xs"
+              className="inline-flex items-center rounded-md border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] p-0.5 text-xs"
               role="group"
               aria-label={lang === 'he' ? 'תצוגת סילבוס' : 'Syllabus view mode'}
             >
               <button
                 type="button"
                 onClick={() => setSyllabusView('list')}
-                className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 font-medium cursor-pointer transition-colors ${
+                className={`inline-flex items-center gap-1.5 rounded-[4px] px-2.5 py-1 font-medium cursor-pointer transition-colors ${
                   syllabusView === 'list'
-                    ? 'bg-white/[0.11] text-[#F3F6FA]'
-                    : 'text-[#8B98A8] hover:text-[#F3F6FA]'
+                    ? 'bg-[#C8FF2E] text-[#080A04] font-semibold'
+                    : 'text-[#A9A8A1] hover:text-[#F4F3EF]'
                 }`}
               >
                 <List className="h-3.5 w-3.5" />
@@ -778,10 +819,10 @@ export function CourseDetailPage() {
               <button
                 type="button"
                 onClick={() => setSyllabusView('tree')}
-                className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 font-medium cursor-pointer transition-colors ${
+                className={`inline-flex items-center gap-1.5 rounded-[4px] px-2.5 py-1 font-medium cursor-pointer transition-colors ${
                   syllabusView === 'tree'
-                    ? 'bg-white/[0.11] text-[#F3F6FA]'
-                    : 'text-[#8B98A8] hover:text-[#F3F6FA]'
+                    ? 'bg-[#C8FF2E] text-[#080A04] font-semibold'
+                    : 'text-[#A9A8A1] hover:text-[#F4F3EF]'
                 }`}
               >
                 <GitBranch className="h-3.5 w-3.5" />
@@ -794,7 +835,7 @@ export function CourseDetailPage() {
               aria-label={lang === 'he' ? 'סינון לפי כיסוי סילבוס' : 'Filter by syllabus coverage'}
               value={coverageFilter}
               onChange={(e) => setCoverageFilter(e.target.value as 'all' | TopicCoverageStatus)}
-              className="rounded-lg border border-[#2A3441] bg-[#151B23] px-2.5 py-1.5 text-xs text-[#F0F4F8]"
+              className="rounded-lg border border-[#F4F3EF]/[0.1] bg-[#111419] px-2.5 py-1.5 text-xs text-[#F4F3EF]"
             >
               <option value="all">{lang === 'he' ? 'כל סטטוסי הכיסוי' : 'All coverage statuses'}</option>
               {TOPIC_COVERAGE_STATUSES.map((st) => (
@@ -803,7 +844,7 @@ export function CourseDetailPage() {
                 </option>
               ))}
             </select>
-            <label className="inline-flex items-center gap-1.5 rounded-lg border border-[#2A3441] bg-[#151B23] px-2.5 py-1.5 text-xs text-[#9AA5B4] cursor-pointer">
+            <label className="inline-flex items-center gap-1.5 rounded-lg border border-[#F4F3EF]/[0.1] bg-[#111419] px-2.5 py-1.5 text-xs text-[#A9A8A1] cursor-pointer">
               <input
                 type="checkbox"
                 checked={highPriorityOnly}
@@ -811,7 +852,7 @@ export function CourseDetailPage() {
               />
               <span>{lang === 'he' ? 'קשה / חשוב למבחן' : 'Hard / High Importance'}</span>
             </label>
-            <label className="inline-flex items-center gap-1.5 rounded-lg border border-[#2A3441] bg-[#151B23] px-2.5 py-1.5 text-xs text-[#9AA5B4] cursor-pointer">
+            <label className="inline-flex items-center gap-1.5 rounded-lg border border-[#F4F3EF]/[0.1] bg-[#111419] px-2.5 py-1.5 text-xs text-[#A9A8A1] cursor-pointer">
               <input
                 type="checkbox"
                 checked={prioritizeFavLecturers}
@@ -829,7 +870,7 @@ export function CourseDetailPage() {
         {addingModule && (
           <form
             onSubmit={(e) => void handleAddModule(e)}
-            className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 rounded-xl border border-[#2A3441] bg-[#151B23] p-4"
+            className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 rounded-lg border border-[#F4F3EF]/[0.1] bg-[#111419] p-4"
           >
             <input
               type="text"
@@ -837,7 +878,7 @@ export function CourseDetailPage() {
               value={modTitle}
               onChange={(e) => setModTitle(e.target.value)}
               placeholder="Module Title (e.g. Vector Spaces)"
-              className="flex-1 rounded-lg border border-[#2A3441] bg-[#0D1117] px-3 py-2 text-sm text-[#F0F4F8]"
+              className="flex-1 rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-3 py-2 text-sm text-[#F4F3EF]"
             />
             <input
               type="text"
@@ -845,7 +886,7 @@ export function CourseDetailPage() {
               value={modTitleHe}
               onChange={(e) => setModTitleHe(e.target.value)}
               placeholder="שם בעברית (אופציונלי)"
-              className="flex-1 rounded-lg border border-[#2A3441] bg-[#0D1117] px-3 py-2 text-sm text-[#F0F4F8]"
+              className="flex-1 rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-3 py-2 text-sm text-[#F4F3EF]"
             />
             <PrimaryButton type="submit">{t.actions.save}</PrimaryButton>
             <SecondaryButton onClick={() => setAddingModule(false)}>{t.actions.cancel}</SecondaryButton>
@@ -853,7 +894,7 @@ export function CourseDetailPage() {
         )}
 
         {!modules || modules.length === 0 ? (
-          <div className="rounded-xl border border-[#2A3441] bg-[#151B23] p-6 text-sm text-[#9AA5B4]">
+          <div className="rounded-lg border border-[#F4F3EF]/[0.1] bg-[#111419] p-6 text-sm text-[#A9A8A1]">
             {t.courses.noModulesYet}
           </div>
         ) : syllabusView === 'tree' ? (
@@ -871,13 +912,13 @@ export function CourseDetailPage() {
               return (
                 <div
                   key={mod.id}
-                  className="rounded-xl border border-[#2A3441] bg-[#151B23] overflow-hidden"
+                  className="rounded-lg border border-[#F4F3EF]/[0.1] bg-[#111419] overflow-hidden"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#2A3441] bg-[#18202B] px-4 py-3">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#F4F3EF]/[0.1] bg-[#18202B] px-4 py-3">
                     <div className="flex items-center gap-2.5 text-sm">
-                      <span className="font-semibold text-[#F0F4F8]">{modDisplay}</span>
+                      <span className="font-semibold text-[#F4F3EF]">{modDisplay}</span>
                       <MetaDot />
-                      <span className="text-xs text-[#9AA5B4] tabular-nums">
+                      <span className="text-xs text-[#A9A8A1] tabular-nums">
                         {t.settings.topicCount(modTopics.length)}
                       </span>
                     </div>
@@ -886,7 +927,7 @@ export function CourseDetailPage() {
                       onClick={() =>
                         setAddingTopicForMod(addingTopicForMod === mod.id ? null : mod.id)
                       }
-                      className="inline-flex items-center gap-1 rounded-md border border-[#2A3441] bg-[#1E2631] px-2.5 py-1 text-xs font-medium text-[#F0F4F8] hover:border-[#3D4B5C] cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-md border border-[#F4F3EF]/[0.1] bg-[#161A21] px-2.5 py-1 text-xs font-medium text-[#F4F3EF] hover:border-[#3D4B5C] cursor-pointer"
                     >
                       <Plus className="h-3.5 w-3.5" />
                       <span>{t.actions.addTopic}</span>
@@ -896,7 +937,7 @@ export function CourseDetailPage() {
                   {addingTopicForMod === mod.id && (
                     <form
                       onSubmit={(e) => void handleAddTopic(e, mod.id)}
-                      className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 border-b border-[#2A3441] bg-[#11161D] p-3.5"
+                      className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 border-b border-[#F4F3EF]/[0.1] bg-[#11161D] p-3.5"
                     >
                       <input
                         type="text"
@@ -904,7 +945,7 @@ export function CourseDetailPage() {
                         value={topicTitle}
                         onChange={(e) => setTopicTitle(e.target.value)}
                         placeholder="Topic Title (e.g. Linear Independence)"
-                        className="flex-1 rounded-lg border border-[#2A3441] bg-[#0D1117] px-3 py-2 text-sm text-[#F0F4F8]"
+                        className="flex-1 rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-3 py-2 text-sm text-[#F4F3EF]"
                       />
                       <input
                         type="text"
@@ -912,7 +953,7 @@ export function CourseDetailPage() {
                         value={topicTitleHe}
                         onChange={(e) => setTopicTitleHe(e.target.value)}
                         placeholder="שם נושא בעברית"
-                        className="flex-1 rounded-lg border border-[#2A3441] bg-[#0D1117] px-3 py-2 text-sm text-[#F0F4F8]"
+                        className="flex-1 rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-3 py-2 text-sm text-[#F4F3EF]"
                       />
                       <PrimaryButton type="submit">{t.actions.save}</PrimaryButton>
                       <SecondaryButton onClick={() => setAddingTopicForMod(null)}>
@@ -922,9 +963,9 @@ export function CourseDetailPage() {
                   )}
 
                   {modTopics.length === 0 ? (
-                    <div className="px-4 py-4 text-xs text-[#9AA5B4]">{t.courses.noTopicsYet}</div>
+                    <div className="px-4 py-4 text-xs text-[#A9A8A1]">{t.courses.noTopicsYet}</div>
                   ) : (
-                    <div className="divide-y divide-[#2A3441]">
+                    <div className="divide-y divide-[#F4F3EF]/[0.08]">
                       {modTopics
                         .filter((tp) => {
                           const topicResources = (assignments ?? []).filter((a) => a.topicId === tp.id);
@@ -955,7 +996,7 @@ export function CourseDetailPage() {
                               : cov.status === 'missing_resources'
                                 ? 'text-[#F87171]'
                                 : cov.status === 'outside_syllabus'
-                                  ? 'text-[#6E7B8B]'
+                                  ? 'text-[#76756E]'
                                   : 'text-[#FBBF24]';
 
                           return (
@@ -963,7 +1004,7 @@ export function CourseDetailPage() {
                               <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-3">
                                 <div className="space-y-1 min-w-0">
                                   <div className="flex flex-wrap items-center gap-2">
-                                    <span className="text-sm font-medium text-[#F0F4F8]">
+                                    <span className="text-sm font-medium text-[#F4F3EF]">
                                       {topicDisplay}
                                     </span>
                                     <MetaDot />
@@ -975,17 +1016,17 @@ export function CourseDetailPage() {
                                           coverageStatus: e.target.value as TopicCoverageStatus,
                                         })
                                       }
-                                      className={`rounded border border-[#2A3441] bg-[#0D1117] px-1.5 py-0.5 text-[11px] font-medium cursor-pointer ${covColor}`}
+                                      className={`rounded border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-1.5 py-0.5 text-[11px] font-medium cursor-pointer ${covColor}`}
                                     >
                                       {TOPIC_COVERAGE_STATUSES.map((st) => (
-                                        <option key={st} value={st} className="bg-[#0D1117] text-[#F0F4F8]">
+                                        <option key={st} value={st} className="bg-[#0A0C0F] text-[#F4F3EF]">
                                           {coverageLabels[st]}
                                         </option>
                                       ))}
                                     </select>
                                   </div>
                                   {tp.aliases.length > 0 && (
-                                    <div className="text-xs text-[#6E7B8B]">
+                                    <div className="text-xs text-[#76756E]">
                                       {tp.aliases.join(' · ')}
                                     </div>
                                   )}
@@ -994,7 +1035,7 @@ export function CourseDetailPage() {
                                 <div className="flex flex-wrap items-center gap-2 shrink-0">
                                   <Link
                                     to={`/study/${course.id}/${tp.id}`}
-                                    className="inline-flex items-center gap-1 rounded-md border border-[#2A3441] bg-[#1E2631] px-2.5 py-1 text-xs font-medium text-[#93C5FD] hover:text-white"
+                                    className="inline-flex items-center gap-1 rounded-md border border-[#F4F3EF]/[0.1] bg-[#161A21] px-2.5 py-1 text-xs font-medium text-[#C8FF2E] hover:text-[#D6FF5C]"
                                   >
                                     <Focus className="h-3.5 w-3.5" />
                                     <span>{lang === 'he' ? 'למידה ממוקדת' : 'Focus Study'}</span>
@@ -1006,7 +1047,7 @@ export function CourseDetailPage() {
                                     className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 text-xs cursor-pointer ${
                                       isFlagged
                                         ? 'border-[#78350F] bg-[#291B0E] text-[#FBBF24]'
-                                        : 'border-[#2A3441] bg-[#0D1117] text-[#8B98A8] hover:text-[#F0F4F8]'
+                                        : 'border-[#F4F3EF]/[0.1] bg-[#0A0C0F] text-[#A9A8A1] hover:text-[#F4F3EF]'
                                     }`}
                                   >
                                     <Flag className="h-3 w-3" />
@@ -1018,8 +1059,8 @@ export function CourseDetailPage() {
                                     aria-label={`Bookmark ${tp.title}`}
                                     className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 text-xs cursor-pointer ${
                                       bookmarkedTopicSet.has(tp.id)
-                                        ? 'border-[#1D4ED8] bg-[#172554]/60 text-[#93C5FD]'
-                                        : 'border-[#2A3441] bg-[#0D1117] text-[#8B98A8] hover:text-[#F0F4F8]'
+                                        ? 'border-[#C8FF2E]/45 bg-[#131A0B] text-[#C8FF2E]'
+                                        : 'border-[#F4F3EF]/[0.1] bg-[#0A0C0F] text-[#A9A8A1] hover:text-[#F4F3EF]'
                                     }`}
                                   >
                                     <Bookmark className={`h-3 w-3 ${bookmarkedTopicSet.has(tp.id) ? 'fill-current' : ''}`} />
@@ -1033,7 +1074,7 @@ export function CourseDetailPage() {
                                           : { moduleId: mod.id, topicId: tp.id },
                                       )
                                     }
-                                    className="text-xs text-[#60A5FA] hover:text-[#93C5FD] cursor-pointer px-1"
+                                    className="text-xs text-[#C8FF2E] hover:text-[#D6FF5C] cursor-pointer px-1"
                                   >
                                     + {t.actions.addResource}
                                   </button>
@@ -1055,17 +1096,17 @@ export function CourseDetailPage() {
                               {addingResForTopic?.topicId === tp.id && (
                                 <form
                                   onSubmit={(e) => void handleAddResource(e)}
-                                  className="space-y-3 rounded-lg border border-[#2A3441] bg-[#0D1117] p-3"
+                                  className="space-y-3 rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] p-3"
                                 >
                                   <div className="flex flex-wrap items-center justify-between gap-2">
-                                    <div className="inline-flex rounded-md border border-[#2A3441] bg-[#151B23] p-0.5 text-xs">
+                                    <div className="inline-flex rounded-md border border-[#F4F3EF]/[0.1] bg-[#111419] p-0.5 text-xs">
                                       <button
                                         type="button"
                                         onClick={() => setResAddMode('single')}
                                         className={`rounded px-2.5 py-1 cursor-pointer ${
                                           resAddMode === 'single'
-                                            ? 'bg-[#2563EB] text-white font-medium'
-                                            : 'text-[#9AA5B4] hover:text-[#F0F4F8]'
+                                            ? 'bg-[#C8FF2E] text-[#080A04] font-semibold'
+                                            : 'text-[#A9A8A1] hover:text-[#F4F3EF]'
                                         }`}
                                       >
                                         {lang === 'he' ? 'משאב יחיד' : 'Single Resource'}
@@ -1075,8 +1116,8 @@ export function CourseDetailPage() {
                                         onClick={() => setResAddMode('bulk')}
                                         className={`rounded px-2.5 py-1 cursor-pointer ${
                                           resAddMode === 'bulk'
-                                            ? 'bg-[#2563EB] text-white font-medium'
-                                            : 'text-[#9AA5B4] hover:text-[#F0F4F8]'
+                                            ? 'bg-[#C8FF2E] text-[#080A04] font-semibold'
+                                            : 'text-[#A9A8A1] hover:text-[#F4F3EF]'
                                         }`}
                                       >
                                         {lang === 'he' ? 'הדבקה מרובה (URLs)' : 'Bulk Paste URLs'}
@@ -1086,7 +1127,7 @@ export function CourseDetailPage() {
                                       <select
                                         value={resKind}
                                         onChange={(e) => setResKind(e.target.value as ResourceKind)}
-                                        className="rounded-md border border-[#2A3441] bg-[#151B23] px-2 py-1 text-xs text-[#F0F4F8]"
+                                        className="rounded-md border border-[#F4F3EF]/[0.1] bg-[#111419] px-2 py-1 text-xs text-[#F4F3EF]"
                                       >
                                         {RESOURCE_KINDS.map((rk) => (
                                           <option key={rk} value={rk}>
@@ -1097,7 +1138,7 @@ export function CourseDetailPage() {
                                       <select
                                         value={resPriority}
                                         onChange={(e) => setResPriority(e.target.value as ResourcePriority)}
-                                        className="rounded-md border border-[#2A3441] bg-[#151B23] px-2 py-1 text-xs text-[#F0F4F8]"
+                                        className="rounded-md border border-[#F4F3EF]/[0.1] bg-[#111419] px-2 py-1 text-xs text-[#F4F3EF]"
                                       >
                                         <option value="essential">Essential</option>
                                         <option value="recommended">Recommended</option>
@@ -1114,7 +1155,7 @@ export function CourseDetailPage() {
                                         value={resTitle}
                                         onChange={(e) => setResTitle(e.target.value)}
                                         placeholder="Resource title"
-                                        className="rounded-md border border-[#2A3441] bg-[#151B23] px-2.5 py-1.5 text-xs text-[#F0F4F8]"
+                                        className="rounded-md border border-[#F4F3EF]/[0.1] bg-[#111419] px-2.5 py-1.5 text-xs text-[#F4F3EF]"
                                       />
                                       <input
                                         type="url"
@@ -1122,7 +1163,7 @@ export function CourseDetailPage() {
                                         value={resUrl}
                                         onChange={(e) => setResUrl(e.target.value)}
                                         placeholder="https://youtube.com/watch?v=..."
-                                        className="rounded-md border border-[#2A3441] bg-[#151B23] px-2.5 py-1.5 text-xs text-[#F0F4F8]"
+                                        className="rounded-md border border-[#F4F3EF]/[0.1] bg-[#111419] px-2.5 py-1.5 text-xs text-[#F4F3EF]"
                                       />
                                     </div>
                                   ) : (
@@ -1136,7 +1177,7 @@ export function CourseDetailPage() {
                                         placeholder={
                                           'Paste one YouTube/HTTPS URL per line, or "Title | URL"\nLecture 1 | https://www.youtube.com/watch?v=dQw4w9WgXcQ\nhttps://youtu.be/aircAruvnKk'
                                         }
-                                        className="w-full rounded-md border border-[#2A3441] bg-[#151B23] px-2.5 py-2 text-xs font-mono text-[#F0F4F8]"
+                                        className="w-full rounded-md border border-[#F4F3EF]/[0.1] bg-[#111419] px-2.5 py-2 text-xs font-mono text-[#F4F3EF]"
                                       />
                                     </div>
                                   )}
@@ -1157,7 +1198,7 @@ export function CourseDetailPage() {
                               )}
 
                               {topicResources.length > 0 && (
-                                <div className="ps-3 border-s border-[#2A3441] space-y-2">
+                                <div className="ps-3 border-s border-[#F4F3EF]/[0.1] space-y-2">
                                   {topicResources.map((res) => {
                                     const isFavLecturer = Boolean(
                                       res.lecturer && favoriteLecturerSet.has(res.lecturer.toLowerCase()),
@@ -1169,15 +1210,15 @@ export function CourseDetailPage() {
                                       <div key={res.id} className="space-y-1.5">
                                         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                                           <div className="flex flex-wrap items-center gap-2 min-w-0">
-                                            <span className="text-[#F0F4F8] font-medium">
+                                            <span className="text-[#F4F3EF] font-medium">
                                               {res.title}
                                             </span>
                                             <MetaDot />
-                                            <span className="text-[#9AA5B4]">
+                                            <span className="text-[#A9A8A1]">
                                               {t.resourceKinds[res.kind]}
                                             </span>
                                             <MetaDot />
-                                            <span className="text-[#9AA5B4] capitalize">
+                                            <span className="text-[#A9A8A1] capitalize">
                                               {res.priority}
                                             </span>
                                             {res.lecturer && (
@@ -1190,7 +1231,7 @@ export function CourseDetailPage() {
                                                   className={`inline-flex items-center gap-1 cursor-pointer ${
                                                     isFavLecturer
                                                       ? 'text-[#FBBF24] font-medium'
-                                                      : 'text-[#9AA5B4] hover:text-[#F0F4F8]'
+                                                      : 'text-[#A9A8A1] hover:text-[#F4F3EF]'
                                                   }`}
                                                 >
                                                   <Star
@@ -1235,7 +1276,7 @@ export function CourseDetailPage() {
                                                   href={safeUrl}
                                                   target="_blank"
                                                   rel="noopener noreferrer"
-                                                  className="inline-flex items-center gap-1 text-[#60A5FA] hover:underline whitespace-nowrap shrink-0"
+                                                  className="inline-flex items-center gap-1 text-[#C8FF2E] hover:underline whitespace-nowrap shrink-0"
                                                 >
                                                   <span>
                                                     {res.currentTarget.youtubeVideoId
@@ -1261,7 +1302,7 @@ export function CourseDetailPage() {
                                               value={repairUrlInput}
                                               onChange={(e) => setRepairUrlInput(e.target.value)}
                                               placeholder="https://www.youtube.com/watch?v=..."
-                                              className="flex-1 min-w-[200px] rounded-md border border-[#2A3441] bg-[#0D1117] px-2.5 py-1 text-xs text-[#F0F4F8]"
+                                              className="flex-1 min-w-[200px] rounded-md border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-2.5 py-1 text-xs text-[#F4F3EF]"
                                             />
                                             <PrimaryButton
                                               type="submit"
@@ -1312,13 +1353,13 @@ export function CourseDetailPage() {
         }
       >
         <div className="space-y-3">
-          <p className="text-xs text-[#9AA5B4]">
+          <p className="text-xs text-[#A9A8A1]">
             Moving a course keeps all internal IDs, topic mastery, practice history, and exams intact.
           </p>
           <select
             value={moveTargetSemId}
             onChange={(e) => setMoveTargetSemId(e.target.value)}
-            className="w-full rounded-lg border border-[#2A3441] bg-[#0D1117] px-3 py-2.5 text-sm text-[#F0F4F8]"
+            className="w-full rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-3 py-2.5 text-sm text-[#F4F3EF]"
           >
             {(semesters ?? []).map((s) => (
               <option key={s.id} value={s.id}>
@@ -1347,13 +1388,13 @@ export function CourseDetailPage() {
         }
       >
         <div className="space-y-4">
-          <p className="text-xs text-[#9AA5B4]">{t.importModal.retakeNote}</p>
+          <p className="text-xs text-[#A9A8A1]">{t.importModal.retakeNote}</p>
           <div>
-            <label className="block text-xs text-[#9AA5B4] mb-1">Destination Semester</label>
+            <label className="block text-xs text-[#A9A8A1] mb-1">Destination Semester</label>
             <select
               value={retakeTargetSemId}
               onChange={(e) => setRetakeTargetSemId(e.target.value)}
-              className="w-full rounded-lg border border-[#2A3441] bg-[#0D1117] px-3 py-2.5 text-sm text-[#F0F4F8]"
+              className="w-full rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-3 py-2.5 text-sm text-[#F4F3EF]"
             >
               {(semesters ?? []).map((s) => (
                 <option key={s.id} value={s.id}>
@@ -1363,12 +1404,12 @@ export function CourseDetailPage() {
             </select>
           </div>
           <div>
-            <label className="block text-xs text-[#9AA5B4] mb-1">New Course Title</label>
+            <label className="block text-xs text-[#A9A8A1] mb-1">New Course Title</label>
             <input
               type="text"
               value={retakeNewTitle}
               onChange={(e) => setRetakeNewTitle(e.target.value)}
-              className="w-full rounded-lg border border-[#2A3441] bg-[#0D1117] px-3 py-2 text-sm text-[#F0F4F8]"
+              className="w-full rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-3 py-2 text-sm text-[#F4F3EF]"
             />
           </div>
         </div>
@@ -1394,13 +1435,13 @@ export function CourseDetailPage() {
         }
       >
         <div className="space-y-4">
-          <p className="text-xs text-[#9AA5B4] leading-relaxed">
+          <p className="text-xs text-[#A9A8A1] leading-relaxed">
             {lang === 'he'
               ? 'שומר את מבנה המודולים, הנושאים והקטגוריות בלבד — ללא העתקת התקדמות אישית, היסטוריית צפייה או תאריכי מבחנים.'
               : 'Preserves module & topic structure, difficulty/importance defaults, and resource categories without copying personal progress, viewing history, or exam dates.'}
           </p>
           <div>
-            <label htmlFor="tpl-name" className="block text-xs text-[#9AA5B4] mb-1">
+            <label htmlFor="tpl-name" className="block text-xs text-[#A9A8A1] mb-1">
               {lang === 'he' ? 'שם התבנית' : 'Template Name'}
             </label>
             <input
@@ -1408,11 +1449,11 @@ export function CourseDetailPage() {
               type="text"
               value={templateName}
               onChange={(e) => setTemplateName(e.target.value)}
-              className="w-full rounded-lg border border-[#2A3441] bg-[#0D1117] px-3 py-2 text-sm text-[#F0F4F8]"
+              className="w-full rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-3 py-2 text-sm text-[#F4F3EF]"
             />
           </div>
           <div>
-            <label htmlFor="tpl-desc" className="block text-xs text-[#9AA5B4] mb-1">
+            <label htmlFor="tpl-desc" className="block text-xs text-[#A9A8A1] mb-1">
               {lang === 'he' ? 'תיאור (אופציונלי)' : 'Description (Optional)'}
             </label>
             <input
@@ -1421,7 +1462,7 @@ export function CourseDetailPage() {
               value={templateDesc}
               onChange={(e) => setTemplateDesc(e.target.value)}
               placeholder="e.g. Standard SCE 4.5-credit math course structure"
-              className="w-full rounded-lg border border-[#2A3441] bg-[#0D1117] px-3 py-2 text-sm text-[#F0F4F8]"
+              className="w-full rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-3 py-2 text-sm text-[#F4F3EF]"
             />
           </div>
         </div>

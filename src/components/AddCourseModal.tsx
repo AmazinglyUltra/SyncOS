@@ -375,7 +375,7 @@ export function AddCourseModal() {
       <div className="space-y-5">
         {/* Segmented Mode Tabs */}
         <div
-          className="grid grid-cols-2 sm:grid-cols-4 gap-1 rounded-lg border border-[#2A3441] bg-[#0D1117] p-1"
+          className="grid grid-cols-2 sm:grid-cols-4 gap-1 rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] p-1"
           role="tablist"
         >
           {(
@@ -397,8 +397,8 @@ export function AddCourseModal() {
               }}
               className={`min-h-[38px] rounded-md px-2 py-1.5 text-xs font-medium transition-colors truncate cursor-pointer ${
                 tab === key
-                  ? 'bg-[#1E2631] text-[#F0F4F8]'
-                  : 'text-[#9AA5B4] hover:text-[#F0F4F8]'
+                  ? 'bg-[#161A21] text-[#F4F3EF]'
+                  : 'text-[#A9A8A1] hover:text-[#F4F3EF]'
               }`}
             >
               {label}
@@ -410,7 +410,7 @@ export function AddCourseModal() {
         <div>
           <label
             htmlFor="dest-semester"
-            className="block text-xs font-medium text-[#9AA5B4] mb-1.5"
+            className="block text-xs font-medium text-[#A9A8A1] mb-1.5"
           >
             {t.importModal.destinationSemester}
           </label>
@@ -419,7 +419,7 @@ export function AddCourseModal() {
               id="dest-semester"
               value={semesterId}
               onChange={(e) => setSemesterId(e.target.value)}
-              className="w-full rounded-lg border border-[#2A3441] bg-[#0D1117] px-3 py-2.5 text-sm text-[#F0F4F8]"
+              className="w-full rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-3 py-2.5 text-sm text-[#F4F3EF]"
             >
               {semesters.map((s) => {
                 const yr = yearNameMap.get(s.academicYearId);
@@ -432,7 +432,7 @@ export function AddCourseModal() {
               })}
             </select>
           ) : (
-            <p className="text-xs text-[#9AA5B4]">
+            <p className="text-xs text-[#A9A8A1]">
               A default Year 1 | Semester A will be created automatically when you confirm.
             </p>
           )}
@@ -451,9 +451,9 @@ export function AddCourseModal() {
         {tab === 'json' && (
           <div className="space-y-4">
             {/* Lightweight Gemini Research Assistant */}
-            <div className="rounded-lg border border-[#2A3441] bg-[#0D1117] p-4 space-y-3">
+            <div className="rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] p-4 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="text-xs font-semibold text-[#F0F4F8]">
+                <h3 className="text-xs font-semibold text-[#F4F3EF]">
                   {t.importModal.researchAssistantTitle}
                 </h3>
                 <button
@@ -462,14 +462,14 @@ export function AddCourseModal() {
                     closeAddCourseModal();
                     navigate('/settings#prompt-templates');
                   }}
-                  className="inline-flex items-center gap-1 text-xs text-[#60A5FA] hover:underline cursor-pointer"
+                  className="inline-flex items-center gap-1 text-xs text-[#C8FF2E] hover:underline cursor-pointer"
                 >
                   <SlidersHorizontal className="h-3.5 w-3.5" />
                   <span>{t.importModal.editTemplatesLink}</span>
                 </button>
               </div>
 
-              <p className="text-xs leading-relaxed text-[#9AA5B4]">
+              <p className="text-xs leading-relaxed text-[#A9A8A1]">
                 {t.importModal.researchAssistantHint}
               </p>
 
@@ -479,7 +479,7 @@ export function AddCourseModal() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => void copyPromptByKey('research')}
-                  className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-lg bg-[#3B82F6] px-4 py-2 text-sm font-medium text-white hover:bg-[#2563EB] transition-colors cursor-pointer"
+                  className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-lg bg-[#C8FF2E] px-4 py-2 text-sm font-semibold text-[#080A04] hover:bg-[#D6FF5C] transition-colors cursor-pointer"
                 >
                   {copiedKey === 'research' ? (
                     <Check className="h-4 w-4 text-white" />
@@ -499,7 +499,7 @@ export function AddCourseModal() {
                     href={safeGeminiHref(syncedPrefs.customGeminiGemUrl)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg border border-[#3B82F6]/40 bg-[#3B82F6]/10 px-3 py-2 text-xs font-medium text-[#93C5FD] hover:bg-[#3B82F6]/20 transition-colors"
+                    className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg border border-[#C8FF2E]/35 bg-[#C8FF2E]/10 px-3 py-2 text-xs font-medium text-[#C8FF2E] hover:bg-[#C8FF2E]/18 transition-colors"
                   >
                     <span>Open My StudyOS Gem</span>
                     <ExternalLink className="h-3.5 w-3.5" />
@@ -533,11 +533,11 @@ export function AddCourseModal() {
                 </SecondaryButton>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[#2A3441]/70">
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[#F4F3EF]/[0.1]/70">
                 <button
                   type="button"
                   onClick={() => setShowPromptFallback((v) => !v)}
-                  className="text-xs text-[#9AA5B4] hover:text-[#F0F4F8] cursor-pointer"
+                  className="text-xs text-[#A9A8A1] hover:text-[#F4F3EF] cursor-pointer"
                 >
                   {showPromptFallback
                     ? t.importModal.hidePromptFallback
@@ -562,7 +562,7 @@ export function AddCourseModal() {
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <label
                       htmlFor="prompt-fallback-textarea"
-                      className="text-xs text-[#9AA5B4]"
+                      className="text-xs text-[#A9A8A1]"
                     >
                       {t.importModal.clipboardFallbackLabel(activeFallbackLabel)}
                     </label>
@@ -580,8 +580,8 @@ export function AddCourseModal() {
                           onClick={() => setFallbackPromptKey(k)}
                           className={`rounded px-2 py-0.5 cursor-pointer ${
                             fallbackPromptKey === k
-                              ? 'bg-[#1E2631] text-[#F0F4F8]'
-                              : 'text-[#8B98A8] hover:text-[#F0F4F8]'
+                              ? 'bg-[#161A21] text-[#F4F3EF]'
+                              : 'text-[#A9A8A1] hover:text-[#F4F3EF]'
                           }`}
                         >
                           {label}
@@ -596,14 +596,14 @@ export function AddCourseModal() {
                     dir="ltr"
                     value={activeFallbackPrompt}
                     onFocus={(e) => e.currentTarget.select()}
-                    className="w-full rounded-lg border border-[#2A3441] bg-[#151B23] p-2.5 font-mono text-xs text-[#C9D3DF]"
+                    className="w-full rounded-lg border border-[#F4F3EF]/[0.1] bg-[#111419] p-2.5 font-mono text-xs text-[#C9D3DF]"
                   />
                 </div>
               )}
             </div>
 
             <div>
-              <label htmlFor="paste-json" className="block text-xs font-medium text-[#9AA5B4] mb-1.5">
+              <label htmlFor="paste-json" className="block text-xs font-medium text-[#A9A8A1] mb-1.5">
                 {t.importModal.pasteJsonLabel}
               </label>
               <textarea
@@ -616,14 +616,14 @@ export function AddCourseModal() {
                 }}
                 placeholder='{"schemaVersion": "1.1", "kind": "studyos-course", "course": { ... }}'
                 dir="ltr"
-                className="w-full rounded-lg border border-[#2A3441] bg-[#0D1117] p-3 font-mono text-xs text-[#F0F4F8] placeholder:text-[#4B5563]"
+                className="w-full rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] p-3 font-mono text-xs text-[#F4F3EF] placeholder:text-[#4B5563]"
               />
             </div>
 
             {jsonPreview && (
-              <div className="rounded-lg border border-[#2A3441] bg-[#0D1117] p-4 space-y-3">
+              <div className="rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] p-4 space-y-3">
                 <div className="flex items-center justify-between gap-3">
-                  <span className="text-xs font-semibold text-[#F0F4F8]">
+                  <span className="text-xs font-semibold text-[#F4F3EF]">
                     {t.importModal.previewTitle}
                   </span>
                   <span
@@ -637,15 +637,15 @@ export function AddCourseModal() {
 
                 {jsonPreview.summary && (
                   <div className="space-y-1.5 text-sm">
-                    <div className="font-medium text-[#F0F4F8]">
+                    <div className="font-medium text-[#F4F3EF]">
                       {jsonPreview.summary.courseTitle}{' '}
                       {jsonPreview.summary.courseCode && (
-                        <Ltr className="text-xs text-[#9AA5B4] ms-1">
+                        <Ltr className="text-xs text-[#A9A8A1] ms-1">
                           ({jsonPreview.summary.courseCode})
                         </Ltr>
                       )}
                     </div>
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#9AA5B4] tabular-nums">
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#A9A8A1] tabular-nums">
                       <span>{jsonPreview.summary.moduleCount} modules</span>
                       <MetaDot />
                       <span>{jsonPreview.summary.topicCount} topics</span>
@@ -700,7 +700,7 @@ export function AddCourseModal() {
           <form onSubmit={(e) => void handleCreateManual(e)} className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label htmlFor="manual-title" className="block text-xs font-medium text-[#9AA5B4] mb-1.5">
+                <label htmlFor="manual-title" className="block text-xs font-medium text-[#A9A8A1] mb-1.5">
                   {t.importModal.courseNameLabel}
                 </label>
                 <input
@@ -710,11 +710,11 @@ export function AddCourseModal() {
                   value={manualTitle}
                   onChange={(e) => setManualTitle(e.target.value)}
                   placeholder="Linear Algebra"
-                  className="w-full rounded-lg border border-[#2A3441] bg-[#0D1117] px-3 py-2 text-sm text-[#F0F4F8]"
+                  className="w-full rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-3 py-2 text-sm text-[#F4F3EF]"
                 />
               </div>
               <div>
-                <label htmlFor="manual-title-he" className="block text-xs font-medium text-[#9AA5B4] mb-1.5">
+                <label htmlFor="manual-title-he" className="block text-xs font-medium text-[#A9A8A1] mb-1.5">
                   {t.importModal.courseNameHeLabel}
                 </label>
                 <input
@@ -724,14 +724,14 @@ export function AddCourseModal() {
                   value={manualTitleHe}
                   onChange={(e) => setManualTitleHe(e.target.value)}
                   placeholder="אלגברה לינארית"
-                  className="w-full rounded-lg border border-[#2A3441] bg-[#0D1117] px-3 py-2 text-sm text-[#F0F4F8]"
+                  className="w-full rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-3 py-2 text-sm text-[#F4F3EF]"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label htmlFor="manual-code" className="block text-xs font-medium text-[#9AA5B4] mb-1.5">
+                <label htmlFor="manual-code" className="block text-xs font-medium text-[#A9A8A1] mb-1.5">
                   {t.importModal.courseCodeLabel}
                 </label>
                 <input
@@ -741,11 +741,11 @@ export function AddCourseModal() {
                   value={manualCode}
                   onChange={(e) => setManualCode(e.target.value)}
                   placeholder="0300141"
-                  className="w-full rounded-lg border border-[#2A3441] bg-[#0D1117] px-3 py-2 text-sm font-mono tabular-nums text-[#F0F4F8]"
+                  className="w-full rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-3 py-2 text-sm font-mono tabular-nums text-[#F4F3EF]"
                 />
               </div>
               <div>
-                <label htmlFor="manual-lecturer" className="block text-xs font-medium text-[#9AA5B4] mb-1.5">
+                <label htmlFor="manual-lecturer" className="block text-xs font-medium text-[#A9A8A1] mb-1.5">
                   {t.importModal.lecturerLabel}
                 </label>
                 <input
@@ -754,11 +754,11 @@ export function AddCourseModal() {
                   value={manualLecturer}
                   onChange={(e) => setManualLecturer(e.target.value)}
                   placeholder="Prof. Aviv Censor"
-                  className="w-full rounded-lg border border-[#2A3441] bg-[#0D1117] px-3 py-2 text-sm text-[#F0F4F8]"
+                  className="w-full rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-3 py-2 text-sm text-[#F4F3EF]"
                 />
               </div>
               <div>
-                <label htmlFor="manual-credits" className="block text-xs font-medium text-[#9AA5B4] mb-1.5">
+                <label htmlFor="manual-credits" className="block text-xs font-medium text-[#A9A8A1] mb-1.5">
                   {t.importModal.creditsLabel}
                 </label>
                 <input
@@ -771,13 +771,13 @@ export function AddCourseModal() {
                   value={manualCredits}
                   onChange={(e) => setManualCredits(e.target.value)}
                   placeholder="4.5"
-                  className="w-full rounded-lg border border-[#2A3441] bg-[#0D1117] px-3 py-2 text-sm tabular-nums text-[#F0F4F8]"
+                  className="w-full rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-3 py-2 text-sm tabular-nums text-[#F4F3EF]"
                 />
               </div>
             </div>
 
             <div>
-              <label htmlFor="manual-moodle" className="block text-xs font-medium text-[#9AA5B4] mb-1.5">
+              <label htmlFor="manual-moodle" className="block text-xs font-medium text-[#A9A8A1] mb-1.5">
                 {t.importModal.moodleUrlLabel}
               </label>
               <input
@@ -787,7 +787,7 @@ export function AddCourseModal() {
                 value={manualMoodle}
                 onChange={(e) => setManualMoodle(e.target.value)}
                 placeholder="https://moodle.sce.ac.il/..."
-                className="w-full rounded-lg border border-[#2A3441] bg-[#0D1117] px-3 py-2 text-sm text-[#F0F4F8]"
+                className="w-full rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-3 py-2 text-sm text-[#F4F3EF]"
               />
             </div>
           </form>
@@ -796,18 +796,18 @@ export function AddCourseModal() {
         {/* TAB 3: Duplicate Existing Course (Independent Retake) */}
         {tab === 'duplicate' && (
           <form onSubmit={(e) => void handleDuplicateRetake(e)} className="space-y-4">
-            <p className="text-xs leading-relaxed text-[#9AA5B4]">{t.importModal.retakeNote}</p>
+            <p className="text-xs leading-relaxed text-[#A9A8A1]">{t.importModal.retakeNote}</p>
             {courses && courses.length > 0 ? (
               <>
                 <div>
-                  <label htmlFor="dup-source" className="block text-xs font-medium text-[#9AA5B4] mb-1.5">
+                  <label htmlFor="dup-source" className="block text-xs font-medium text-[#A9A8A1] mb-1.5">
                     {t.importModal.sourceCourseLabel}
                   </label>
                   <select
                     id="dup-source"
                     value={sourceCourseId}
                     onChange={(e) => setSourceCourseId(e.target.value)}
-                    className="w-full rounded-lg border border-[#2A3441] bg-[#0D1117] px-3 py-2.5 text-sm text-[#F0F4F8]"
+                    className="w-full rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-3 py-2.5 text-sm text-[#F4F3EF]"
                   >
                     {courses.map((c) => (
                       <option key={c.id} value={c.id}>
@@ -817,7 +817,7 @@ export function AddCourseModal() {
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="dup-title" className="block text-xs font-medium text-[#9AA5B4] mb-1.5">
+                  <label htmlFor="dup-title" className="block text-xs font-medium text-[#A9A8A1] mb-1.5">
                     Optional New Title (defaults to original)
                   </label>
                   <input
@@ -826,32 +826,32 @@ export function AddCourseModal() {
                     value={retakeTitle}
                     onChange={(e) => setRetakeTitle(e.target.value)}
                     placeholder="Linear Algebra (Retake)"
-                    className="w-full rounded-lg border border-[#2A3441] bg-[#0D1117] px-3 py-2 text-sm text-[#F0F4F8]"
+                    className="w-full rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-3 py-2 text-sm text-[#F4F3EF]"
                   />
                 </div>
               </>
             ) : (
-              <p className="text-sm text-[#9AA5B4]">No existing courses available to duplicate yet.</p>
+              <p className="text-sm text-[#A9A8A1]">No existing courses available to duplicate yet.</p>
             )}
           </form>
         )}
         {/* TAB 4: Create from Reusable Course Template */}
         {tab === 'template' && (
           <form onSubmit={(e) => void handleCreateFromTemplate(e)} className="space-y-4">
-            <p className="text-xs leading-relaxed text-[#9AA5B4]">
+            <p className="text-xs leading-relaxed text-[#A9A8A1]">
               Create a new course using a saved template structure with fresh IDs and clean 0% progress (no viewing history or exam dates are copied).
             </p>
             {templates && templates.length > 0 ? (
               <>
                 <div>
-                  <label htmlFor="tpl-select" className="block text-xs font-medium text-[#9AA5B4] mb-1.5">
+                  <label htmlFor="tpl-select" className="block text-xs font-medium text-[#A9A8A1] mb-1.5">
                     Saved Template
                   </label>
                   <select
                     id="tpl-select"
                     value={selectedTemplateId}
                     onChange={(e) => setSelectedTemplateId(e.target.value)}
-                    className="w-full rounded-lg border border-[#2A3441] bg-[#0D1117] px-3 py-2.5 text-sm text-[#F0F4F8]"
+                    className="w-full rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-3 py-2.5 text-sm text-[#F4F3EF]"
                   >
                     {templates.map((tpl) => (
                       <option key={tpl.id} value={tpl.id}>
@@ -862,7 +862,7 @@ export function AddCourseModal() {
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="tpl-course-title" className="block text-xs font-medium text-[#9AA5B4] mb-1.5">
+                    <label htmlFor="tpl-course-title" className="block text-xs font-medium text-[#A9A8A1] mb-1.5">
                       New Course Title (Required)
                     </label>
                     <input
@@ -872,11 +872,11 @@ export function AddCourseModal() {
                       value={templateCourseTitle}
                       onChange={(e) => setTemplateCourseTitle(e.target.value)}
                       placeholder="Linear Algebra 2"
-                      className="w-full rounded-lg border border-[#2A3441] bg-[#0D1117] px-3 py-2 text-sm text-[#F0F4F8]"
+                      className="w-full rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-3 py-2 text-sm text-[#F4F3EF]"
                     />
                   </div>
                   <div>
-                    <label htmlFor="tpl-course-code" className="block text-xs font-medium text-[#9AA5B4] mb-1.5">
+                    <label htmlFor="tpl-course-code" className="block text-xs font-medium text-[#A9A8A1] mb-1.5">
                       Course Code (Optional)
                     </label>
                     <input
@@ -886,13 +886,13 @@ export function AddCourseModal() {
                       value={templateCourseCode}
                       onChange={(e) => setTemplateCourseCode(e.target.value)}
                       placeholder="0300142"
-                      className="w-full rounded-lg border border-[#2A3441] bg-[#0D1117] px-3 py-2 text-sm font-mono text-[#F0F4F8]"
+                      className="w-full rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] px-3 py-2 text-sm font-mono text-[#F4F3EF]"
                     />
                   </div>
                 </div>
               </>
             ) : (
-              <p className="text-sm text-[#9AA5B4]">
+              <p className="text-sm text-[#A9A8A1]">
                 No saved templates yet. Open any course and click &quot;Save as Template&quot; to reuse its syllabus structure.
               </p>
             )}
