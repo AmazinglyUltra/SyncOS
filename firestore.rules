@@ -1,0 +1,227 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Default-Deny Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Reusable Hardened Primitives ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email is string
+        && request.auth.token.email.lower() == 'shalevnoam18@gmail.com';
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // --- Validation Blueprints (Anti-Update-Gap) ---
+    function isValidUserSyncProfile(data) {
+      return data.keys().hasAll([
+          'ownerId',
+          'email',
+          'displayName',
+          'language',
+          'timezone',
+          'defaultPlaybackSpeed',
+          'includeOptionalInOverall',
+          'customGeminiGemUrl',
+          'activeSemesterId',
+          'libraryRevision',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'email',
+          'displayName',
+          'language',
+          'timezone',
+          'defaultPlaybackSpeed',
+          'includeOptionalInOverall',
+          'customGeminiGemUrl',
+          'activeSemesterId',
+          'libraryRevision',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 254
+        && data.displayName is string && data.displayName.size() <= 120
+        && data.language is string && data.language in ['en', 'he']
+        && data.timezone is string && data.timezone.size() >= 1 && data.timezone.size() <= 64
+        && data.defaultPlaybackSpeed is number && data.defaultPlaybackSpeed in [1, 1.25, 1.5, 1.75, 2]
+        && data.includeOptionalInOverall is bool
+        && data.customGeminiGemUrl is string && data.customGeminiGemUrl.size() <= 512
+        && data.activeSemesterId is string && data.activeSemesterId.size() <= 128
+        && data.libraryRevision is number && data.libraryRevision >= 0
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSyncItem(data) {
+      return data.keys().hasAll([
+          'ownerId',
+          'storeName',
+          'entityId',
+          'revision',
+          'isDeleted',
+          'clientUpdatedAt',
+          'data',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'storeName',
+          'entityId',
+          'revision',
+          'isDeleted',
+          'clientUpdatedAt',
+          'data',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.storeName is string
+        && data.storeName in [
+          'academicYears',
+          'semesters',
+          'courses',
+          'modules',
+          'topics',
+          'assignments',
+          'videoAssets',
+          'importMappings',
+          'topicProgress',
+          'resourceProgress',
+          'exams',
+          'revisionFlags',
+          'bookmarks',
+          'mistakes',
+          'courseTemplates',
+          'syncedPrefs'
+        ]
+        && data.entityId is string && data.entityId.size() >= 1 && data.entityId.size() <= 200
+        && data.revision is number && data.revision >= 0
+        && data.isDeleted is bool
+        && data.clientUpdatedAt is string && data.clientUpdatedAt.size() >= 1 && data.clientUpdatedAt.size() <= 64
+        && data.data is map
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function ownsParentUserProfile(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId))
+        && get(/databases/$(database)/documents/users/$(userId)).data.ownerId == request.auth.uid;
+    }
+
+    // --- Collection: /users/{userId} (Owner-Private PII & Sync Preferences) ---
+    match /users/{userId} {
+      allow get: if isOwner(userId)
+        && isValidId(userId)
+        && (resource == null || existing().ownerId == request.auth.uid);
+      allow list: if false;
+
+      allow create: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUserSyncProfile(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUserSyncProfile(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Update synced preferences and library revision
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'email',
+            'displayName',
+            'language',
+            'timezone',
+            'defaultPlaybackSpeed',
+            'includeOptionalInOverall',
+            'customGeminiGemUrl',
+            'activeSemesterId',
+            'libraryRevision',
+            'updatedAt'
+          ])
+        );
+
+      allow delete: if isOwner(userId) && isValidId(userId) && existing().ownerId == request.auth.uid;
+
+      // --- Subcollection: /users/{userId}/syncItems/{itemId} ---
+      match /syncItems/{itemId} {
+        allow get: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(itemId)
+          && (resource == null || existing().ownerId == request.auth.uid)
+          && ownsParentUserProfile(userId);
+
+        allow list: if isOwner(userId)
+          && isValidId(userId)
+          && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(itemId)
+          && isValidSyncItem(incoming())
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && ownsParentUserProfile(userId);
+
+        allow update: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(itemId)
+          && isValidSyncItem(incoming())
+          && incoming().ownerId == existing().ownerId
+          && incoming().storeName == existing().storeName
+          && incoming().entityId == existing().entityId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && ownsParentUserProfile(userId)
+          && (
+            // Action: Upsert or tombstone synced record
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'revision',
+              'isDeleted',
+              'clientUpdatedAt',
+              'data',
+              'updatedAt'
+            ])
+          );
+
+        allow delete: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(itemId)
+          && existing().ownerId == request.auth.uid
+          && ownsParentUserProfile(userId);
+      }
+    }
+  }
+}

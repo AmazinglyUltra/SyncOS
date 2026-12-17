@@ -1,0 +1,159 @@
+{
+  "entities": {
+    "UserSyncProfile": {
+      "title": "UserSyncProfile",
+      "description": "Owner-only sync metadata and cross-device StudyOS preferences.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "he"]
+        },
+        "timezone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "defaultPlaybackSpeed": {
+          "type": "number"
+        },
+        "includeOptionalInOverall": {
+          "type": "boolean"
+        },
+        "customGeminiGemUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 512
+        },
+        "activeSemesterId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "libraryRevision": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "email",
+        "displayName",
+        "language",
+        "timezone",
+        "defaultPlaybackSpeed",
+        "includeOptionalInOverall",
+        "customGeminiGemUrl",
+        "activeSemesterId",
+        "libraryRevision",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SyncItem": {
+      "title": "SyncItem",
+      "description": "Owner-scoped StudyOS record stored as a native Firestore map for cross-device live sync.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "storeName": {
+          "type": "string",
+          "enum": [
+            "academicYears",
+            "semesters",
+            "courses",
+            "modules",
+            "topics",
+            "assignments",
+            "videoAssets",
+            "importMappings",
+            "topicProgress",
+            "resourceProgress",
+            "exams",
+            "revisionFlags",
+            "bookmarks",
+            "mistakes",
+            "courseTemplates",
+            "syncedPrefs"
+          ]
+        },
+        "entityId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "revision": {
+          "type": "number"
+        },
+        "isDeleted": {
+          "type": "boolean"
+        },
+        "clientUpdatedAt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "data": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "storeName",
+        "entityId",
+        "revision",
+        "isDeleted",
+        "clientUpdatedAt",
+        "data",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserSyncProfile" },
+      "description": "Owner-private sync profile and cross-device preferences."
+    },
+    "/users/{userId}/syncItems/{itemId}": {
+      "schema": { "$ref": "#/entities/SyncItem" },
+      "description": "Owner-private StudyOS records synchronized across devices."
+    }
+  }
+}

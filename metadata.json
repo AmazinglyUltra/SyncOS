@@ -1,0 +1,6 @@
+{
+  "name": "StudyOS",
+  "description": "Personal academic progression, topic mastery, and bilingual curriculum manager for Electrical Engineering.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#161B22" />
+      <stop offset="100%" stop-color="#0D1117" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60A5FA" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)" />
+  <rect x="20" y="20" width="472" height="472" rx="96" fill="none" stroke="#30363D" stroke-width="6" />
+  <!-- Geometric study pulse / academic nodes emblem -->
+  <path
+    d="M148 184 C148 148 180 128 242 128 L352 128 C364 128 372 136 372 148 L372 184 C372 196 364 204 352 204 L236 204 C216 204 208 212 208 224 C208 236 216 244 236 244 L298 244 C350 244 380 270 380 318 C380 364 348 392 288 392 L160 392 C148 392 140 384 140 372 L140 336 C140 324 148 316 160 316 L284 316 C302 316 312 308 312 296 C312 284 302 276 284 276 L220 276 C172 276 148 244 148 184 Z"
+    fill="url(#accent)"
+  />
+  <circle cx="364" cy="148" r="14" fill="#93C5FD" />
+  <circle cx="152" cy="364" r="14" fill="#3B82F6" />
+</svg>

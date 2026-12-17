@@ -1,11 +1,16 @@
-<div align="center">
+# StudyOS
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Personal academic progression, topic mastery, and bilingual (English / Hebrew) curriculum manager for Electrical Engineering at SCE.
 
-  <h1>Built with AI Studio</h2>
+See `STUDYOS-MASTER-PLAN.md` for the full architectural blueprint, `AGENTS.md` for engineering invariants, and `IMPLEMENTATION-STATUS.md` for current phase status.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## Scripts
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+- `npm run dev` — Start local development server on port 3000
+- `npm run lint` — Run strict TypeScript type check (`tsc --noEmit`)
+- `npm run build` — Build production static bundle
+- `npx --yes tsx --test src/domain/schema/schema.test.ts src/domain/dates/israelCalendar.test.ts src/storage/storage.test.ts` — Run unit, schema, calendar, and IndexedDB regression tests
 
-</div>
+## Backups (Google Drive / Local)
+
+StudyOS stores all data locally in IndexedDB and exports self-contained portable `.json` backups (`studyos-backup-YYYY-MM-DD.json`) with SHA-256 integrity checksums. Save exports into your synced **Google Drive**, iCloud Drive, or OneDrive `StudyOS-Backups/` folder, and verify them anytime using **Settings → Verify Backup File**.

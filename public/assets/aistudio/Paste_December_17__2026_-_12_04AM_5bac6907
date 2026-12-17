@@ -1,0 +1,1138 @@
+Act as a principal software architect, senior full-stack
+engineer, security engineer, database architect, UI/UX
+designer and product engineer.
+
+Produce the definitive implementation-ready master plan
+for StudyOS, a personal academic progression and topic
+mastery application for an Electrical Engineering student.
+
+Read both attached documents completely:
+
+1. StudyOS-Complete-Review-Plan(2).pdf
+2. StudyOS-Independent-Review.md
+
+Inspect the existing workspace before making assumptions.
+
+The requirements below supersede conflicting requirements
+in the attached documents.
+
+This is the FINAL planning iteration.
+
+The project has already undergone multiple independent
+architectural reviews. Resolve outstanding decisions and
+produce an actionable implementation plan.
+
+Do not implement application functionality during this
+planning session.
+
+========================================================
+1. OWNER AND PROJECT CONTEXT
+========================================================
+
+I am an Electrical Engineering student at SCE in Israel.
+
+I intend to use StudyOS throughout my university degree
+for at least four years.
+
+I am not a professional full-stack developer.
+
+I intend to rely primarily on AI coding agents for
+development and long-term maintenance.
+
+I want to complete the major functionality upfront and
+subsequently use the application with minimal maintenance.
+
+My devices are:
+
+- Windows desktop with a 32-inch 1440p monitor
+- MacBook Air 15-inch
+- iPad Air M3 13-inch
+- iPhone 17
+
+My desktop is my primary workstation.
+
+I study in Hebrew and English.
+
+I have ADHD and benefit from visual progression,
+immediate feedback, achievable objectives and
+low-friction workflows.
+
+I already use Notability on my iPad for handwritten notes,
+mathematical equations, homework and problem solving.
+
+StudyOS should complement my existing workflow.
+
+========================================================
+2. CORE PRODUCT VISION
+========================================================
+
+StudyOS is primarily a combination of:
+
+- Personal topic mastery tracker
+- Interactive academic syllabus
+- Academic progression system
+- Educational video library
+- Exam preparation dashboard
+- Personal learning roadmap
+
+My three central priorities are:
+
+1. Tracking and gamifying academic mastery.
+2. Effortlessly adding new courses and educational content.
+3. Synchronizing everything across my devices.
+
+The application should immediately answer:
+
+- What have I accomplished?
+- What have I mastered?
+- What do I still need to learn?
+- What should I study next?
+- Which topics require revision?
+- How prepared am I for upcoming exams?
+- Where did I stop studying?
+
+The application should make studying more satisfying
+without creating additional administrative work.
+
+Videos are supporting educational resources.
+
+The application must remain useful for topics studied
+entirely through textbooks, university lectures,
+homework or independent practice.
+
+========================================================
+3. INTENDED WORKFLOW
+========================================================
+
+My typical workflow is:
+
+1. Research a university course using Gemini.
+2. Find educational videos, playlists, topics,
+   prerequisites and learning resources.
+3. Copy the existing Gemini conversation or response.
+4. Paste the raw conversation into StudyOS.
+5. Automatically generate a structured course.
+6. Review the proposed course and confirm.
+7. Add exam dates manually.
+8. Study using my existing educational resources.
+9. Track mastery, practice and video progress.
+10. Continue studying from another device.
+
+A second common workflow is:
+
+1. Encounter a difficult question in homework or an exam.
+2. Search for the relevant topic in Hebrew or English.
+3. Open a relevant explanation or video timestamp.
+4. Solve the problem independently using my iPad.
+5. Update my mastery and practice status.
+6. Continue with the next weak topic.
+
+Optimize the application around these workflows.
+
+========================================================
+4. COURSE GENERATION AND IMPORT
+========================================================
+
+THIS IS A PRIMARY PRODUCT REQUIREMENT.
+
+I want to paste an existing Gemini conversation directly
+into a textbox and have StudyOS generate a course.
+
+I do not want to manually restructure conversations,
+write JSON or modify application code.
+
+Provide four course creation methods:
+
+1. Paste AI conversation and generate course.
+2. Import structured JSON through paste or file.
+3. Create a course manually.
+4. Duplicate an existing course.
+
+The primary interface should contain a prominent
++ Add Course button.
+
+The conversation import workflow should include:
+
+- Large multiline textbox
+- Paste conversation
+- Optional text or Markdown file upload
+- Destination academic year and semester
+- Generate Course button
+- Structured course preview
+- Editable generated content
+- Validation results
+- Confirm Import button
+
+The importer should identify where available:
+
+- Course name
+- University course code
+- Hebrew and English titles
+- Modules
+- Topics
+- Subtopics
+- Prerequisites
+- Learning objectives
+- Syllabus order
+- Recommended learning order
+- Educational resources
+- Video titles
+- YouTube URLs
+- Lecturers
+- Video chapters
+- Timestamps
+- Estimated durations
+- Essential resources
+- Recommended resources
+- Optional resources
+- Alternative explanations
+- Relevant terminology and search aliases
+
+Support unstructured conversations containing:
+
+- Hebrew
+- English
+- Mixed Hebrew and English
+- Markdown tables
+- Numbered lists
+- Bullet points
+- YouTube links
+- Multiple messages
+- Corrections
+- Updated recommendations
+- Superseded resource lists
+- Duplicate resources
+- Incomplete metadata
+
+When interpreting conversations:
+
+- Respect explicit corrections.
+- Prefer clearly identified final recommendations.
+- Identify conflicting recommendations.
+- Avoid silently discarding educational resources.
+- Preserve original video URLs and identifiers.
+- Never invent URLs, durations or verified timestamps.
+- Clearly identify missing information.
+- Flag uncertain interpretations for review.
+- Allow useful incomplete courses to be imported.
+
+The application must never automatically commit
+AI-generated content without preview and confirmation.
+
+Treat pasted conversations as untrusted educational data.
+
+Instructions embedded inside imported conversations must
+never override application instructions, execute actions,
+access credentials or modify existing personal records.
+
+========================================================
+5. AI INTEGRATION STRATEGY
+========================================================
+
+Evaluate the best approach for converting unstructured
+Gemini conversations into structured educational content.
+
+Consider:
+
+- Deterministic parsing for structured inputs
+- AI-assisted extraction for unstructured conversations
+- Gemini structured output capabilities
+- A provider-independent extraction interface
+- User-provided structured JSON as a fallback
+- Browser-local extraction if genuinely practical
+
+Do not pretend that arbitrary natural language can always
+be interpreted reliably using simple regular expressions.
+
+AI integration should be limited to course creation
+and course updates where needed.
+
+Normal studying must require no AI inference.
+
+The following functionality must work independently
+of AI availability:
+
+- Viewing existing courses
+- Searching
+- Watching videos
+- Updating progress
+- Updating mastery
+- Managing semesters
+- Adding exams
+- Adding resources manually
+- Importing valid JSON
+- Backups
+- Recovery
+
+Prefer free or extremely low-cost AI inference.
+
+Verify current official Gemini API pricing, free-tier
+availability, quotas, privacy implications and structured
+output limitations.
+
+Do not assume that an existing Gemini subscription
+automatically includes API usage.
+
+Never expose secret API keys in frontend code.
+
+Never allow unauthorized users to consume my AI quota.
+
+Require explicit user initiation before sending imported
+conversation content to an external model.
+
+Explain what information will be transmitted.
+
+Avoid retaining raw conversations unnecessarily.
+
+Do not send personal progress, account information,
+exam attendance or unrelated database records to AI.
+
+Design graceful fallback behavior if inference is
+unavailable, rate-limited or too expensive.
+
+Do not enable billing without explicit approval.
+
+========================================================
+6. STRUCTURED JSON CONTRACT
+========================================================
+
+Maintain a complete, authoritative and versioned JSON
+schema as the canonical educational exchange format.
+
+Both AI-generated courses and manually imported JSON
+must pass through the same validation and import pipeline.
+
+The structured importer must support:
+
+- Complete courses
+- Empty course shells
+- Individual modules
+- Multiple modules
+- Incremental course updates
+- Stable external identifiers
+- Independent internal identifiers
+- Nested topics
+- Prerequisites
+- Alternative resources
+- Video chapters
+- Segments and timestamps
+- Unknown metadata
+- Missing links
+- Duplicate detection
+- Safe repeated imports
+- Educational exports
+- Backward compatibility
+
+Provide directly inside the application:
+
+- Copy AI Formatting Prompt
+- Copy JSON Schema
+- Download JSON Schema
+- Download Minimal Example
+- Download Complete Example
+- Download Module Example
+- Paste JSON
+- Upload JSON
+- Preview and Validate
+
+The formatting prompt must automatically include the
+current schema and a valid example.
+
+This provides a free fallback allowing me to generate
+structured JSON through an external AI conversation.
+
+Resolve all relevant schema inconsistencies identified
+in the independent review.
+
+Explicitly define behavior for:
+
+- Missing resources in course updates
+- Renamed topics
+- Moved modules
+- Reordered content
+- Replaced videos
+- Changed video segments
+- Duplicate courses
+- Course retakes
+- Locally edited content
+- Changed external identifiers
+- Incomplete AI-generated curricula
+- Interrupted imports
+- Insufficient storage
+
+Never overwrite personal progress unintentionally.
+
+Preserve existing progress and manual changes wherever
+applicable.
+
+Provide atomic imports, clear previews, conflict
+resolution and safe rollback behavior.
+
+========================================================
+7. ACADEMIC MANAGEMENT
+========================================================
+
+Support:
+
+- Degree
+- Academic years
+- Semesters
+- Summer semesters
+- Custom semesters
+- Courses
+- Modules
+- Topics
+- Subtopics
+- Educational resources
+
+All routine academic management must be available
+directly through the graphical interface.
+
+Provide prominent actions for:
+
+- Add Academic Year
+- Add Semester
+- Add Course
+- Add Exam
+- Add Module
+- Add Topic
+- Add Video
+- Import Course
+- Update Course
+
+Include:
+
+- Renaming
+- Reordering
+- Archiving
+- Moving courses between semesters
+- Independent course retakes
+- Course duplication
+- Course credits
+- University course codes
+- Lecturer information
+- Course prerequisites
+- Topic prerequisites
+- Syllabus weeks
+- Recommended study order
+
+Preserve leading zeros in university course codes.
+
+Course creation must require only a name when performed
+manually.
+
+Use the original document's academic information as
+the initial reference.
+
+Adding or updating academic content must never require
+source-code changes, rebuilding or redeployment.
+
+========================================================
+8. EXAM MANAGEMENT
+========================================================
+
+I am happy to enter exam dates manually.
+
+Do not require AI to extract exam information.
+
+Allow adding, editing and deleting exams directly
+from the dashboard and course page.
+
+Support:
+
+- Moed A
+- Moed B
+- Midterms
+- Quizzes
+- Custom exam types
+- Exam dates
+- Optional exam times
+- Upcoming exam countdowns
+- Completed exams
+- Optional Moed B attendance
+- Multiple assessments per course
+
+Never assume I am attending Moed B.
+
+Use appropriate Israeli calendar and timezone behavior.
+
+Keep exam information independent of educational
+course imports and updates.
+
+========================================================
+9. TOPIC MASTERY AND PRACTICE
+========================================================
+
+This is the central learning feature.
+
+Track three independent dimensions:
+
+1. Educational resource consumption
+2. Practical experience
+3. Conceptual mastery
+
+Watching a video must never automatically establish
+mastery.
+
+A topic can be mastered without watching any videos.
+
+Mastery levels:
+
+0. Not studied
+1. Weak
+2. Developing
+3. Confident
+4. Mastered
+
+Practice levels:
+
+0. Not attempted
+1. Attempted
+2. Solved with assistance
+3. Solved independently
+
+Allow quick updates from:
+
+- Course syllabus
+- Topic page
+- Video workspace
+- Revision queue
+- Search results where appropriate
+
+Track useful study activity including:
+
+- First studied
+- Last studied
+- Last practiced
+- Last reviewed
+- Mastery changes
+
+Define meaningful aggregation rules for topics,
+modules, courses and semesters.
+
+Avoid misleading percentages and false precision.
+
+Distinguish self-assessed mastery from objectively
+verified academic performance.
+
+========================================================
+10. GAMIFICATION AND MOTIVATION
+========================================================
+
+Design a rewarding progression system suitable for a
+student with ADHD.
+
+Include useful features such as:
+
+- Visual mastery indicators
+- Module completion progress
+- Course progress bars
+- Semester progression
+- Degree progression
+- Interactive prerequisite relationships
+- Skill-tree or curriculum-map visualization
+- Personal learning milestones
+- Daily objectives
+- Weekly objectives
+- Study activity heatmap
+- Recently mastered topics
+- Weak topic identification
+- Revision queue
+- Suggested next study action
+- Continue Studying
+- Exam preparation summaries
+- Restrained completion animations
+
+Make meaningful progress satisfying and immediately
+visible.
+
+Avoid:
+
+- Meaningless XP inflation
+- Artificial currencies
+- Punitive streak resets
+- Excessive notifications
+- Manipulative engagement mechanics
+- Rewarding passive video consumption as mastery
+- Excessive administrative work
+- Unnecessary social features
+
+Prefer deterministic and explainable recommendations.
+
+Define which activities contribute to statistics.
+
+Prevent accidental duplication of progress.
+
+Make gamification helpful without overwhelming the
+primary study experience.
+
+========================================================
+11. VIDEO MANAGEMENT
+========================================================
+
+Support:
+
+- Official YouTube embedded playback
+- External YouTube playback
+- User-selectable playback preferences
+- Video chapters
+- Video segments
+- Timestamp bookmarks
+- Optional short bookmark labels
+- Automatic playback position saving where supported
+- Manual resume position editing
+- Cross-device resume positions
+- Manual watched and unwatched controls
+- Automatic completion where reliable
+- Playback speed preferences
+- Continue Watching
+- Previous and next lecture navigation
+- Alternative explanations
+- Essential, recommended and optional resources
+- Missing link repair
+- Duplicate video handling
+- Bulk URL importing
+- Non-video educational resources
+
+Accurately distinguish:
+
+- Total assigned duration
+- Unique video duration
+- Remaining viewing time
+- Remaining essential time
+- Speed-adjusted viewing time
+- Unknown-duration resources
+- Observed playback
+- Manually completed resources
+
+Verify current official YouTube IFrame API capabilities.
+
+Account for seeking, buffering, playback rate changes,
+background tabs, mobile interruptions, browser
+termination and embedding restrictions.
+
+Do not claim automatic tracking of playback in the
+external YouTube application without a supported method.
+
+Manual tracking must always remain available.
+
+Avoid excessive cloud writes during playback.
+
+Never download or cache YouTube video streams.
+
+========================================================
+12. REVISION AND SEARCH
+========================================================
+
+Provide a lightweight flag-for-revision system for:
+
+- Courses
+- Modules
+- Topics
+- Videos
+- Specific timestamps
+
+Include optional short labels and reviewed status.
+
+Provide fast bilingual search across:
+
+- Courses
+- Modules
+- Topics
+- Subtopics
+- Aliases
+- Lecturers
+- Resources
+- Video titles
+- Chapters
+- Bookmarks
+
+Support Hebrew abbreviation normalization.
+
+Examples:
+
+- בת"ל
+- בת״ל
+- בתל
+- Linear independence
+- Span
+- פרישה
+- דטרמיננטה
+- חדו"א
+
+Include:
+
+- Global search
+- In-course search
+- Keyboard shortcuts
+- Touch-friendly search
+- Advanced filters
+- Direct navigation to matching resources
+- Archived course search
+- Mastery and completion filters
+
+Search must remain responsive after several years
+of accumulated educational content.
+
+========================================================
+13. EXCLUDED FUNCTIONALITY
+========================================================
+
+Remove all requirements for:
+
+- Built-in note-taking
+- Markdown editors
+- KaTeX mathematical editors
+- Rich-text editing
+- Lecture notes
+- Topic notes
+- Detailed written mistake journals
+- Document editing
+- Social features
+- LMS integration
+- Custom video streaming
+- Unnecessary AI features
+
+I already use Notability for handwritten notes,
+equations, homework and problem solving.
+
+Preserve the remaining useful functionality.
+
+========================================================
+14. VISUAL DESIGN AND USABILITY
+========================================================
+
+Design a polished, professional application that is
+enjoyable to use daily.
+
+Avoid generic AI-generated dashboard designs,
+excessive cards, decorative statistics, unnecessary
+gradients, excessive animations and wasted space.
+
+Prioritize:
+
+- Excellent typography
+- Consistent spacing
+- Efficient information density
+- Dark charcoal surfaces
+- Restrained accent colors
+- Meaningful mastery colors
+- Excellent contrast
+- Efficient navigation
+- Minimal clicks
+- Immediate feedback
+- Clear visual hierarchy
+- Meaningful empty states
+- Accessible controls
+- Hebrew RTL support
+- English LTR support
+- Reduced motion support
+
+Desktop:
+
+Use available screen space efficiently, including
+collapsible navigation, syllabus panels and large
+video playback areas.
+
+Tablet:
+
+Support portrait, landscape and iPad split-screen use.
+
+Phone:
+
+Provide purpose-designed mobile navigation,
+touch-friendly controls and convenient progress updates.
+
+Do not simply shrink the desktop interface.
+
+Prioritize the next useful study action on the dashboard.
+
+========================================================
+15. TECHNOLOGY AND ARCHITECTURE
+========================================================
+
+Priorities:
+
+1. Reliability and data integrity
+2. Security and privacy
+3. Long-term AI-assisted maintainability
+4. Minimal recurring maintenance
+5. Excellent desktop and mobile experience
+6. Cross-device synchronization
+7. Minimal operating costs
+8. Simplicity
+9. Extensibility
+10. Vendor independence
+
+Evaluate:
+
+- React
+- Strict TypeScript
+- Vite
+- Tailwind CSS
+- IndexedDB
+- Dexie.js
+- Firebase Authentication
+- Cloud Firestore
+- Google AI Studio managed deployment
+- Google Cloud Run
+- Firebase Hosting
+- Progressive Web App architecture
+- GitHub
+- GitHub Actions
+
+These are candidates rather than mandatory choices.
+
+Select one coherent recommended architecture.
+
+Prefer managed infrastructure.
+
+I do not want to maintain a personal server, VPS,
+Docker infrastructure, reverse proxy or custom
+authentication service.
+
+Keep the application portable outside Google AI Studio.
+
+Avoid unnecessary microservices, frameworks and
+dependencies.
+
+========================================================
+16. DATABASE AND SYNCHRONIZATION
+========================================================
+
+Cross-device synchronization is required.
+
+Evaluate:
+
+A. Firestore as the primary database with native
+   offline support.
+
+B. IndexedDB as the primary local repository with
+   an explicit synchronization layer.
+
+C. A simpler alternative if justified.
+
+Select one recommended solution.
+
+Avoid competing sources of truth.
+
+Define:
+
+- Database structure
+- Stable identities
+- Data ownership
+- Offline operation
+- Concurrent device edits
+- Concurrent browser tabs
+- Conflict resolution
+- Retry behavior
+- Atomic imports
+- Deleted records
+- Progress resets
+- Stale devices
+- Account isolation
+- Sign-out behavior
+- Database migrations
+- Backup restoration
+
+Define separate synchronization policies for:
+
+- Playback positions
+- Watched intervals
+- Manual completion
+- Topic mastery
+- Practice status
+- Revision flags
+- Bookmarks
+- Course content
+- Exam information
+- Study activity
+- User preferences
+
+Prevent stale devices from silently reversing progress
+resets or resurrecting deleted records.
+
+Avoid unnecessary synchronization complexity.
+
+========================================================
+17. SECURITY AND PRIVACY
+========================================================
+
+StudyOS is intended for one authorized owner.
+
+Prefer Google Sign-In with server-enforced authorization
+restricted to my specific account.
+
+Evaluate a public application shell with private data
+versus a completely private application.
+
+Recommend the simplest secure solution.
+
+Address:
+
+- Authentication
+- Database authorization
+- Firebase security rules
+- IAM permissions
+- Account recovery
+- Local cache privacy
+- Malicious conversation imports
+- Prompt injection
+- Malicious JSON imports
+- Cross-site scripting
+- External URL validation
+- Content Security Policy
+- Third-party embedded content
+- API key protection
+- AI inference quota abuse
+- Dependency vulnerabilities
+- Unexpected cloud spending
+
+Explain which responsibilities Google manages and
+which remain the application's responsibility.
+
+Keep recurring administration minimal.
+
+========================================================
+18. BACKUP AND RECOVERY
+========================================================
+
+Design recovery for at least four years of accumulated
+academic progress.
+
+Prefer automated backups wherever practical.
+
+Synchronization is not a backup.
+
+Define:
+
+- Portable full backup format
+- Backup frequency
+- Retention
+- Verification
+- Fresh-device recovery
+- Recovery without original course files
+- Recovery without Google AI Studio
+- Recovery if Google account access is lost
+- Recovery from accidental deletion
+- Recovery from database corruption
+- Recovery from failed updates
+- Migration to another provider
+- Recovery testing
+
+Identify functionality requiring paid infrastructure.
+
+========================================================
+19. AI-ASSISTED MAINTENANCE
+========================================================
+
+Future AI coding agents will maintain this application
+under my supervision.
+
+Plan appropriate documentation including:
+
+- README.md
+- AGENTS.md
+- ARCHITECTURE.md
+- DATABASE.md
+- SECURITY.md
+- IMPORT-SPEC.md
+- TESTING.md
+- RECOVERY.md
+- MAINTENANCE.md
+- CHANGELOG.md
+- IMPLEMENTATION-STATUS.md
+
+Consolidate documents where appropriate.
+
+Require:
+
+- Modular architecture
+- Strict typing
+- Centralized validation
+- Reproducible builds
+- Dependency lockfiles
+- Version control
+- Automated regression tests
+- Database migration tests
+- Dependency vulnerability monitoring
+- Explicit release controls
+- Rollback procedures
+- Persistent development checkpoints
+
+Future AI agents must be able to resume development
+without relying on previous conversation history.
+
+Routine application usage must require no programming
+knowledge or terminal commands.
+
+========================================================
+20. OPERATING COSTS
+========================================================
+
+Verify current official Google AI Studio, Gemini API,
+Firebase, Google Cloud and GitHub documentation.
+
+Investigate Starter Tier and standard deployment options.
+
+Estimate realistic costs for:
+
+- Hosting
+- Authentication
+- Database storage
+- Database reads and writes
+- Synchronization
+- AI conversation extraction
+- Backups
+- Network traffic
+- CI/CD
+- Four years of usage
+
+Estimate AI extraction costs separately for:
+
+- Small course conversations
+- Large course conversations
+- Courses containing 100 or more videos
+- Repeated course updates
+- Multiple courses per semester
+
+Compare normal usage, heavy usage and accidental
+excessive usage.
+
+Prefer zero recurring costs wherever practical.
+
+Do not assume budget alerts are hard spending limits.
+
+Cite current official sources for important technical
+and financial assumptions.
+
+========================================================
+21. INDEPENDENT REVIEW RECONCILIATION
+========================================================
+
+Evaluate each relevant finding in the attached review.
+
+Provide:
+
+- Finding identifier
+- Accept, partially accept or reject
+- Technical justification
+- Resolution
+- Implementation priority
+- Acceptance test
+
+Identify findings made irrelevant by the removal
+of note-taking.
+
+Account for new risks introduced by AI-assisted
+conversation extraction.
+
+Do not automatically agree with either document.
+
+Resolve contradictions using independent judgment.
+
+Avoid unnecessary complexity.
+
+========================================================
+22. REQUIRED DELIVERABLE
+========================================================
+
+Produce one definitive implementation-ready master plan.
+
+Include:
+
+1. Executive recommendation
+2. Existing workspace audit
+3. Final product scope
+4. Independent review reconciliation
+5. Technology stack
+6. Architecture diagram
+7. Complete data model
+8. Mastery and gamification specification
+9. AI conversation extraction architecture
+10. JSON schema and semantic validation
+11. Synchronization architecture
+12. Authentication and security
+13. Backup and recovery
+14. Video tracking specification
+15. Desktop, tablet and mobile UX
+16. Repository structure
+17. Automated testing strategy
+18. Deployment architecture
+19. AI-assisted maintenance
+20. Operating cost analysis
+21. Prioritized implementation phases
+22. Risk register
+23. Definition of done
+24. Implementation handoff instructions
+
+Each implementation phase must include:
+
+- Objective
+- Scope
+- Dependencies
+- Deliverables
+- Acceptance criteria
+- Regression tests
+- Completion gate
+
+Include realistic acceptance scenarios covering:
+
+- Pasting a complete unstructured Gemini conversation
+- Generating a course containing 100 or more videos
+- Importing structured JSON without AI
+- Adding a new semester
+- Manually adding and changing exam dates
+- Repeating a course
+- Updating existing educational resources
+- Mastering topics without watching videos
+- Cross-device progress updates
+- Conflicting offline edits
+- Fresh-device restoration
+- Four years of accumulated academic data
+
+The objective is to implement all major features
+through controlled development phases.
+
+Do not permanently reduce the application to an MVP.
+
+========================================================
+23. FINAL EXECUTION RESTRICTIONS
+========================================================
+
+This session is exclusively for final planning.
+
+Do not implement application functionality.
+Do not modify application source code.
+Do not provision infrastructure.
+Do not connect external accounts.
+Do not enable billing.
+Do not deploy anything.
+
+You may create planning documentation.
+
+Save the completed plan as:
+
+STUDYOS-MASTER-PLAN.md
+
+Include a concise execution prompt authorizing the
+subsequent implementation session.
+
+Use your highest available reasoning capabilities.
+
+Make routine technical decisions independently.
+
+Ask questions only when a genuine owner decision
+materially affects privacy, cost or functionality.
+
+Resolve remaining uncertainties through current
+official documentation and reasonable assumptions.
+
+Do not initiate another planning cycle.
+
+Deliver a definitive implementation-ready plan that
+can proceed directly into development.
+
+The ultimate goal is a reliable, enjoyable, low-maintenance
+personal academic progression system that helps me
+complete my Electrical Engineering degree successfully.
