@@ -111,3 +111,82 @@ test('rejects prerequisite cycles, chained alternatives, and builds value-free c
   assert.ok(correction.includes('StudyOS v1.1'));
   assert.ok(correction.includes('prerequisiteTopicIds'));
 });
+
+test('tolerates polite LLM intro/outro prose around a single fenced JSON block and harmless optional nulls', () => {
+  const withHarmlessNulls = {
+    schemaVersion: '1.1',
+    kind: 'studyos-course',
+    course: {
+      externalId: 'ee-signals',
+      code: null,
+      title: 'Signals and Systems',
+      aliases: ['', '  ', 'אותות ומערכות'],
+      modules: [
+        {
+          externalId: 'm1-fourier',
+          title: 'Fourier Analysis',
+          aliases: null,
+          weeks: null,
+          topics: [
+            {
+              externalId: 't1-series',
+              title: 'Fourier Series',
+              aliases: null,
+              resources: [
+                {
+                  externalId: 'r1-lec',
+                  title: 'Lecture 1',
+                  kind: 'lecture',
+                  priority: 'essential',
+                  url: 'https://www.youtube.com/watch?v=-mGAxFDIHyg',
+                  durationSeconds: null,
+                  startSeconds: null,
+                  endSeconds: null,
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+  };
+
+  const wrapped = [
+    'Here is your verified StudyOS v1.1 JSON export:',
+    '',
+    '```json',
+    JSON.stringify(withHarmlessNulls, null, 2),
+    '```',
+    '',
+    'Let me know if you want to adjust any topics!',
+  ].join('\n');
+
+  const preview = parseAndValidateCourseJson(wrapped);
+  assert.equal(preview.valid, true, preview.errors.map((e) => `${e.path}: ${e.message}`).join('; '));
+  assert.equal(preview.normalizedPayload?.kind, 'studyos-course');
+  if (preview.normalizedPayload?.kind === 'studyos-course' && preview.normalizedPayload.course) {
+    assert.equal(preview.normalizedPayload.course.code, null);
+    assert.deepEqual(preview.normalizedPayload.course.aliases, ['אותות ומערכות']);
+  }
+
+  // Multiple fenced JSON blocks must still be rejected
+  const multiBlock = `${wrapped}\n\`\`\`json\n{"schemaVersion":"1.1"}\n\`\`\``;
+  const multiRes = parseAndValidateCourseJson(multiBlock);
+  assert.equal(multiRes.valid, false);
+  assert.ok(multiRes.errors.some((e) => e.message.includes('Multiple fenced blocks')));
+
+  // Numeric course code must still be rejected (leading-zero protection)
+  const numericCode = JSON.stringify({
+    schemaVersion: '1.1',
+    kind: 'studyos-course',
+    course: {
+      externalId: 'bad-code',
+      code: 300141,
+      title: 'Calc 1A',
+      modules: [],
+    },
+  });
+  const badCodeRes = parseAndValidateCourseJson(numericCode);
+  assert.equal(badCodeRes.valid, false);
+  assert.ok(badCodeRes.errors.some((e) => e.path === 'course.code'));
+});

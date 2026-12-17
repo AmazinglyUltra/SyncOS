@@ -6,6 +6,7 @@ import {
   Bookmark,
   BookmarkPlus,
   Check,
+  Code2,
   Copy,
   ExternalLink,
   Flag,
@@ -72,6 +73,7 @@ import {
 import { QuickProgressControls } from '../../ui/QuickProgressControls';
 import { CourseSkillTree } from '../../ui/CourseSkillTree';
 import { CourseMathArtwork } from '../../ui/SignalArtwork';
+import { EditCourseJsonModal } from '../../components/EditCourseJsonModal';
 import { safeExternalHref } from '../../domain/security/urlValidation';
 
 export function CourseDetailPage() {
@@ -213,6 +215,7 @@ export function CourseDetailPage() {
   const [syllabusView, setSyllabusView] = useState<'list' | 'tree'>('list');
 
   const [copiedUpdatePrompt, setCopiedUpdatePrompt] = useState(false);
+  const [editJsonOpen, setEditJsonOpen] = useState(false);
 
   const favoriteLecturerSet = useMemo(
     () => new Set((syncedPrefs?.favoriteLecturers ?? []).map((l) => l.toLowerCase())),
@@ -574,6 +577,10 @@ export function CourseDetailPage() {
 
           {/* Aligned Course Instrument Action Rail */}
           <div className="relative z-10 pt-3.5 border-t border-[#F4F3EF]/[0.07] flex flex-wrap items-center gap-2">
+            <SecondaryButton onClick={() => setEditJsonOpen(true)}>
+              <Code2 className="h-3.5 w-3.5 text-[#C8FF2E]" />
+              <span>{lang === 'he' ? 'עריכת JSON' : 'Edit JSON'}</span>
+            </SecondaryButton>
             <SecondaryButton onClick={() => void handleCopyUpdatePrompt()}>
               {copiedUpdatePrompt ? (
                 <Check className="h-3.5 w-3.5 text-[#C8FF2E]" />
@@ -1467,6 +1474,15 @@ export function CourseDetailPage() {
           </div>
         </div>
       </Modal>
+
+      <EditCourseJsonModal
+        open={editJsonOpen}
+        onClose={() => setEditJsonOpen(false)}
+        course={course}
+        modules={modules ?? []}
+        topics={topics ?? []}
+        assignments={assignments ?? []}
+      />
     </div>
   );
 }

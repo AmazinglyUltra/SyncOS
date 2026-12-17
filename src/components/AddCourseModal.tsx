@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useNavigate } from 'react-router-dom';
-import { Check, Copy, ExternalLink, SlidersHorizontal, Upload } from 'lucide-react';
+import { Check, ClipboardPaste, Code2, Copy, ExternalLink, SlidersHorizontal, Upload, X } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { db } from '../storage/db';
 import {
@@ -30,6 +30,7 @@ import { safeGeminiHref } from '../domain/security/urlValidation';
 export function AddCourseModal() {
   const {
     t,
+    lang,
     syncedPrefs,
     addCourseModalOpen,
     addCoursePresetSemesterId,
@@ -64,6 +65,8 @@ export function AddCourseModal() {
   // JSON Import & Gemini Research Assistant state
   const [rawJson, setRawJson] = useState('');
   const [sourceMethod, setSourceMethod] = useState<'json_paste' | 'json_file'>('json_paste');
+  const [showManualJsonInput, setShowManualJsonInput] = useState(false);
+  const [pastedFeedback, setPastedFeedback] = useState(false);
   const [copiedKey, setCopiedKey] = useState<CoursePromptTemplateKey | null>(null);
   const [copiedCorrection, setCopiedCorrection] = useState(false);
   const [fallbackPromptKey, setFallbackPromptKey] = useState<CoursePromptTemplateKey>('research');
@@ -91,6 +94,8 @@ export function AddCourseModal() {
     if (addCourseModalOpen) {
       setTab(addCourseInitialTab);
       setErrorMsg(null);
+      setShowManualJsonInput(false);
+      setPastedFeedback(false);
       setCopiedKey(null);
       setCopiedCorrection(false);
       setFallbackPromptKey('research');
@@ -191,6 +196,41 @@ export function AddCourseModal() {
       setTimeout(() => setCopiedCorrection(false), 2500);
     } catch {
       showToast('Clipboard blocked — copy errors directly from the list.', 'error');
+    }
+  }
+
+  async function handlePasteJsonFromClipboard() {
+    setErrorMsg(null);
+    try {
+      if (!navigator.clipboard?.readText) {
+        setShowManualJsonInput(true);
+        setErrorMsg(
+          lang === 'he'
+            ? 'קריאה אוטומטית מהלוח אינה זמינה בדפדפן זה — הדבק ישירות בתיבה למטה.'
+            : 'Automatic clipboard read is not supported in this browser — paste into the manual editor below.',
+        );
+        return;
+      }
+      const clipText = await navigator.clipboard.readText();
+      if (!clipText.trim()) {
+        setErrorMsg(
+          lang === 'he'
+            ? 'הלוח ריק. העתק קודם את ה-JSON מ-Gemini.'
+            : 'Clipboard is empty. Copy the course JSON from Gemini first.',
+        );
+        return;
+      }
+      setRawJson(clipText);
+      setSourceMethod('json_paste');
+      setPastedFeedback(true);
+      setTimeout(() => setPastedFeedback(false), 2200);
+    } catch {
+      setShowManualJsonInput(true);
+      setErrorMsg(
+        lang === 'he'
+          ? 'הדפדפן חסם גישה ללוח — הדבק ישירות בתיבה למטה (Ctrl/⌘+V).'
+          : 'Browser blocked clipboard access — press Ctrl/⌘+V in the manual editor below.',
+      );
     }
   }
 
@@ -482,7 +522,7 @@ export function AddCourseModal() {
                   className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-lg bg-[#C8FF2E] px-4 py-2 text-sm font-semibold text-[#080A04] hover:bg-[#D6FF5C] transition-colors cursor-pointer"
                 >
                   {copiedKey === 'research' ? (
-                    <Check className="h-4 w-4 text-white" />
+                    <Check className="h-4 w-4 text-[#080A04]" />
                   ) : (
                     <Copy className="h-4 w-4" />
                   )}
@@ -543,11 +583,6 @@ export function AddCourseModal() {
                     ? t.importModal.hidePromptFallback
                     : t.importModal.showPromptFallback}
                 </button>
-
-                <SecondaryButton onClick={() => fileInputRef.current?.click()} className="min-h-[34px] px-3 py-1 text-xs">
-                  <Upload className="h-3.5 w-3.5" />
-                  <span>{t.importModal.uploadJsonBtn}</span>
-                </SecondaryButton>
                 <input
                   ref={fileInputRef}
                   type="file"
@@ -602,22 +637,96 @@ export function AddCourseModal() {
               )}
             </div>
 
-            <div>
-              <label htmlFor="paste-json" className="block text-xs font-medium text-[#A9A8A1] mb-1.5">
-                {t.importModal.pasteJsonLabel}
-              </label>
-              <textarea
-                id="paste-json"
-                rows={7}
-                value={rawJson}
-                onChange={(e) => {
-                  setRawJson(e.target.value);
-                  setSourceMethod('json_paste');
-                }}
-                placeholder='{"schemaVersion": "1.1", "kind": "studyos-course", "course": { ... }}'
-                dir="ltr"
-                className="w-full rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] p-3 font-mono text-xs text-[#F4F3EF] placeholder:text-[#4B5563]"
-              />
+            <div className="rounded-lg border border-[#F4F3EF]/[0.1] bg-[#0A0C0F] p-4 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-semibold text-[#F4F3EF]">
+                  {lang === 'he' ? 'ייבוא JSON של הקורס' : 'Import Course JSON'}
+                </span>
+                <div className="flex items-center gap-3">
+                  {rawJson.trim().length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setRawJson('');
+                        setErrorMsg(null);
+                      }}
+                      className="inline-flex items-center gap-1 text-xs text-[#A9A8A1] hover:text-[#F87171] cursor-pointer"
+                    >
+                      <X className="h-3.5 w-3.5" />
+                      <span>{lang === 'he' ? 'ניקוי' : 'Clear'}</span>
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setShowManualJsonInput((v) => !v)}
+                    className="inline-flex items-center gap-1 text-xs text-[#A9A8A1] hover:text-[#F4F3EF] cursor-pointer"
+                  >
+                    <Code2 className="h-3.5 w-3.5" />
+                    <span>
+                      {showManualJsonInput
+                        ? lang === 'he'
+                          ? 'הסתרת עורך JSON'
+                          : 'Hide JSON editor'
+                        : lang === 'he'
+                          ? 'עריכה / הדבקה ידנית'
+                          : 'Edit / paste manually'}
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => void handlePasteJsonFromClipboard()}
+                  className="inline-flex min-h-[42px] flex-1 sm:flex-none items-center justify-center gap-2 rounded-lg border border-[#C8FF2E]/45 bg-[#C8FF2E]/[0.12] px-4 py-2 text-sm font-semibold text-[#C8FF2E] hover:bg-[#C8FF2E]/[0.2] transition-colors cursor-pointer"
+                >
+                  {pastedFeedback ? (
+                    <Check className="h-4 w-4" />
+                  ) : (
+                    <ClipboardPaste className="h-4 w-4" />
+                  )}
+                  <span>
+                    {pastedFeedback
+                      ? lang === 'he'
+                        ? 'ה-JSON הודבק!'
+                        : 'JSON Pasted!'
+                      : rawJson.trim().length > 0
+                        ? lang === 'he'
+                          ? 'הדבקת JSON חדש מהלוח'
+                          : 'Paste Replacement JSON'
+                        : lang === 'he'
+                          ? 'הדבקת JSON מהלוח'
+                          : 'Paste JSON'}
+                  </span>
+                </button>
+
+                <SecondaryButton onClick={() => fileInputRef.current?.click()} className="min-h-[42px]">
+                  <Upload className="h-4 w-4" />
+                  <span>{t.importModal.uploadJsonBtn}</span>
+                </SecondaryButton>
+              </div>
+
+              {showManualJsonInput && (
+                <div className="pt-1">
+                  <label htmlFor="paste-json" className="sr-only">
+                    {t.importModal.pasteJsonLabel}
+                  </label>
+                  <textarea
+                    id="paste-json"
+                    rows={7}
+                    value={rawJson}
+                    onChange={(e) => {
+                      setRawJson(e.target.value);
+                      setSourceMethod('json_paste');
+                    }}
+                    placeholder='{"schemaVersion": "1.1", "kind": "studyos-course", "course": { ... }}'
+                    dir="ltr"
+                    spellCheck={false}
+                    className="w-full rounded-lg border border-[#F4F3EF]/[0.1] bg-[#111419] p-3 font-mono text-xs text-[#F4F3EF] placeholder:text-[#76756E]"
+                  />
+                </div>
+              )}
             </div>
 
             {jsonPreview && (

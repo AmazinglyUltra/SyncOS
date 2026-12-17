@@ -5,12 +5,15 @@ import {
   AlertCircle,
   Calendar,
   Check,
+  ClipboardPaste,
+  Code2,
   Copy,
   ExternalLink,
   RefreshCw,
   SlidersHorizontal,
   Sparkles,
   Upload,
+  X,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { db } from '../storage/db';
@@ -116,6 +119,8 @@ export function ImportExamsModal({ open, onClose }: ImportExamsModalProps) {
 
   // --- File / Gemini JSON & Calendar Prompt state ---
   const [rawInput, setRawInput] = useState('');
+  const [showManualExamInput, setShowManualExamInput] = useState(false);
+  const [pastedExamFeedback, setPastedExamFeedback] = useState(false);
   const [calendarLabel, setCalendarLabel] = useState(meta?.selectedExamCalendarName ?? 'SCE Exams');
   const [copiedPrompt, setCopiedPrompt] = useState(false);
   const [showFallback, setShowFallback] = useState(false);
@@ -313,6 +318,39 @@ export function ImportExamsModal({ open, onClose }: ImportExamsModalProps) {
       setTimeout(() => setCopiedPrompt(false), 2500);
     } catch {
       setShowFallback(true);
+    }
+  }
+
+  async function handlePasteExamInputFromClipboard() {
+    try {
+      if (!navigator.clipboard?.readText) {
+        setShowManualExamInput(true);
+        showToast(
+          lang === 'he'
+            ? 'קריאה אוטומטית מהלוח אינה זמינה — הדבק ידנית בתיבה למטה.'
+            : 'Automatic clipboard read unavailable — paste manually below.',
+          'info',
+        );
+        return;
+      }
+      const clipText = await navigator.clipboard.readText();
+      if (!clipText.trim()) {
+        showToast(lang === 'he' ? 'הלוח ריק.' : 'Clipboard is empty.', 'error');
+        return;
+      }
+      setRawInput(clipText);
+      setManualCourseMap({});
+      setExcludedIndices({});
+      setPastedExamFeedback(true);
+      setTimeout(() => setPastedExamFeedback(false), 2200);
+    } catch {
+      setShowManualExamInput(true);
+      showToast(
+        lang === 'he'
+          ? 'גישה ללוח נחסמה — הדבק ידנית בתיבה למטה (Ctrl/⌘+V).'
+          : 'Clipboard blocked — paste manually below (Ctrl/⌘+V).',
+        'info',
+      );
     }
   }
 
@@ -901,28 +939,91 @@ export function ImportExamsModal({ open, onClose }: ImportExamsModalProps) {
               )}
             </div>
 
-            <div>
-              <label
-                htmlFor="exam-import-input"
-                className="block text-xs font-medium text-[#A9A8A1] mb-1.5"
-              >
-                {lang === 'he'
-                  ? 'הדבקת JSON מ-Gemini או תוכן קובץ .ics'
-                  : 'Paste Gemini Exam JSON or .ics content'}
-              </label>
-              <textarea
-                id="exam-import-input"
-                rows={5}
-                dir="ltr"
-                value={rawInput}
-                onChange={(e) => {
-                  setRawInput(e.target.value);
-                  setManualCourseMap({});
-                  setExcludedIndices({});
-                }}
-                placeholder='{"kind": "studyos-exams", "exams": [{"courseCode": "0300141", "type": "moed_a", "date": "2027-01-20", "time": "09:00"}]}'
-                className="w-full rounded-lg border border-white/[0.1] bg-[#090C11] p-3 font-mono text-xs text-[#F4F3EF] placeholder:text-[#4B5563]"
-              />
+            <div className="rounded-lg border border-white/[0.08] bg-black/25 p-4 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-semibold text-[#F4F3EF]">
+                  {lang === 'he'
+                    ? 'ייבוא JSON מ-Gemini או תוכן .ics'
+                    : 'Import Gemini Exam JSON or .ics'}
+                </span>
+                <div className="flex items-center gap-3">
+                  {rawInput.trim().length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setRawInput('');
+                        setManualCourseMap({});
+                        setExcludedIndices({});
+                      }}
+                      className="inline-flex items-center gap-1 text-xs text-[#A9A8A1] hover:text-[#F87171] cursor-pointer"
+                    >
+                      <X className="h-3.5 w-3.5" />
+                      <span>{lang === 'he' ? 'ניקוי' : 'Clear'}</span>
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setShowManualExamInput((v) => !v)}
+                    className="inline-flex items-center gap-1 text-xs text-[#A9A8A1] hover:text-[#F4F3EF] cursor-pointer"
+                  >
+                    <Code2 className="h-3.5 w-3.5" />
+                    <span>
+                      {showManualExamInput
+                        ? lang === 'he'
+                          ? 'הסתרת עורך ידני'
+                          : 'Hide manual editor'
+                        : lang === 'he'
+                          ? 'עריכה / הדבקה ידנית'
+                          : 'Edit / paste manually'}
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => void handlePasteExamInputFromClipboard()}
+                  className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-lg border border-[#C8FF2E]/45 bg-[#C8FF2E]/[0.12] px-4 py-2 text-xs font-semibold text-[#C8FF2E] hover:bg-[#C8FF2E]/[0.2] transition-colors cursor-pointer"
+                >
+                  {pastedExamFeedback ? (
+                    <Check className="h-4 w-4" />
+                  ) : (
+                    <ClipboardPaste className="h-4 w-4" />
+                  )}
+                  <span>
+                    {pastedExamFeedback
+                      ? lang === 'he'
+                        ? 'הודבק מהלוח!'
+                        : 'Pasted!'
+                      : lang === 'he'
+                        ? 'הדבקת JSON / .ics מהלוח'
+                        : 'Paste JSON / .ics'}
+                  </span>
+                </button>
+              </div>
+
+              {showManualExamInput && (
+                <div>
+                  <label htmlFor="exam-import-input" className="sr-only">
+                    Paste Gemini Exam JSON or .ics content
+                  </label>
+                  <textarea
+                    id="exam-import-input"
+                    rows={5}
+                    dir="ltr"
+                    spellCheck={false}
+                    value={rawInput}
+                    onChange={(e) => {
+                      setRawInput(e.target.value);
+                      setManualCourseMap({});
+                      setExcludedIndices({});
+                    }}
+                    placeholder='{"kind": "studyos-exams", "exams": [{"courseCode": "0300141", "type": "moed_a", "date": "2027-01-20", "time": "09:00"}]}'
+                    className="w-full rounded-lg border border-white/[0.1] bg-[#090C11] p-3 font-mono text-xs text-[#F4F3EF] placeholder:text-[#76756E]"
+                  />
+                </div>
+              )}
             </div>
 
             {parseResult && (

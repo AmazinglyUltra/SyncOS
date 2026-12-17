@@ -63,6 +63,19 @@ test('syllabus verification prompt audits missing/partial/unverified/out-of-syll
   assert.ok(!prompt.includes('{{'));
 });
 
+test('formatting prompt includes zero-mistake JSON guardrails and silent pre-flight check', () => {
+  const prompt = buildFormattingPrompt();
+
+  assert.match(prompt, /ZERO-MISTAKE JSON CONTRACT/i);
+  assert.match(prompt, /\^\[a-zA-Z0-9\]\[a-zA-Z0-9\._-\]\{0,99\}\$/);
+  assert.match(prompt, /NEVER Hebrew/i);
+  assert.match(prompt, /\/playlist\?list=/i);
+  assert.match(prompt, /Omit `youtubeVideoId`/i);
+  assert.match(prompt, /SILENT PRE-FLIGHT CHECK/i);
+  assert.ok(prompt.includes(JSON.stringify(STUDYOS_SCHEMA_V1_1)));
+  assert.ok(!prompt.includes('{{'));
+});
+
 test('calendar exams prompt injects leading-zero course codes, target calendar name, and standardized format', () => {
   const prompt = buildCalendarExamsPrompt({
     calendarName: 'SCE EE Exams',

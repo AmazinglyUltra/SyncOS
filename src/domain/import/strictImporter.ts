@@ -50,19 +50,30 @@ export function extractSingleJsonPayload(rawInput: string): {
     };
   }
 
-  if (cleaned.startsWith('```')) {
-    const fenceMatch = /^```(?:json)?\s*\r?\n([\s\S]*?)\r?\n```\s*$/i.exec(cleaned);
-    if (!fenceMatch || !fenceMatch[1]) {
+  // Extract a single fenced ```json ... ``` block even if an AI wrapped polite intro/outro text around it
+  const fenceMatches = [...cleaned.matchAll(/```(?:json)?\s*\r?\n([\s\S]*?)\r?\n```/gi)];
+  if (fenceMatches.length > 1) {
+    return {
+      ok: false,
+      error: 'Multiple fenced blocks detected. Paste one single JSON object.',
+    };
+  }
+  if (fenceMatches.length === 1) {
+    const inner = (fenceMatches[0]?.[1] ?? '').trim();
+    if (!inner.startsWith('{') || !inner.endsWith('}')) {
       return {
         ok: false,
-        error: 'Incomplete or malformed fenced code block. Paste one complete JSON object with no extra prose.',
+        error: 'Fenced block must contain one complete JSON object starting with "{" and ending with "}".',
       };
     }
-    const inner = fenceMatch[1].trim();
-    if (inner.includes('```')) {
-      return { ok: false, error: 'Multiple fenced blocks detected. Paste one single JSON object.' };
-    }
     return { ok: true, jsonText: inner };
+  }
+
+  if (cleaned.startsWith('```')) {
+    return {
+      ok: false,
+      error: 'Incomplete or malformed fenced code block. Paste one complete JSON object with no extra prose.',
+    };
   }
 
   if (!cleaned.startsWith('{') || !cleaned.endsWith('}')) {
@@ -487,16 +498,16 @@ export function parseAndValidateCourseJson(rawInput: string): ParsedCourseImport
     typeof val === 'string' && val.trim().length > 0 ? val.trim() : undefined;
 
   const strArray = (val: unknown, path: string): string[] => {
-    if (val === undefined) return [];
+    if (val === undefined || val === null) return [];
     if (!Array.isArray(val)) {
       addErr(path, 'Expected an array of strings.');
       return [];
     }
     const out: string[] = [];
     val.forEach((item, idx) => {
-      if (typeof item !== 'string' || item.trim().length === 0) {
+      if (typeof item !== 'string') {
         addErr(`${path}[${idx}]`, 'Expected a non-empty string.');
-      } else {
+      } else if (item.trim().length > 0) {
         out.push(item.trim());
       }
     });
@@ -504,7 +515,7 @@ export function parseAndValidateCourseJson(rawInput: string): ParsedCourseImport
   };
 
   const intArray = (val: unknown, path: string): number[] => {
-    if (val === undefined) return [];
+    if (val === undefined || val === null) return [];
     if (!Array.isArray(val)) {
       addErr(path, 'Expected an array of integers.');
       return [];
@@ -649,7 +660,7 @@ export function parseAndValidateCourseJson(rawInput: string): ParsedCourseImport
               : (addErr(`${rPath}.durationSeconds`, 'durationSeconds must be null or integer 1..864000.'), null);
 
         const startSec =
-          r.startSeconds === undefined
+          r.startSeconds === undefined || r.startSeconds === null
             ? null
             : typeof r.startSeconds === 'number' &&
                 Number.isInteger(r.startSeconds) &&
@@ -659,7 +670,7 @@ export function parseAndValidateCourseJson(rawInput: string): ParsedCourseImport
               : (addErr(`${rPath}.startSeconds`, 'startSeconds must be integer 0..864000.'), null);
 
         const endSec =
-          r.endSeconds === undefined
+          r.endSeconds === undefined || r.endSeconds === null
             ? null
             : typeof r.endSeconds === 'number' &&
                 Number.isInteger(r.endSeconds) &&
@@ -861,10 +872,10 @@ export function parseAndValidateCourseJson(rawInput: string): ParsedCourseImport
         '';
       if (!courseTitle) addErr('course.title', 'Course title must be non-empty.');
 
-      if (c.code !== undefined) {
-        if (typeof c.code !== 'string' || c.code.trim().length === 0) {
-          addErr('course.code', 'Course code must be a non-empty string preserving leading zeros.');
-        } else {
+      if (c.code !== undefined && c.code !== null) {
+        if (typeof c.code !== 'string') {
+          addErr('course.code', 'Course code must be a string preserving leading zeros.');
+        } else if (c.code.trim().length > 0) {
           courseCode = c.code.trim();
         }
       }
@@ -1003,8 +1014,16 @@ export function buildValueFreeCorrectionRequest(
   errors: ReadonlyArray<{ path: string; message: string }>,
 ): string {
   const lines = [
-    'Please fix the following StudyOS v1.1 JSON validation issues and return ONE complete valid UTF-8 JSON object with no extra commentary:',
+    'Fix ONLY the following StudyOS v1.1 JSON validation errors and return ONE complete, valid UTF-8 JSON object with ZERO surrounding prose:',
+    '',
+    'Errors to fix:',
     ...errors.slice(0, 25).map((e, i) => `${i + 1}. Path \`${e.path}\`: ${e.message}`),
+    '',
+    'Hard constraints while fixing:',
+    '- Keep all existing valid topics, bilingual titles, and verified URLs intact.',
+    '- Every `externalId` must be ASCII-only (`a-z`, `0-9`, `-`, `_`, `.`) and unique.',
+    '- Never use YouTube `/playlist` URLs; use individual video URLs or `"url": null, "verification": "needs_link"`.',
+    '- Omit unknown optional fields rather than setting empty strings or invalid values.',
   ];
   return lines.join('\n');
 }

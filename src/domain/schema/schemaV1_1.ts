@@ -300,15 +300,15 @@ export function generateAiFormattingPrompt(existingCourseMap?: EducationalIdMapE
   const lines: string[] = [
     'Convert the complete curriculum already researched in this conversation into a StudyOS v1.1 JSON import.',
     '',
-    'Strict Rules:',
-    '1. Preserve all selected videos, original titles, lecturers, URLs, verified timestamps, topic order, Hebrew and English aliases, prerequisites, priorities (essential, recommended, optional), and alternative resources.',
-    '2. Do not conduct new research or shorten the list. Respect later corrections in the conversation.',
-    '3. Reuse supplied externalIds exactly when updating; assign stable, unique, descriptive externalIds to new records (never use list numbers like "1", "2").',
-    '4. Preserve leading zeros in university course codes as strings (e.g. "0300141", "0400011").',
-    '5. Never invent YouTube video IDs, URLs, durations, or chapters. Use null for unknown durationSeconds or missing URLs (and set verification: "needs_link" if a video link is missing).',
-    '6. Include NO student progress, exam dates, personal notes, or credentials.',
-    '7. Use array order for syllabus sequence; only add recommendedOrder if study order differs from syllabus order.',
-    '8. Return ONE valid UTF-8 JSON object with no surrounding prose or commentary. If the curriculum is very large, output a course shell (modules: []) followed by individual studyos-module JSON objects in prerequisite order.',
+    'ZERO-MISTAKE JSON CONTRACT (follow every rule strictly):',
+    '1. Output ONLY ONE valid UTF-8 JSON object (no surrounding prose, apologies, or extra code blocks). If the curriculum is very large, output a course shell (modules: []) followed by individual studyos-module JSON objects in prerequisite order.',
+    '2. Preserve all selected videos, original titles, lecturers, URLs, verified timestamps, syllabus order, Hebrew and English aliases, prerequisites, priorities (essential, recommended, optional), and alternative resources. Do not conduct new research or shorten the list; respect later corrections in the conversation.',
+    '3. ASCII-ONLY UNIQUE IDs: Every `externalId` MUST match `^[a-zA-Z0-9][a-zA-Z0-9._-]{0,99}$` (lowercase English letters, digits, hyphens — NEVER Hebrew, spaces, or bare numbers like "1"). Reuse supplied externalIds exactly when updating; never duplicate an externalId within the same entity type.',
+    '4. Leading-zero string codes: Preserve university course codes as strings (e.g. "0300141", "0400011"). Omit `code` if unknown.',
+    '5. URLs & YouTube safety: Use `https://` only. NEVER output YouTube playlist URLs (`/playlist?list=...`) — use individual video links or set `"url": null` with `"verification": "needs_link"`. Omit `youtubeVideoId` (StudyOS extracts it automatically from `url` to avoid mismatches). Never contradict `?t=` in a URL with a different `startSeconds`.',
+    '6. Nulls & unknown fields: Only `url` and `durationSeconds` may be `null` (when unknown). OMIT any other unknown optional field completely — never write `null`, `""`, or extra keys not in the schema. `durationSeconds` must be an integer >= 1 or `null`.',
+    '7. Valid references & chapters: `prerequisiteTopicIds` must reference existing topic `externalId`s with no cycles or self-references. `alternativeTo` must reference a primary resource `externalId` inside the SAME topic (no chaining). `chapters` must have strictly increasing integer `timeSeconds` >= 0.',
+    '8. Keep EVERY syllabus topic (even with `"resources": []`). Use array order for syllabus sequence; only add `recommendedOrder` if study order differs. Include NO student progress, exam dates, personal notes, or credentials.',
   ];
 
   if (existingCourseMap && existingCourseMap.length > 0) {
